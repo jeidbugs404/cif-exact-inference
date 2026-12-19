@@ -1,0 +1,45 @@
+# forge test --offline --gas-report --match-test <test>, recorded 2026-12-05T03:37:53Z (forge Version: 1.5.1-stable)
+# sha256 src/InferenceHub.sol 3f8cf3a462e6ed198e69ab1b53005114b7e9964291f524826e2e7f86ded1caa3
+# sha256 src/AnchorSetRegistry.sol 363b42675645174cd3fddbe0b33c4565204dd502fe88e13639b03a0dc6bf7b52
+# sha256 src/AttesterBond.sol 8512bd08ad2294c30d0fef54497656d87b294f7a40a3986639808731aa6bc8c2
+# sha256 src/CifErrorCodes.sol 31814c02cc778486879a6178ed6ed15e811101c70b2844e1fa24eab7ba4fb7e7
+# sha256 src/CifTypes.sol ddb83d0a15f191ae451a2a55e4aa33b56069979cbf2f1666693a8e42383f64a0
+# sha256 src/DisputeBisection.sol c4f9163659e81ad7f65d322003b0507d94c4132f2f607f614fe5640a739ef5f6
+# sha256 src/IAnchorRegistry.sol a9f3634e2beec6f217d122cb17f89a84466bbf224ed6c1e8bd020f4d64ec51a6
+# sha256 src/IInferenceConsumer.sol 9e996907ec3f358fd62cccd911cf78fdc914e15750a5907e69cd09bafc9e6d9a
+# sha256 src/IReceiptDisputes.sol 824793398668c5a2223538fb547f772e20d1232ef71bff9ca91604625646725b
+# sha256 src/IStepVerifier.sol 3ca5f708a2665e457df993a5cd2619a122c2904ee6ee803921a3c31be0d199ff
+# sha256 src/ITraceSpec.sol e0479bf6f513abdb158ab9c3466ba689255c01e52b62f1c37cbc57ee5d05c292
+# sha256 src/Merkle.sol 3f8ea294e92755bc0073edbcc7af61c57d4ea032d0c2955715d303cdc102c94d
+# sha256 src/Qvm2TraceSpec.sol a37b0cec8005a4b6602941c2d43ced34de06756fcf648de7bd2a79f25a4182c2
+# sha256 src/QvmTraceSpec.sol af3ee13a947a53048009787c7c8f6689a0ba99f5500bf4da4655747006831480
+# sha256 src/ReceiptDispute.sol 0436b25bfe9c42d868373a46e786658c329bd57e7ece51ba0aa35555036dcbe5
+# sha256 src/ReportLib.sol 3c3ddd390927d7a2d4f9ce7aa3f4ad9ced5293b28c9a56b28dfccc3c4efce86e
+# sha256 src/WatcherRegistry.sol b076afb723f0bba833c2019a3a074be9f9ab3b36783a31e5282dd75e401154a8
+# sha256 src/examples/TreasuryGuard.sol bf01f6cc463728d25978beab0a7c538b1f2f8ab9836bcfb2dad03d5794b3ae64
+# sha256 src/vrf/IVRFCoordinatorV2PlusLite.sol 3519c3497acc20094c6434bbabaaeaf9b250ad9e11f1c9e4a7473e5856a53966
+# sha256 src/vrf/VRFV2PlusClient.sol bebc1731b0fc954d65aebb20691f9b92eed761ae63221863a3b279393a2a4922
+# sha256 test/Base.sol 065209d07a1fd398253eb11f33974c49e3d9207657e29ca626b727277078d5d5
+# sha256 test/Hub.t.sol 2db203f715ec5062ab6518143219d29f24e822b8c832be956131e63b835b291a
+# kept: the suite line and forge's InferenceHub table (the Function Name row and each function the test called)
+## test_settle_happy_records_result
+Suite result: ok. 1 passed; 0 failed; 0 skipped;
+| src/InferenceHub.sol:InferenceHub Contract |
+| Function Name | Min | Avg | Median | Max | # Calls |
+| request | 330276 | 330276 | 330276 | 330276 | 1 |
+| resultOf | 24773 | 24773 | 24773 | 24773 | 1 |
+| settle | 517180 | 517180 | 517180 | 517180 | 1 |
+## test_finality_window_and_finalize
+Suite result: ok. 1 passed; 0 failed; 0 skipped;
+| src/InferenceHub.sol:InferenceHub Contract |
+| Function Name | Min | Avg | Median | Max | # Calls |
+| finalize | 28915 | 41277 | 32737 | 70722 | 4 |
+| isFinal | 7137 | 8208 | 8208 | 9279 | 2 |
+| resultOf | 24773 | 24773 | 24773 | 24773 | 2 |
+| settle | 809117 | 809117 | 809117 | 809117 | 1 |
+## test_measure_tier2_settle_one_call
+Suite result: ok. 1 passed; 0 failed; 0 skipped;
+| src/InferenceHub.sol:InferenceHub Contract |
+| Function Name | Min | Avg | Median | Max | # Calls |
+| request | 375613 | 375613 | 375613 | 375613 | 1 |
+| settle | 569270 | 569270 | 569270 | 569270 | 1 |

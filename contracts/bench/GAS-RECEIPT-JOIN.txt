@@ -1,0 +1,64 @@
+# Watcher money path: join, top-up, the request and the settle that opens the watch, draw, three seat commits, closeWatch, a full exit and the slot handover (bench/JoinGas.t.sol)
+# command: FOUNDRY_TEST=bench forge test --offline --isolate -vv --match-contract ^JoinGasBench$
+# forge: forge Version: 1.5.1-stable
+# recorded: 2026-12-01T21:52:29Z
+# sha256 b076afb723f0bba833c2019a3a074be9f9ab3b36783a31e5282dd75e401154a8  src/WatcherRegistry.sol
+# sha256 3ea0f072a0f56cf8349d5f314beb80a54b4c9cb289135dbdfb65d6fe6988bbe3  src/InferenceHub.sol
+# sha256 10105e1bb982e422a04da8587401821cb2108d4049b4d41791f5d77fc7eb1612  src/ReceiptDispute.sol
+# sha256 dc8c029953d9223e0da3d7bf5dc75d7cc8f0bedcb2a420ea6a6d0c4f0856992d  src/AttesterBond.sol
+# sha256 c4f9163659e81ad7f65d322003b0507d94c4132f2f607f614fe5640a739ef5f6  src/DisputeBisection.sol
+# sha256 972b8fc0138baaa24f891d7bedc0a5a537f4e54c00095f7d5fe6d0e364f84d45  src/CifTypes.sol
+# sha256 3c3ddd390927d7a2d4f9ce7aa3f4ad9ced5293b28c9a56b28dfccc3c4efce86e  src/ReportLib.sol
+# sha256 3f8ea294e92755bc0073edbcc7af61c57d4ea032d0c2955715d303cdc102c94d  src/Merkle.sol
+# sha256 824793398668c5a2223538fb547f772e20d1232ef71bff9ca91604625646725b  src/IReceiptDisputes.sol
+# sha256 e0479bf6f513abdb158ab9c3466ba689255c01e52b62f1c37cbc57ee5d05c292  src/ITraceSpec.sol
+# sha256 f676f9fafc4728cdefc2912eaa7281111fcc7bb00e8e7c1a781c797fde1f6286  bench/JoinGas.t.sol
+# sha256 db7f7e99d051b0800a3388d58638c88fb69a4397f9cad13bb27685b8d3b087f5  test/T3.t.sol
+# sha256 454d10be6e9f3946b199651522a9100154b3248c2065ee905c4a8eba4f23c0ea  test/Base.sol
+# sha256 94999248ead07483fbf0853a446a9e3cbd1f3bcc9749c663e7b727d8daa433d9  test/D14.t.sol
+# sha256 d41afeb2463ea07660e0a270831e6223fd6f4fc61206ec552335108899d84f9a  test/TraceKit.sol
+# sha256 bc963e93168dfc8379ae0d920411bedf04c73c3d0b588774994144f3c20cfbd8  test/ToyTraceSpec.sol
+Ran 1 test for bench/JoinGas.t.sol:JoinGasBench
+[PASS] test_bench_join_gas() (gas: 14320015)
+Logs:
+  == watcher money path, whole transactions (--isolate) ==
+  registry 0x03A6a84cD762D9707A21605b548aaaB891562aAb
+  seats k 3
+  freeSlotCount, before the join 0
+  deposit: first deposit, fresh address (the join) 1213482
+  freeSlotCount, after the join 0
+  slotOf(joiner) 5
+  deposit: top-up, same address 1013672
+  request: tier-3 request (its settle opens a watch) 362914
+  settle: opens the watch and reserves k*W 1164903
+  watch: settleBlock 3
+  watch: drawBlock 5
+  watch: bounty W 500
+  watch: T* - now, seconds 9270
+  draw: beacon and seats fixed 534076
+  watch: filled seats 3
+  seat 0 0x0000000000000000000000000000000000001001
+  seat 1 0x0000000000000000000000000000000000001003
+  seat 2 0x0000000000000000000000000000000000001002
+  commit: seat 0 53646
+      calldata 1204
+      execution (tx - 21000 - calldata) 31442
+  commit: seat 1 53658
+      calldata 1216
+      execution (tx - 21000 - calldata) 31442
+  commit: seat 2 53658
+      calldata 1216
+      execution (tx - 21000 - calldata) 31442
+  closeWatch: at T*, every seat paid 54206
+  seat-0 holder 0x0000000000000000000000000000000000001001
+  seat-0 holder bond 1000
+  requestUnbond: every wei of the seat-0 holder's bond 1028731
+  freeSlotCount, before the exit withdraw 0
+  withdraw: after the unbond delay 151532
+  freeSlotCount, after the exit withdraw 1
+  watcherCount (high-water), before the handover 5
+  deposit: first deposit, second fresh address (takes the freed slot) 1188259
+  freeSlotCount, after the handover deposit 0
+  watcherCount (high-water), after the handover 5
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 17.62ms (12.07ms CPU time)
+Ran 1 test suite in 18.64ms (17.62ms CPU time): 1 tests passed, 0 failed, 0 skipped (1 total tests)

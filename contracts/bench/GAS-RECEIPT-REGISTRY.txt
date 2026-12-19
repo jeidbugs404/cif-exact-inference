@@ -1,0 +1,32 @@
+# Anchor registry under a nonzero bond floor (r69): a staked hand-over, a publication by the head's publishers, and equivocation evidence, timely and after the outgoing roster's window (bench/RegistryGas.t.sol)
+# command: FOUNDRY_TEST=bench forge test --offline --isolate -vv --match-test ^test_gas_ --match-contract ^RegistryGasBench$
+# forge: forge Version: 1.5.1-stable
+# recorded: 2026-12-05T03:38:22Z
+# sha256 363b42675645174cd3fddbe0b33c4565204dd502fe88e13639b03a0dc6bf7b52  src/AnchorSetRegistry.sol
+# sha256 8512bd08ad2294c30d0fef54497656d87b294f7a40a3986639808731aa6bc8c2  src/AttesterBond.sol
+# sha256 a9f3634e2beec6f217d122cb17f89a84466bbf224ed6c1e8bd020f4d64ec51a6  src/IAnchorRegistry.sol
+# sha256 ddb83d0a15f191ae451a2a55e4aa33b56069979cbf2f1666693a8e42383f64a0  src/CifTypes.sol
+# sha256 3c3ddd390927d7a2d4f9ce7aa3f4ad9ced5293b28c9a56b28dfccc3c4efce86e  src/ReportLib.sol
+# sha256 3f8ea294e92755bc0073edbcc7af61c57d4ea032d0c2955715d303cdc102c94d  src/Merkle.sol
+# sha256 d30c64f7f065e25a97616ca3d7b24fb62e17260fa41d1b90f17511822ee8074b  bench/RegistryGas.t.sol
+# sha256 5471d5b2cff39e8953ed1699e89e2445a2406ad15b5ccb2b12c1c8ae273da669  test/Registry.t.sol
+# sha256 065209d07a1fd398253eb11f33974c49e3d9207657e29ca626b727277078d5d5  test/Base.sol
+Ran 5 tests for bench/RegistryGas.t.sol:RegistryGasBench
+[PASS] test_gas_retired_roster_after_the_window() (gas: 3202340)
+Logs:
+  frozen after the call (1 = yes) 0
+  reportEquivocation, retired roster after the window, two signers slashed 249373
+[PASS] test_gas_retired_roster_inside_the_window() (gas: 3204536)
+Logs:
+  reportEquivocation, retired roster inside the window, two signers slashed 252029
+[PASS] test_gas_staked_hand_over() (gas: 2850974)
+Logs:
+  publish, staked hand-over (4 out, 4 in) 766202
+[PASS] test_gas_staked_republish() (gas: 1952018)
+Logs:
+  publish, staked, same publishers 498808
+[PASS] test_gas_timely_freeze() (gas: 1555601)
+Logs:
+  reportEquivocation, timely, disjoint quorum 101362
+Suite result: ok. 5 passed; 0 failed; 0 skipped; finished in 18.62ms (15.10ms CPU time)
+Ran 1 test suite in 19.55ms (18.62ms CPU time): 5 tests passed, 0 failed, 0 skipped (5 total tests)

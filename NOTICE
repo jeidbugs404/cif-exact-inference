@@ -1,0 +1,5 @@
+CIF exact-inference
+
+Own code in this repository is MIT (see LICENSE). Vendored third-party
+libraries keep their own licences, reproduced in THIRD-PARTY-NOTICES.md.
+The paper under paper/ is the r73 build of the CIF v22 paper.

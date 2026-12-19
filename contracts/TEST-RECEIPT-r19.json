@@ -1,0 +1,308 @@
+{
+  "command": "forge test --offline --json",
+  "forge": "forge Version: 1.5.1-stable",
+  "forge_binary": "forge",
+  "forge_binary_sha256": "53fdff34c3ed4d825a00a93f24b387a5891c634000d5611efbed24f77c14b0cc",
+  "recorded_at": "2026-11-13T12:06:24Z",
+  "suites": {
+    "BondTest": {
+      "file": "test/Bond.t.sol",
+      "tests": 13,
+      "passed": 13,
+      "failed": 0
+    },
+    "BondReservationTest": {
+      "file": "test/BondReservation.t.sol",
+      "tests": 5,
+      "passed": 5,
+      "failed": 0
+    },
+    "ConsumerTest": {
+      "file": "test/Consumer.t.sol",
+      "tests": 8,
+      "passed": 8,
+      "failed": 0
+    },
+    "D14K1Test": {
+      "file": "test/D14.t.sol",
+      "tests": 4,
+      "passed": 4,
+      "failed": 0
+    },
+    "D14Test": {
+      "file": "test/D14.t.sol",
+      "tests": 29,
+      "passed": 29,
+      "failed": 0
+    },
+    "D14CloseWatchSurvivorsTest": {
+      "file": "test/D14Survivors.t.sol",
+      "tests": 1,
+      "passed": 1,
+      "failed": 0
+    },
+    "D14DrawSurvivorsTest": {
+      "file": "test/D14Survivors.t.sol",
+      "tests": 6,
+      "passed": 6,
+      "failed": 0
+    },
+    "D14SeatGuardSurvivorsTest": {
+      "file": "test/D14Survivors.t.sol",
+      "tests": 1,
+      "passed": 1,
+      "failed": 0
+    },
+    "D14SeatPayoutSurvivorsTest": {
+      "file": "test/D14Survivors.t.sol",
+      "tests": 1,
+      "passed": 1,
+      "failed": 0
+    },
+    "D15aTier1Test": {
+      "file": "test/D15a.t.sol",
+      "tests": 1,
+      "passed": 1,
+      "failed": 0
+    },
+    "D15aTier3Test": {
+      "file": "test/D15a.t.sol",
+      "tests": 5,
+      "passed": 5,
+      "failed": 0
+    },
+    "D16Test": {
+      "file": "test/D16.t.sol",
+      "tests": 14,
+      "passed": 14,
+      "failed": 0
+    },
+    "DisputeTest": {
+      "file": "test/Dispute.t.sol",
+      "tests": 41,
+      "passed": 41,
+      "failed": 0
+    },
+    "HubTest": {
+      "file": "test/Hub.t.sol",
+      "tests": 52,
+      "passed": 52,
+      "failed": 0
+    },
+    "InvariantTest": {
+      "file": "test/Invariant.t.sol",
+      "tests": 3,
+      "passed": 3,
+      "failed": 0
+    },
+    "MerkleTest": {
+      "file": "test/Merkle.t.sol",
+      "tests": 5,
+      "passed": 5,
+      "failed": 0
+    },
+    "QvmTest": {
+      "file": "test/Qvm.t.sol",
+      "tests": 17,
+      "passed": 17,
+      "failed": 0
+    },
+    "Qvm2TraceSpecTest": {
+      "file": "test/Qvm2.t.sol",
+      "tests": 32,
+      "passed": 32,
+      "failed": 0
+    },
+    "Qvm2SmallMidT3Test": {
+      "file": "test/Qvm2Small.t.sol",
+      "tests": 3,
+      "passed": 3,
+      "failed": 0
+    },
+    "Qvm2SmallT3Test": {
+      "file": "test/Qvm2Small.t.sol",
+      "tests": 3,
+      "passed": 3,
+      "failed": 0
+    },
+    "Qvm2MidT3Test": {
+      "file": "test/Qvm2T3.t.sol",
+      "tests": 3,
+      "passed": 3,
+      "failed": 0
+    },
+    "Qvm2T3Test": {
+      "file": "test/Qvm2T3.t.sol",
+      "tests": 3,
+      "passed": 3,
+      "failed": 0
+    },
+    "Qvm2VectorsTest": {
+      "file": "test/Qvm2Vectors.t.sol",
+      "tests": 7,
+      "passed": 7,
+      "failed": 0
+    },
+    "QvmDigitT3Test": {
+      "file": "test/QvmT3.t.sol",
+      "tests": 4,
+      "passed": 4,
+      "failed": 0
+    },
+    "QvmT3Test": {
+      "file": "test/QvmT3.t.sol",
+      "tests": 4,
+      "passed": 4,
+      "failed": 0
+    },
+    "QvmVectorsTest": {
+      "file": "test/QvmVectors.t.sol",
+      "tests": 7,
+      "passed": 7,
+      "failed": 0
+    },
+    "RegistryTest": {
+      "file": "test/Registry.t.sol",
+      "tests": 56,
+      "passed": 56,
+      "failed": 0
+    },
+    "S4HorizonTest": {
+      "file": "test/S4Invariants.t.sol",
+      "tests": 1,
+      "passed": 1,
+      "failed": 0
+    },
+    "S4InvariantsTest": {
+      "file": "test/S4Invariants.t.sol",
+      "tests": 22,
+      "passed": 22,
+      "failed": 0
+    },
+    "S4SurvivorsTest": {
+      "file": "test/S4Survivors.t.sol",
+      "tests": 8,
+      "passed": 8,
+      "failed": 0
+    },
+    "S4cRecoveryTest": {
+      "file": "test/S4cRecovery.t.sol",
+      "tests": 5,
+      "passed": 5,
+      "failed": 0
+    },
+    "S4dBondTest": {
+      "file": "test/S4dFollowups.t.sol",
+      "tests": 4,
+      "passed": 4,
+      "failed": 0
+    },
+    "S4dDischargeTest": {
+      "file": "test/S4dFollowups.t.sol",
+      "tests": 3,
+      "passed": 3,
+      "failed": 0
+    },
+    "S4dFloorTest": {
+      "file": "test/S4dFollowups.t.sol",
+      "tests": 3,
+      "passed": 3,
+      "failed": 0
+    },
+    "S4dWiringTest": {
+      "file": "test/S4dFollowups.t.sol",
+      "tests": 2,
+      "passed": 2,
+      "failed": 0
+    },
+    "SlashTest": {
+      "file": "test/Slash.t.sol",
+      "tests": 9,
+      "passed": 9,
+      "failed": 0
+    },
+    "SmokeTest": {
+      "file": "test/Smoke.t.sol",
+      "tests": 3,
+      "passed": 3,
+      "failed": 0
+    },
+    "T3ShareRateTest": {
+      "file": "test/T3.t.sol",
+      "tests": 1,
+      "passed": 1,
+      "failed": 0
+    },
+    "T3Test": {
+      "file": "test/T3.t.sol",
+      "tests": 42,
+      "passed": 42,
+      "failed": 0
+    },
+    "T3TokenTest": {
+      "file": "test/T3.t.sol",
+      "tests": 10,
+      "passed": 10,
+      "failed": 0
+    },
+    "VectorsTest": {
+      "file": "test/Vectors.t.sol",
+      "tests": 11,
+      "passed": 11,
+      "failed": 0
+    }
+  },
+  "suite_count": 41,
+  "tests_total": 452,
+  "tests_passed": 452,
+  "sources_sha256": {
+    "src/AnchorSetRegistry.sol": "26bb16656eeb86dd0d64a5ba6b8976aa92190ad63163504ce486d447ed894ce3",
+    "src/AttesterBond.sol": "3ae711e22385f6af0560138370098dabd08d911c5208c990434a9b06640f87f4",
+    "src/CifTypes.sol": "16d64fdb67a1602712b37b40fd4f46f73d46f7af3cda26df8de07cb3ec96656b",
+    "src/DisputeBisection.sol": "fdfca9d55321f7a5fd0077f3a019ce95bee72f7928bf53a35ce8c1524648d2b2",
+    "src/IAnchorRegistry.sol": "31e47a40015ec54a34705f472c5e3970080c827eaef2db2f3e880ead19f7a5b8",
+    "src/IInferenceConsumer.sol": "9e996907ec3f358fd62cccd911cf78fdc914e15750a5907e69cd09bafc9e6d9a",
+    "src/IReceiptDisputes.sol": "5c8efe9844b6e0e1191512e746db4950065a83465643b6b68f379211b4b43d01",
+    "src/IStepVerifier.sol": "3ca5f708a2665e457df993a5cd2619a122c2904ee6ee803921a3c31be0d199ff",
+    "src/ITraceSpec.sol": "a0e56eab6f96683cb139bc84eab299a9a0a539f7bff40305ff1205c12df3a70b",
+    "src/InferenceHub.sol": "719752bd1517cb81f78f893bfe6b1b48339b5cdfaabfb4c192469a1844fa926f",
+    "src/Merkle.sol": "3f8ea294e92755bc0073edbcc7af61c57d4ea032d0c2955715d303cdc102c94d",
+    "src/Qvm2TraceSpec.sol": "a9c2e1d42183c45630574197de1a9c647a4a83652b7bd69590506b43bd48bace",
+    "src/QvmTraceSpec.sol": "019a22afba3ddf3500f14d0ffde60c2705ea607216f2bfcb1c017e920ec8f31d",
+    "src/ReceiptDispute.sol": "7e05ddf807f86503f7f161f98860ebb98eb2809fab542a0c0e6d324d47161eb2",
+    "src/ReportLib.sol": "3c3ddd390927d7a2d4f9ce7aa3f4ad9ced5293b28c9a56b28dfccc3c4efce86e",
+    "src/WatcherRegistry.sol": "beee78448ecdd9be4cfac21fdaf26cf4a0522ee89a7b19d49565d31118693f06",
+    "src/examples/TreasuryGuard.sol": "bf01f6cc463728d25978beab0a7c538b1f2f8ab9836bcfb2dad03d5794b3ae64",
+    "test/Base.sol": "db0090a119fe69c55f23a34d7015df2cf6c4d363c822762ec68bf03488fb1f2f",
+    "test/Bond.t.sol": "9ab4b74b37a29ba755f802f568290dbaf7d5f0eb5a6d62587ea8b0ef46da5899",
+    "test/BondReservation.t.sol": "4858e33b80f182596f50a93fba48bda6297f6be1731d50b628026dcabb261cec",
+    "test/Consumer.t.sol": "2cf0ef0e672355c7ae468fe8a20fb039b3a32b0634612c018a4ccd9e4dc8f4a6",
+    "test/D14.t.sol": "4963225638bf65bf40740fb028ec12cf80928d41be8bfad4f43607597920a3d7",
+    "test/D14Survivors.t.sol": "cb769352be112e2e2fa13022885d79ea531e5833a36671e6a0b03587c758eaa0",
+    "test/D15a.t.sol": "7f83cd441e5ed5f7edf6980c051f2b29c48ef439cdeff94b93ceb6f2b29973ef",
+    "test/D16.t.sol": "45b5722634b2438e45675fe663235f8c9e8c5451201e48f5166d2669acae8cda",
+    "test/Dispute.t.sol": "e6d9854a4af282691b688c382dd7ba5c8d13aa7d63d5d70a1dbe5ff749b29ffc",
+    "test/Hub.t.sol": "01bdc8e28a31299f638813dd24ddb5a373ff88f8eca4656cebc92abbafab5a5e",
+    "test/Invariant.t.sol": "7dba6229bc5754f18069ce39eb9c4e540ef95a0d82de497a7a6e0b3011288fc5",
+    "test/Merkle.t.sol": "4cdae3349cfb2275d535cb9811c64283b8f02356f612673ec86609aac1a66f7f",
+    "test/Qvm.t.sol": "483963ce8d9484b905c0dd6a37da50bae348e2af6571c4547b25642c07419d71",
+    "test/Qvm2.t.sol": "3c45a8be7b778b27184db7117684f118e5def63cb01619603499a3edf90b792a",
+    "test/Qvm2Small.t.sol": "ed165f98efd84dc266f075677a8ba9e98fbcc38fe91dd4d5338f50ee9195aafd",
+    "test/Qvm2T3.t.sol": "007d29fda00342199c97385ae2394e9ef345675345e76f73476a25d9db2bb10e",
+    "test/Qvm2Vectors.t.sol": "03584761b2710597111bdd524cf6e3d3c59556680344871e6efc631c3d3f6a65",
+    "test/QvmT3.t.sol": "a59ccf6e452ff7fcc0e265d25c31ae0bdeeed192574f617514bc9e2a523b94e5",
+    "test/QvmVectors.t.sol": "dad3516fbb0df87d2ee57d076d1991db813b34d43b00d00a46357c6f96e7b32c",
+    "test/Registry.t.sol": "c09176be8e50cd1b4d5ed23684eff6fa75efd6227ec9400c2abe2d3c83a63f7f",
+    "test/S4Invariants.t.sol": "3b64d160e7de34342d51e702d750bfd5bb5c2f167b86e795f8bba6de2c2d67cc",
+    "test/S4Survivors.t.sol": "cf41ea00b26de0061f4f53b88c0efad5d4684a4691782c31a24836d7af6236f9",
+    "test/S4cRecovery.t.sol": "a7a62fbbcfa9555797061b73035aefc06efcb8cf8918953d10a9933ebb49ebf3",
+    "test/S4dFollowups.t.sol": "72dbfee34783089c59b7c00a0dc2a3e1e5effa051ced5c18c48751194691d28e",
+    "test/Slash.t.sol": "a96953cb2dc558122958a9e638729f352cfc4c2c0ebe24c4e2c9f1e89c6f2571",
+    "test/Smoke.t.sol": "32cca765a11d207110386864541d4d9c389eb2a3c9a7a611fd6ae171a0bed406",
+    "test/T3.t.sol": "25ccba8852eba46f0fe5d9c05828f2beb9711efd6adbed342ab8723d42a8a912",
+    "test/ToyTraceSpec.sol": "08fc422e4ff56729c7e3d174ed64762e946e56845be1d3a787ab1888d26d6c05",
+    "test/ToyVM.sol": "b5e10c6fc5279fe8d749cb1fca8c6fc8d8e97b017549f2b0c6e30e4b2f85e3ac",
+    "test/TraceKit.sol": "d41afeb2463ea07660e0a270831e6223fd6f4fc61206ec552335108899d84f9a",
+    "test/Vectors.t.sol": "d84a59386f118395f9f8569489a9fbc2cc69030b8af0e7f89888c80edcc4f3df"
+  }
+}

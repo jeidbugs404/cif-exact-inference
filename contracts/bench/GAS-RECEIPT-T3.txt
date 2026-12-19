@@ -1,0 +1,129 @@
+# Bound tier-3 gas: settlement, then a whole dispute through ReceiptDispute (bench/ReceiptDisputeGas.t.sol)
+# command: FOUNDRY_TEST=bench forge test --offline --isolate -vv --match-contract ^ReceiptDisputeGasBench$
+# forge: forge Version: 1.5.1-stable
+# recorded: 2026-12-05T03:37:53Z
+# sha256 3f8cf3a462e6ed198e69ab1b53005114b7e9964291f524826e2e7f86ded1caa3  src/InferenceHub.sol
+# sha256 0436b25bfe9c42d868373a46e786658c329bd57e7ece51ba0aa35555036dcbe5  src/ReceiptDispute.sol
+# sha256 c4f9163659e81ad7f65d322003b0507d94c4132f2f607f614fe5640a739ef5f6  src/DisputeBisection.sol
+# sha256 8512bd08ad2294c30d0fef54497656d87b294f7a40a3986639808731aa6bc8c2  src/AttesterBond.sol
+# sha256 3f8ea294e92755bc0073edbcc7af61c57d4ea032d0c2955715d303cdc102c94d  src/Merkle.sol
+# sha256 824793398668c5a2223538fb547f772e20d1232ef71bff9ca91604625646725b  src/IReceiptDisputes.sol
+# sha256 ddb83d0a15f191ae451a2a55e4aa33b56069979cbf2f1666693a8e42383f64a0  src/CifTypes.sol
+# sha256 ba0c4568d03cf6310e0bef6ba6b9362d6d22d3e882eeb3d64686089f871d1455  bench/ReceiptDisputeGas.t.sol
+# sha256 4a23f53aff16c060b4e9027f355f3a9519823c19e5e1ff273c89fc21414f6d0d  test/T3.t.sol
+# sha256 065209d07a1fd398253eb11f33974c49e3d9207657e29ca626b727277078d5d5  test/Base.sol
+# sha256 bc963e93168dfc8379ae0d920411bedf04c73c3d0b588774994144f3c20cfbd8  test/ToyTraceSpec.sol
+# sha256 b5e10c6fc5279fe8d749cb1fca8c6fc8d8e97b017549f2b0c6e30e4b2f85e3ac  test/ToyVM.sol
+Ran 12 tests for bench/ReceiptDisputeGas.t.sol:ReceiptDisputeGasBench
+[PASS] test_bench_bound_tier_3_gas() (gas: 34583325)
+Logs:
+  settle, tier 1 receipt 453364
+  settle, tier 3 receipt (trace leaf checked and published, L reserved, charge held) 809918
+  settle, tier 2 receipt (t = 2f+1 signers, every one named in the bitmap) 471281
+    of which calldata, tier 1 19824
+    of which calldata, tier 3 23376
+    of which calldata, tier 2 21244
+  lying receipt, honest challenger: steps 8
+    challenge (receipt, leaf, both bonds) 659867
+    defend 136062
+    rounds 3
+    per round, both reveals (mean) 132482
+    decide (on the game) 65756
+    settle (taint, slash, credits) 197802
+    withdraw (challenger) 42005
+    transactions 12
+    gas, all transactions 1558043
+    of which calldata 45420
+    largest single transaction 659867
+  honest receipt, lying challenger: steps 8
+    challenge (receipt, leaf, both bonds) 659901
+    defend 136098
+    rounds 3
+    per round, both reveals (mean) 132449
+    decide (on the game) 82872
+    settle (share, burn, credits, release) 116330
+    withdraw (challenger) 42005
+    transactions 12
+    gas, all transactions 1493659
+    of which calldata 45432
+    largest single transaction 659901
+  lying receipt, honest challenger: steps 120
+    challenge (receipt, leaf, both bonds) 664871
+    defend 141118
+    rounds 7
+    per round, both reveals (mean) 133741
+    decide (on the game) 65900
+    settle (taint, slash, credits) 180702
+    withdraw (challenger) 42005
+    transactions 20
+    gas, all transactions 2072793
+    of which calldata 102376
+    largest single transaction 664871
+  honest receipt, lying challenger: steps 120
+    challenge (receipt, leaf, both bonds) 664847
+    defend 141058
+    rounds 7
+    per round, both reveals (mean) 133747
+    decide (on the game) 83016
+    settle (share, burn, credits, release) 99230
+    withdraw (challenger) 42005
+    transactions 20
+    gas, all transactions 2008393
+    of which calldata 102472
+    largest single transaction 664847
+[PASS] test_bench_claimable_and_withdraw_challenger() (gas: 3331580)
+Logs:
+  claimable, challenger after the fault settles (view) 23816
+    of which calldata 216
+    returned 4000
+  withdraw, challenger after a fault 42005
+    of which calldata 64
+    paid 4000
+[PASS] test_bench_claimable_and_withdraw_requester() (gas: 3348866)
+Logs:
+  claimable, requester after a fault (view) 23816
+    of which calldata 216
+    returned 3070
+  withdraw, requester after a fault 59105
+    of which calldata 64
+    paid 3070
+[PASS] test_bench_close_after_a_stood_challenge() (gas: 3295466)
+Logs:
+  close, receipt that stood against a challenge, at T* (VALID) 70401
+    of which calldata 576
+[PASS] test_bench_close_indeterminate_at_t_star() (gas: 2486660)
+Logs:
+  close at T*, claim still unsettled (INDETERMINATE, L released, charge refunded) 79854
+    of which calldata 576
+  settle of that claim after close (bonds only, no stake, no reward) 76550
+    of which calldata 564
+[PASS] test_bench_close_unchallenged() (gas: 1644250)
+Logs:
+  close, receipt nobody challenged, after the window (VALID) 87501
+    of which calldata 576
+[PASS] test_bench_hub_finalize() (gas: 1723536)
+Logs:
+  hub.finalize, after the window (receipt VALID) 139266
+    of which calldata 576
+[PASS] test_bench_payee_list_at_the_cap() (gas: 4126176)
+Logs:
+  settle, tier 2 receipt with 16 packed payees (the cap; 16 cold accounts) 813628
+    of which calldata, tier 2 with 16 payees 23828
+[PASS] test_bench_report_equivocation_after_finality() (gas: 2668872)
+Logs:
+  reportEquivocation, after finality (money kept, result unfinalised) 290587
+    of which calldata 39692
+[PASS] test_bench_report_equivocation_before_finality() (gas: 2574007)
+Logs:
+  reportEquivocation, settled receipt inside its window (taint, bond slashed) 287751
+    of which calldata 39656
+[PASS] test_bench_settle_no_winner() (gas: 3144443)
+Logs:
+  settle, game that ended with no winner (both bonds back, receipt unsafe) 87720
+    of which calldata 564
+[PASS] test_bench_settle_second_winner() (gas: 4868282)
+Logs:
+  settle, second winning challenger on an INVALID receipt (bonds only, no L) 76562
+    of which calldata 576
+Suite result: ok. 12 passed; 0 failed; 0 skipped; finished in 113.55ms (109.52ms CPU time)
+Ran 1 test suite in 114.88ms (113.55ms CPU time): 12 tests passed, 0 failed, 0 skipped (12 total tests)

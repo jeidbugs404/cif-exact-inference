@@ -1,0 +1,878 @@
+{
+ "schema": "cif-v15/mutation-receipt",
+ "note": "r70 design prototype: current-byte mutants of the ERC-8004 validator adapter, each run against the adapter suites over the test-only registries and over the ERC-8004 reference registries. The hub and every other contract are unchanged and not mutated here.",
+ "suite": "test, --match-contract ^(Erc8004Test|Erc8004T3Test|Erc8004RefTest|Erc8004RefT3Test)$",
+ "forge": "forge Version: 1.5.1-stable",
+ "forge_launcher": {
+  "name": "forge-sandbox.sh",
+  "sha256": "aca1fe762eab2a5c00410142af38ed67325bec95d533c5a9a9bfee52485b37cc"
+ },
+ "solc": "0.8.26 (optimizer 200 runs, shanghai, bytecode_hash none)",
+ "clean_suite_passed": true,
+ "mutants_total": 44,
+ "outcomes": {
+  "KILLED": 44
+ },
+ "named_test_failed": 44,
+ "src_sha256": {
+  "src/adapters/Erc8004CifValidator.sol": "f8bf99b4a808db03fbab9fdad42b3e164474cc35ad8980eb0c586e8d75c6a548"
+ },
+ "test_sha256": {
+  "test/Erc8004.t.sol": "6b8e283bd264fb641ceadcf659f4d78415b8da32cb4400778ce2a89cf1cbf583",
+  "test/Erc8004Ref.t.sol": "cc1e1d069c0b987e9e91909bb922cb66c82efb9f5cd05772176b9199eaaf077d"
+ },
+ "mutants": [
+  {
+   "id": "m01",
+   "file": "src/adapters/Erc8004CifValidator.sol",
+   "doc": "no taint branch: a tainted receipt reads as its answer",
+   "named_test": "test_evidence_after_finality_brings_a_final_entry_down",
+   "outcome": "KILLED",
+   "named_test_failed": true,
+   "named_test_failed_mock": true,
+   "named_test_failed_ref": true,
+   "failed": [
+    "Erc8004RefT3Test.test_tier3_a_receipt_its_game_disproves_reads_tainted()",
+    "Erc8004RefT3Test.test_tier3_a_tainted_receipt_closed_indeterminate_still_reads_tainted()",
+    "Erc8004RefTest.test_a_sealed_answer_reads_tainted_once_tainted()",
+    "Erc8004RefTest.test_evidence_after_finality_brings_a_final_entry_down()",
+    "Erc8004T3Test.test_tier3_a_receipt_its_game_disproves_reads_tainted()",
+    "Erc8004T3Test.test_tier3_a_tainted_receipt_closed_indeterminate_still_reads_tainted()",
+    "Erc8004Test.test_a_sealed_answer_reads_tainted_once_tainted()",
+    "Erc8004Test.test_evidence_after_finality_brings_a_final_entry_down()"
+   ]
+  },
+  {
+   "id": "m02",
+   "file": "src/adapters/Erc8004CifValidator.sol",
+   "doc": "a tainted verdict without the receipt digest",
+   "named_test": "test_evidence_after_finality_brings_a_final_entry_down",
+   "outcome": "KILLED",
+   "named_test_failed": true,
+   "named_test_failed_mock": true,
+   "named_test_failed_ref": true,
+   "failed": [
+    "Erc8004RefT3Test.test_tier3_a_receipt_its_game_disproves_reads_tainted()",
+    "Erc8004RefT3Test.test_tier3_a_tainted_receipt_closed_indeterminate_still_reads_tainted()",
+    "Erc8004RefTest.test_a_sealed_answer_reads_tainted_once_tainted()",
+    "Erc8004RefTest.test_evidence_after_finality_brings_a_final_entry_down()",
+    "Erc8004T3Test.test_tier3_a_receipt_its_game_disproves_reads_tainted()",
+    "Erc8004T3Test.test_tier3_a_tainted_receipt_closed_indeterminate_still_reads_tainted()",
+    "Erc8004Test.test_a_sealed_answer_reads_tainted_once_tainted()",
+    "Erc8004Test.test_evidence_after_finality_brings_a_final_entry_down()"
+   ]
+  },
+  {
+   "id": "m03",
+   "file": "src/adapters/Erc8004CifValidator.sol",
+   "doc": "no tier-3 end: a receipt closed INDETERMINATE reads as its answer",
+   "named_test": "test_tier3_a_receipt_closed_indeterminate_reads_zero",
+   "outcome": "KILLED",
+   "named_test_failed": true,
+   "named_test_failed_mock": true,
+   "named_test_failed_ref": true,
+   "failed": [
+    "Erc8004RefT3Test.test_tier3_a_receipt_closed_indeterminate_reads_zero()",
+    "Erc8004RefT3Test.test_tier3_a_sealed_receipt_that_cannot_be_final_reads_zero_from_its_horizon()",
+    "Erc8004RefT3Test.test_tier3_from_its_horizon_a_receipt_that_cannot_be_final_reads_zero_before_close()",
+    "Erc8004T3Test.test_tier3_a_receipt_closed_indeterminate_reads_zero()",
+    "Erc8004T3Test.test_tier3_a_sealed_receipt_that_cannot_be_final_reads_zero_from_its_horizon()",
+    "Erc8004T3Test.test_tier3_from_its_horizon_a_receipt_that_cannot_be_final_reads_zero_before_close()"
+   ]
+  },
+  {
+   "id": "m04",
+   "file": "src/adapters/Erc8004CifValidator.sol",
+   "doc": "the tier-3 end a second after the horizon",
+   "named_test": "test_tier3_from_its_horizon_a_receipt_that_cannot_be_final_reads_zero_before_close",
+   "outcome": "KILLED",
+   "named_test_failed": true,
+   "named_test_failed_mock": true,
+   "named_test_failed_ref": true,
+   "failed": [
+    "Erc8004RefT3Test.test_tier3_a_receipt_closed_indeterminate_reads_zero()",
+    "Erc8004RefT3Test.test_tier3_a_sealed_receipt_that_cannot_be_final_reads_zero_from_its_horizon()",
+    "Erc8004RefT3Test.test_tier3_from_its_horizon_a_receipt_that_cannot_be_final_reads_zero_before_close()",
+    "Erc8004T3Test.test_tier3_a_receipt_closed_indeterminate_reads_zero()",
+    "Erc8004T3Test.test_tier3_a_sealed_receipt_that_cannot_be_final_reads_zero_from_its_horizon()",
+    "Erc8004T3Test.test_tier3_from_its_horizon_a_receipt_that_cannot_be_final_reads_zero_before_close()"
+   ]
+  },
+  {
+   "id": "m05",
+   "file": "src/adapters/Erc8004CifValidator.sol",
+   "doc": "the tier-3 end at every tier (a hub may have no dispute contract)",
+   "named_test": "test_a_certified_answer_reads_settled_then_final_and_a_repeat_post_writes_nothing",
+   "outcome": "KILLED",
+   "named_test_failed": true,
+   "named_test_failed_mock": true,
+   "named_test_failed_ref": true,
+   "failed": [
+    "Erc8004RefTest.test_a_certified_answer_reads_settled_then_final_and_a_repeat_post_writes_nothing()",
+    "Erc8004RefTest.test_a_first_positive_verdict_needs_the_agents_own_request()",
+    "Erc8004RefTest.test_a_new_owner_is_credited_with_its_own_requests()",
+    "Erc8004RefTest.test_a_sealed_answer_has_no_verdict()",
+    "Erc8004RefTest.test_a_sealed_answer_reads_tainted_once_tainted()",
+    "Erc8004RefTest.test_a_squatted_hash_gains_nothing_and_another_salt_recovers()",
+    "Erc8004RefTest.test_an_entry_holding_100_stays_current_after_the_agent_changes_hands()",
+    "Erc8004RefTest.test_another_answer_reads_mismatch_for_any_agent()",
+    "Erc8004RefTest.test_evidence_after_finality_brings_a_final_entry_down()",
+    "Erc8004RefTest.test_ref_a_wallet_needs_its_own_signature()",
+    "Erc8004RefTest.test_ref_an_approved_address_may_file_and_gains_nothing()",
+    "Erc8004RefTest.test_the_deadline_second_still_settles()",
+    "Erc8004RefTest.test_the_tag_names_the_requested_tier()",
+    "Erc8004Test.test_a_certified_answer_reads_settled_then_final_and_a_repeat_post_writes_nothing()",
+    "Erc8004Test.test_a_first_positive_verdict_needs_the_agents_own_request()",
+    "Erc8004Test.test_a_new_owner_is_credited_with_its_own_requests()",
+    "Erc8004Test.test_a_sealed_answer_has_no_verdict()",
+    "Erc8004Test.test_a_sealed_answer_reads_tainted_once_tainted()",
+    "Erc8004Test.test_a_squatted_hash_gains_nothing_and_another_salt_recovers()",
+    "Erc8004Test.test_an_entry_holding_100_stays_current_after_the_agent_changes_hands()",
+    "Erc8004Test.test_another_answer_reads_mismatch_for_any_agent()",
+    "Erc8004Test.test_evidence_after_finality_brings_a_final_entry_down()",
+    "Erc8004Test.test_the_deadline_second_still_settles()",
+    "Erc8004Test.test_the_tag_names_the_requested_tier()"
+   ]
+  },
+  {
+   "id": "m06",
+   "file": "src/adapters/Erc8004CifValidator.sol",
+   "doc": "an open request is undecided only before its deadline second",
+   "named_test": "test_an_open_request_is_undecided_through_its_deadline_and_then_reads_expired",
+   "outcome": "KILLED",
+   "named_test_failed": true,
+   "named_test_failed_mock": true,
+   "named_test_failed_ref": true,
+   "failed": [
+    "Erc8004RefTest.test_an_open_request_is_undecided_through_its_deadline_and_then_reads_expired()",
+    "Erc8004Test.test_an_open_request_is_undecided_through_its_deadline_and_then_reads_expired()"
+   ]
+  },
+  {
+   "id": "m07",
+   "file": "src/adapters/Erc8004CifValidator.sol",
+   "doc": "an open request is never undecided",
+   "named_test": "test_an_open_request_is_undecided_through_its_deadline_and_then_reads_expired",
+   "outcome": "KILLED",
+   "named_test_failed": true,
+   "named_test_failed_mock": true,
+   "named_test_failed_ref": true,
+   "failed": [
+    "Erc8004RefTest.test_an_open_request_is_undecided_through_its_deadline_and_then_reads_expired()",
+    "Erc8004Test.test_an_open_request_is_undecided_through_its_deadline_and_then_reads_expired()"
+   ]
+  },
+  {
+   "id": "m08",
+   "file": "src/adapters/Erc8004CifValidator.sol",
+   "doc": "an expired request reads 100",
+   "named_test": "test_an_open_request_is_undecided_through_its_deadline_and_then_reads_expired",
+   "outcome": "KILLED",
+   "named_test_failed": true,
+   "named_test_failed_mock": true,
+   "named_test_failed_ref": true,
+   "failed": [
+    "Erc8004RefTest.test_an_open_request_is_undecided_through_its_deadline_and_then_reads_expired()",
+    "Erc8004Test.test_an_open_request_is_undecided_through_its_deadline_and_then_reads_expired()"
+   ]
+  },
+  {
+   "id": "m09",
+   "file": "src/adapters/Erc8004CifValidator.sol",
+   "doc": "no voided branch: a voided request reads expired",
+   "named_test": "test_a_request_voided_by_equivocation_evidence_reads_voided",
+   "outcome": "KILLED",
+   "named_test_failed": true,
+   "named_test_failed_mock": true,
+   "named_test_failed_ref": true,
+   "failed": [
+    "Erc8004RefTest.test_a_request_voided_by_equivocation_evidence_reads_voided()",
+    "Erc8004Test.test_a_request_voided_by_equivocation_evidence_reads_voided()"
+   ]
+  },
+  {
+   "id": "m10",
+   "file": "src/adapters/Erc8004CifValidator.sol",
+   "doc": "an unknown request reads expired",
+   "named_test": "test_an_unknown_request_has_no_verdict",
+   "outcome": "KILLED",
+   "named_test_failed": true,
+   "named_test_failed_mock": true,
+   "named_test_failed_ref": true,
+   "failed": [
+    "Erc8004RefTest.test_an_unknown_request_has_no_verdict()",
+    "Erc8004Test.test_an_unknown_request_has_no_verdict()"
+   ]
+  },
+  {
+   "id": "m11",
+   "file": "src/adapters/Erc8004CifValidator.sol",
+   "doc": "a sealed answer is compared like a revealed one",
+   "named_test": "test_a_sealed_answer_has_no_verdict",
+   "outcome": "KILLED",
+   "named_test_failed": true,
+   "named_test_failed_mock": true,
+   "named_test_failed_ref": true,
+   "failed": [
+    "Erc8004RefT3Test.test_tier3_a_sealed_receipt_that_cannot_be_final_reads_zero_from_its_horizon()",
+    "Erc8004RefTest.test_a_sealed_answer_has_no_verdict()",
+    "Erc8004RefTest.test_a_sealed_answer_reads_tainted_once_tainted()",
+    "Erc8004T3Test.test_tier3_a_sealed_receipt_that_cannot_be_final_reads_zero_from_its_horizon()",
+    "Erc8004Test.test_a_sealed_answer_has_no_verdict()",
+    "Erc8004Test.test_a_sealed_answer_reads_tainted_once_tainted()"
+   ]
+  },
+  {
+   "id": "m12",
+   "file": "src/adapters/Erc8004CifValidator.sol",
+   "doc": "no mismatch check: any claimed answer reads 100",
+   "named_test": "test_another_answer_reads_mismatch_for_any_agent",
+   "outcome": "KILLED",
+   "named_test_failed": true,
+   "named_test_failed_mock": true,
+   "named_test_failed_ref": true,
+   "failed": [
+    "Erc8004RefTest.test_another_answer_reads_mismatch_for_any_agent()",
+    "Erc8004RefTest.test_ref_an_approved_address_may_file_and_gains_nothing()",
+    "Erc8004Test.test_another_answer_reads_mismatch_for_any_agent()"
+   ]
+  },
+  {
+   "id": "m13",
+   "file": "src/adapters/Erc8004CifValidator.sol",
+   "doc": "a mismatch verdict without the receipt digest",
+   "named_test": "test_another_answer_reads_mismatch_for_any_agent",
+   "outcome": "KILLED",
+   "named_test_failed": true,
+   "named_test_failed_mock": true,
+   "named_test_failed_ref": true,
+   "failed": [
+    "Erc8004RefTest.test_another_answer_reads_mismatch_for_any_agent()",
+    "Erc8004RefTest.test_ref_an_approved_address_may_file_and_gains_nothing()",
+    "Erc8004Test.test_another_answer_reads_mismatch_for_any_agent()"
+   ]
+  },
+  {
+   "id": "m14",
+   "file": "src/adapters/Erc8004CifValidator.sol",
+   "doc": "a certified answer always reads settled",
+   "named_test": "test_a_certified_answer_reads_settled_then_final_and_a_repeat_post_writes_nothing",
+   "outcome": "KILLED",
+   "named_test_failed": true,
+   "named_test_failed_mock": true,
+   "named_test_failed_ref": true,
+   "failed": [
+    "Erc8004RefT3Test.test_tier3_reads_settled_in_its_window_and_final_after_it()",
+    "Erc8004RefTest.test_a_certified_answer_reads_settled_then_final_and_a_repeat_post_writes_nothing()",
+    "Erc8004RefTest.test_a_first_positive_verdict_needs_the_agents_own_request()",
+    "Erc8004RefTest.test_a_new_owner_is_credited_with_its_own_requests()",
+    "Erc8004RefTest.test_a_squatted_hash_gains_nothing_and_another_salt_recovers()",
+    "Erc8004RefTest.test_an_entry_holding_100_stays_current_after_the_agent_changes_hands()",
+    "Erc8004RefTest.test_evidence_after_finality_brings_a_final_entry_down()",
+    "Erc8004RefTest.test_the_deadline_second_still_settles()",
+    "Erc8004RefTest.test_the_tag_names_the_requested_tier()",
+    "Erc8004T3Test.test_tier3_reads_settled_in_its_window_and_final_after_it()",
+    "Erc8004Test.test_a_certified_answer_reads_settled_then_final_and_a_repeat_post_writes_nothing()",
+    "Erc8004Test.test_a_first_positive_verdict_needs_the_agents_own_request()",
+    "Erc8004Test.test_a_new_owner_is_credited_with_its_own_requests()",
+    "Erc8004Test.test_a_squatted_hash_gains_nothing_and_another_salt_recovers()",
+    "Erc8004Test.test_an_entry_holding_100_stays_current_after_the_agent_changes_hands()",
+    "Erc8004Test.test_evidence_after_finality_brings_a_final_entry_down()",
+    "Erc8004Test.test_the_deadline_second_still_settles()",
+    "Erc8004Test.test_the_tag_names_the_requested_tier()"
+   ]
+  },
+  {
+   "id": "m15",
+   "file": "src/adapters/Erc8004CifValidator.sol",
+   "doc": "a certified answer always reads final",
+   "named_test": "test_a_certified_answer_reads_settled_then_final_and_a_repeat_post_writes_nothing",
+   "outcome": "KILLED",
+   "named_test_failed": true,
+   "named_test_failed_mock": true,
+   "named_test_failed_ref": true,
+   "failed": [
+    "Erc8004RefT3Test.test_tier3_a_receipt_closed_indeterminate_reads_zero()",
+    "Erc8004RefT3Test.test_tier3_a_receipt_its_game_disproves_reads_tainted()",
+    "Erc8004RefT3Test.test_tier3_from_its_horizon_a_receipt_that_cannot_be_final_reads_zero_before_close()",
+    "Erc8004RefT3Test.test_tier3_reads_settled_in_its_window_and_final_after_it()",
+    "Erc8004RefTest.test_a_certified_answer_reads_settled_then_final_and_a_repeat_post_writes_nothing()",
+    "Erc8004RefTest.test_an_entry_holding_100_stays_current_after_the_agent_changes_hands()",
+    "Erc8004T3Test.test_tier3_a_receipt_closed_indeterminate_reads_zero()",
+    "Erc8004T3Test.test_tier3_a_receipt_its_game_disproves_reads_tainted()",
+    "Erc8004T3Test.test_tier3_from_its_horizon_a_receipt_that_cannot_be_final_reads_zero_before_close()",
+    "Erc8004T3Test.test_tier3_reads_settled_in_its_window_and_final_after_it()",
+    "Erc8004Test.test_a_certified_answer_reads_settled_then_final_and_a_repeat_post_writes_nothing()",
+    "Erc8004Test.test_an_entry_holding_100_stays_current_after_the_agent_changes_hands()"
+   ]
+  },
+  {
+   "id": "m16",
+   "file": "src/adapters/Erc8004CifValidator.sol",
+   "doc": "a positive verdict without the receipt digest",
+   "named_test": "test_a_certified_answer_reads_settled_then_final_and_a_repeat_post_writes_nothing",
+   "outcome": "KILLED",
+   "named_test_failed": true,
+   "named_test_failed_mock": true,
+   "named_test_failed_ref": true,
+   "failed": [
+    "Erc8004RefT3Test.test_tier3_a_receipt_closed_indeterminate_reads_zero()",
+    "Erc8004RefT3Test.test_tier3_a_receipt_its_game_disproves_reads_tainted()",
+    "Erc8004RefT3Test.test_tier3_from_its_horizon_a_receipt_that_cannot_be_final_reads_zero_before_close()",
+    "Erc8004RefT3Test.test_tier3_reads_settled_in_its_window_and_final_after_it()",
+    "Erc8004RefTest.test_a_certified_answer_reads_settled_then_final_and_a_repeat_post_writes_nothing()",
+    "Erc8004RefTest.test_a_first_positive_verdict_needs_the_agents_own_request()",
+    "Erc8004RefTest.test_a_new_owner_is_credited_with_its_own_requests()",
+    "Erc8004RefTest.test_a_squatted_hash_gains_nothing_and_another_salt_recovers()",
+    "Erc8004RefTest.test_an_entry_holding_100_stays_current_after_the_agent_changes_hands()",
+    "Erc8004RefTest.test_evidence_after_finality_brings_a_final_entry_down()",
+    "Erc8004RefTest.test_the_deadline_second_still_settles()",
+    "Erc8004RefTest.test_the_tag_names_the_requested_tier()",
+    "Erc8004T3Test.test_tier3_a_receipt_closed_indeterminate_reads_zero()",
+    "Erc8004T3Test.test_tier3_a_receipt_its_game_disproves_reads_tainted()",
+    "Erc8004T3Test.test_tier3_from_its_horizon_a_receipt_that_cannot_be_final_reads_zero_before_close()",
+    "Erc8004T3Test.test_tier3_reads_settled_in_its_window_and_final_after_it()",
+    "Erc8004Test.test_a_certified_answer_reads_settled_then_final_and_a_repeat_post_writes_nothing()",
+    "Erc8004Test.test_a_first_positive_verdict_needs_the_agents_own_request()",
+    "Erc8004Test.test_a_new_owner_is_credited_with_its_own_requests()",
+    "Erc8004Test.test_a_squatted_hash_gains_nothing_and_another_salt_recovers()",
+    "Erc8004Test.test_an_entry_holding_100_stays_current_after_the_agent_changes_hands()",
+    "Erc8004Test.test_evidence_after_finality_brings_a_final_entry_down()",
+    "Erc8004Test.test_the_deadline_second_still_settles()",
+    "Erc8004Test.test_the_tag_names_the_requested_tier()"
+   ]
+  },
+  {
+   "id": "m17",
+   "file": "src/adapters/Erc8004CifValidator.sol",
+   "doc": "the tag always names tier 1",
+   "named_test": "test_the_tag_names_the_requested_tier",
+   "outcome": "KILLED",
+   "named_test_failed": true,
+   "named_test_failed_mock": true,
+   "named_test_failed_ref": true,
+   "failed": [
+    "Erc8004RefT3Test.test_tier3_a_receipt_closed_indeterminate_reads_zero()",
+    "Erc8004RefT3Test.test_tier3_a_receipt_its_game_disproves_reads_tainted()",
+    "Erc8004RefT3Test.test_tier3_a_sealed_receipt_that_cannot_be_final_reads_zero_from_its_horizon()",
+    "Erc8004RefT3Test.test_tier3_a_tainted_receipt_closed_indeterminate_still_reads_tainted()",
+    "Erc8004RefT3Test.test_tier3_from_its_horizon_a_receipt_that_cannot_be_final_reads_zero_before_close()",
+    "Erc8004RefT3Test.test_tier3_reads_settled_in_its_window_and_final_after_it()",
+    "Erc8004RefTest.test_the_tag_names_the_requested_tier()",
+    "Erc8004T3Test.test_tier3_a_receipt_closed_indeterminate_reads_zero()",
+    "Erc8004T3Test.test_tier3_a_receipt_its_game_disproves_reads_tainted()",
+    "Erc8004T3Test.test_tier3_a_sealed_receipt_that_cannot_be_final_reads_zero_from_its_horizon()",
+    "Erc8004T3Test.test_tier3_a_tainted_receipt_closed_indeterminate_still_reads_tainted()",
+    "Erc8004T3Test.test_tier3_from_its_horizon_a_receipt_that_cannot_be_final_reads_zero_before_close()",
+    "Erc8004T3Test.test_tier3_reads_settled_in_its_window_and_final_after_it()",
+    "Erc8004Test.test_the_tag_names_the_requested_tier()"
+   ]
+  },
+  {
+   "id": "m18",
+   "file": "src/adapters/Erc8004CifValidator.sol",
+   "doc": "no binding: any agent is credited with any request",
+   "named_test": "test_a_first_positive_verdict_needs_the_agents_own_request",
+   "outcome": "KILLED",
+   "named_test_failed": true,
+   "named_test_failed_mock": true,
+   "named_test_failed_ref": true,
+   "failed": [
+    "Erc8004RefTest.test_a_first_positive_verdict_needs_the_agents_own_request()",
+    "Erc8004RefTest.test_a_squatted_hash_gains_nothing_and_another_salt_recovers()",
+    "Erc8004RefTest.test_an_entry_holding_100_stays_current_after_the_agent_changes_hands()",
+    "Erc8004RefTest.test_ref_a_wallet_needs_its_own_signature()",
+    "Erc8004RefTest.test_ref_an_approved_address_may_file_and_gains_nothing()",
+    "Erc8004Test.test_a_first_positive_verdict_needs_the_agents_own_request()",
+    "Erc8004Test.test_a_squatted_hash_gains_nothing_and_another_salt_recovers()",
+    "Erc8004Test.test_an_entry_holding_100_stays_current_after_the_agent_changes_hands()"
+   ]
+  },
+  {
+   "id": "m19",
+   "file": "src/adapters/Erc8004CifValidator.sol",
+   "doc": "binding on every positive post, so a held 100 stops following the hub after a transfer",
+   "named_test": "test_an_entry_holding_100_stays_current_after_the_agent_changes_hands",
+   "outcome": "KILLED",
+   "named_test_failed": true,
+   "named_test_failed_mock": true,
+   "named_test_failed_ref": true,
+   "failed": [
+    "Erc8004RefTest.test_an_entry_holding_100_stays_current_after_the_agent_changes_hands()",
+    "Erc8004Test.test_an_entry_holding_100_stays_current_after_the_agent_changes_hands()"
+   ]
+  },
+  {
+   "id": "m20",
+   "file": "src/adapters/Erc8004CifValidator.sol",
+   "doc": "binding on every post, so a 0 cannot reach other agents' entries",
+   "named_test": "test_another_answer_reads_mismatch_for_any_agent",
+   "outcome": "KILLED",
+   "named_test_failed": true,
+   "named_test_failed_mock": true,
+   "named_test_failed_ref": true,
+   "failed": [
+    "Erc8004RefTest.test_an_entry_holding_100_stays_current_after_the_agent_changes_hands()",
+    "Erc8004RefTest.test_another_answer_reads_mismatch_for_any_agent()",
+    "Erc8004RefTest.test_evidence_after_finality_brings_a_final_entry_down()",
+    "Erc8004RefTest.test_ref_an_approved_address_may_file_and_gains_nothing()",
+    "Erc8004Test.test_an_entry_holding_100_stays_current_after_the_agent_changes_hands()",
+    "Erc8004Test.test_another_answer_reads_mismatch_for_any_agent()",
+    "Erc8004Test.test_evidence_after_finality_brings_a_final_entry_down()"
+   ]
+  },
+  {
+   "id": "m21",
+   "file": "src/adapters/Erc8004CifValidator.sol",
+   "doc": "an ERC-721 approved address counts as the agent's",
+   "named_test": "test_a_first_positive_verdict_needs_the_agents_own_request",
+   "outcome": "KILLED",
+   "named_test_failed": true,
+   "named_test_failed_mock": true,
+   "named_test_failed_ref": true,
+   "failed": [
+    "Erc8004RefTest.test_a_first_positive_verdict_needs_the_agents_own_request()",
+    "Erc8004RefTest.test_ref_an_approved_address_may_file_and_gains_nothing()",
+    "Erc8004Test.test_a_first_positive_verdict_needs_the_agents_own_request()"
+   ]
+  },
+  {
+   "id": "m22",
+   "file": "src/adapters/Erc8004CifValidator.sol",
+   "doc": "an ERC-721 operator of the owner counts as the agent's",
+   "named_test": "test_a_first_positive_verdict_needs_the_agents_own_request",
+   "outcome": "KILLED",
+   "named_test_failed": true,
+   "named_test_failed_mock": true,
+   "named_test_failed_ref": true,
+   "failed": [
+    "Erc8004RefTest.test_a_first_positive_verdict_needs_the_agents_own_request()",
+    "Erc8004Test.test_a_first_positive_verdict_needs_the_agents_own_request()"
+   ]
+  },
+  {
+   "id": "m23",
+   "file": "src/adapters/Erc8004CifValidator.sol",
+   "doc": "the agent wallet does not count",
+   "named_test": "test_a_first_positive_verdict_needs_the_agents_own_request",
+   "outcome": "KILLED",
+   "named_test_failed": true,
+   "named_test_failed_mock": true,
+   "named_test_failed_ref": true,
+   "failed": [
+    "Erc8004RefTest.test_a_first_positive_verdict_needs_the_agents_own_request()",
+    "Erc8004Test.test_a_first_positive_verdict_needs_the_agents_own_request()"
+   ]
+  },
+  {
+   "id": "m24",
+   "file": "src/adapters/Erc8004CifValidator.sol",
+   "doc": "the owner does not count, only the agent wallet",
+   "named_test": "test_a_new_owner_is_credited_with_its_own_requests",
+   "outcome": "KILLED",
+   "named_test_failed": true,
+   "named_test_failed_mock": true,
+   "named_test_failed_ref": true,
+   "failed": [
+    "Erc8004RefTest.test_a_new_owner_is_credited_with_its_own_requests()",
+    "Erc8004Test.test_a_new_owner_is_credited_with_its_own_requests()"
+   ]
+  },
+  {
+   "id": "m25",
+   "file": "src/adapters/Erc8004CifValidator.sol",
+   "doc": "no dedupe: an unchanged verdict is written again",
+   "named_test": "test_a_certified_answer_reads_settled_then_final_and_a_repeat_post_writes_nothing",
+   "outcome": "KILLED",
+   "named_test_failed": true,
+   "named_test_failed_mock": true,
+   "named_test_failed_ref": true,
+   "failed": [
+    "Erc8004RefT3Test.test_tier3_a_tainted_receipt_closed_indeterminate_still_reads_tainted()",
+    "Erc8004RefT3Test.test_tier3_from_its_horizon_a_receipt_that_cannot_be_final_reads_zero_before_close()",
+    "Erc8004RefT3Test.test_tier3_reads_settled_in_its_window_and_final_after_it()",
+    "Erc8004RefTest.test_a_certified_answer_reads_settled_then_final_and_a_repeat_post_writes_nothing()",
+    "Erc8004RefTest.test_an_open_request_is_undecided_through_its_deadline_and_then_reads_expired()",
+    "Erc8004T3Test.test_tier3_a_tainted_receipt_closed_indeterminate_still_reads_tainted()",
+    "Erc8004T3Test.test_tier3_from_its_horizon_a_receipt_that_cannot_be_final_reads_zero_before_close()",
+    "Erc8004T3Test.test_tier3_reads_settled_in_its_window_and_final_after_it()",
+    "Erc8004Test.test_a_certified_answer_reads_settled_then_final_and_a_repeat_post_writes_nothing()",
+    "Erc8004Test.test_an_open_request_is_undecided_through_its_deadline_and_then_reads_expired()"
+   ]
+  },
+  {
+   "id": "m26",
+   "file": "src/adapters/Erc8004CifValidator.sol",
+   "doc": "dedupe on the response alone: settled never becomes final",
+   "named_test": "test_a_certified_answer_reads_settled_then_final_and_a_repeat_post_writes_nothing",
+   "outcome": "KILLED",
+   "named_test_failed": true,
+   "named_test_failed_mock": true,
+   "named_test_failed_ref": true,
+   "failed": [
+    "Erc8004RefT3Test.test_tier3_a_sealed_receipt_that_cannot_be_final_reads_zero_from_its_horizon()",
+    "Erc8004RefT3Test.test_tier3_a_tainted_receipt_closed_indeterminate_still_reads_tainted()",
+    "Erc8004RefT3Test.test_tier3_reads_settled_in_its_window_and_final_after_it()",
+    "Erc8004RefTest.test_a_certified_answer_reads_settled_then_final_and_a_repeat_post_writes_nothing()",
+    "Erc8004RefTest.test_a_request_voided_by_equivocation_evidence_reads_voided()",
+    "Erc8004RefTest.test_a_sealed_answer_reads_tainted_once_tainted()",
+    "Erc8004RefTest.test_an_entry_holding_100_stays_current_after_the_agent_changes_hands()",
+    "Erc8004RefTest.test_an_open_request_is_undecided_through_its_deadline_and_then_reads_expired()",
+    "Erc8004RefTest.test_another_answer_reads_mismatch_for_any_agent()",
+    "Erc8004RefTest.test_ref_an_approved_address_may_file_and_gains_nothing()",
+    "Erc8004T3Test.test_tier3_a_sealed_receipt_that_cannot_be_final_reads_zero_from_its_horizon()",
+    "Erc8004T3Test.test_tier3_a_tainted_receipt_closed_indeterminate_still_reads_tainted()",
+    "Erc8004T3Test.test_tier3_reads_settled_in_its_window_and_final_after_it()",
+    "Erc8004Test.test_a_certified_answer_reads_settled_then_final_and_a_repeat_post_writes_nothing()",
+    "Erc8004Test.test_a_request_voided_by_equivocation_evidence_reads_voided()",
+    "Erc8004Test.test_a_sealed_answer_reads_tainted_once_tainted()",
+    "Erc8004Test.test_an_entry_holding_100_stays_current_after_the_agent_changes_hands()",
+    "Erc8004Test.test_an_open_request_is_undecided_through_its_deadline_and_then_reads_expired()",
+    "Erc8004Test.test_another_answer_reads_mismatch_for_any_agent()"
+   ]
+  },
+  {
+   "id": "m27",
+   "file": "src/adapters/Erc8004CifValidator.sol",
+   "doc": "no validator check",
+   "named_test": "test_only_an_entry_naming_this_adapter_is_answered",
+   "outcome": "KILLED",
+   "named_test_failed": true,
+   "named_test_failed_mock": true,
+   "named_test_failed_ref": true,
+   "failed": [
+    "Erc8004RefTest.test_an_entry_naming_another_validator_is_refused_before_the_hub_is_read()",
+    "Erc8004RefTest.test_only_an_entry_naming_this_adapter_is_answered()",
+    "Erc8004Test.test_an_entry_naming_another_validator_is_refused_before_the_hub_is_read()",
+    "Erc8004Test.test_only_an_entry_naming_this_adapter_is_answered()"
+   ]
+  },
+  {
+   "id": "m28",
+   "file": "src/adapters/Erc8004CifValidator.sol",
+   "doc": "request hash without the salt",
+   "named_test": "test_the_request_hash_binds_every_input",
+   "outcome": "KILLED",
+   "named_test_failed": true,
+   "named_test_failed_mock": true,
+   "named_test_failed_ref": true,
+   "failed": [
+    "Erc8004RefTest.test_a_squatted_hash_gains_nothing_and_another_salt_recovers()",
+    "Erc8004RefTest.test_an_entry_holding_100_stays_current_after_the_agent_changes_hands()",
+    "Erc8004RefTest.test_only_an_entry_naming_this_adapter_is_answered()",
+    "Erc8004RefTest.test_the_request_hash_binds_every_input()",
+    "Erc8004Test.test_a_squatted_hash_gains_nothing_and_another_salt_recovers()",
+    "Erc8004Test.test_an_entry_holding_100_stays_current_after_the_agent_changes_hands()",
+    "Erc8004Test.test_only_an_entry_naming_this_adapter_is_answered()",
+    "Erc8004Test.test_the_request_hash_binds_every_input()"
+   ]
+  },
+  {
+   "id": "m29",
+   "file": "src/adapters/Erc8004CifValidator.sol",
+   "doc": "request hash without the hub",
+   "named_test": "test_the_request_hash_binds_every_input",
+   "outcome": "KILLED",
+   "named_test_failed": true,
+   "named_test_failed_mock": true,
+   "named_test_failed_ref": true,
+   "failed": [
+    "Erc8004RefTest.test_the_request_hash_binds_every_input()",
+    "Erc8004Test.test_the_request_hash_binds_every_input()"
+   ]
+  },
+  {
+   "id": "m30",
+   "file": "src/adapters/Erc8004CifValidator.sol",
+   "doc": "request hash without the chain id",
+   "named_test": "test_the_request_hash_binds_every_input",
+   "outcome": "KILLED",
+   "named_test_failed": true,
+   "named_test_failed_mock": true,
+   "named_test_failed_ref": true,
+   "failed": [
+    "Erc8004RefTest.test_the_request_hash_binds_every_input()",
+    "Erc8004Test.test_the_request_hash_binds_every_input()"
+   ]
+  },
+  {
+   "id": "m31",
+   "file": "src/adapters/Erc8004CifValidator.sol",
+   "doc": "request hash without the domain tag",
+   "named_test": "test_the_request_hash_binds_every_input",
+   "outcome": "KILLED",
+   "named_test_failed": true,
+   "named_test_failed_mock": true,
+   "named_test_failed_ref": true,
+   "failed": [
+    "Erc8004RefTest.test_the_request_hash_binds_every_input()",
+    "Erc8004Test.test_the_request_hash_binds_every_input()"
+   ]
+  },
+  {
+   "id": "m32",
+   "file": "src/adapters/Erc8004CifValidator.sol",
+   "doc": "another domain tag",
+   "named_test": "test_the_request_hash_binds_every_input",
+   "outcome": "KILLED",
+   "named_test_failed": true,
+   "named_test_failed_mock": true,
+   "named_test_failed_ref": true,
+   "failed": [
+    "Erc8004RefTest.test_the_request_hash_binds_every_input()",
+    "Erc8004Test.test_the_request_hash_binds_every_input()"
+   ]
+  },
+  {
+   "id": "m33",
+   "file": "src/adapters/Erc8004CifValidator.sol",
+   "doc": "no Posted event",
+   "named_test": "test_a_certified_answer_reads_settled_then_final_and_a_repeat_post_writes_nothing",
+   "outcome": "KILLED",
+   "named_test_failed": true,
+   "named_test_failed_mock": true,
+   "named_test_failed_ref": true,
+   "failed": [
+    "Erc8004RefT3Test.test_tier3_a_receipt_closed_indeterminate_reads_zero()",
+    "Erc8004RefTest.test_a_certified_answer_reads_settled_then_final_and_a_repeat_post_writes_nothing()",
+    "Erc8004RefTest.test_evidence_after_finality_brings_a_final_entry_down()",
+    "Erc8004T3Test.test_tier3_a_receipt_closed_indeterminate_reads_zero()",
+    "Erc8004Test.test_a_certified_answer_reads_settled_then_final_and_a_repeat_post_writes_nothing()",
+    "Erc8004Test.test_evidence_after_finality_brings_a_final_entry_down()"
+   ]
+  },
+  {
+   "id": "m34",
+   "file": "src/adapters/Erc8004CifValidator.sol",
+   "doc": "the registry is written with a zero response hash",
+   "named_test": "test_a_certified_answer_reads_settled_then_final_and_a_repeat_post_writes_nothing",
+   "outcome": "KILLED",
+   "named_test_failed": true,
+   "named_test_failed_mock": true,
+   "named_test_failed_ref": true,
+   "failed": [
+    "Erc8004RefT3Test.test_tier3_a_receipt_closed_indeterminate_reads_zero()",
+    "Erc8004RefT3Test.test_tier3_a_receipt_its_game_disproves_reads_tainted()",
+    "Erc8004RefT3Test.test_tier3_a_sealed_receipt_that_cannot_be_final_reads_zero_from_its_horizon()",
+    "Erc8004RefT3Test.test_tier3_a_tainted_receipt_closed_indeterminate_still_reads_tainted()",
+    "Erc8004RefT3Test.test_tier3_from_its_horizon_a_receipt_that_cannot_be_final_reads_zero_before_close()",
+    "Erc8004RefT3Test.test_tier3_reads_settled_in_its_window_and_final_after_it()",
+    "Erc8004RefTest.test_a_certified_answer_reads_settled_then_final_and_a_repeat_post_writes_nothing()",
+    "Erc8004RefTest.test_a_first_positive_verdict_needs_the_agents_own_request()",
+    "Erc8004RefTest.test_a_new_owner_is_credited_with_its_own_requests()",
+    "Erc8004RefTest.test_a_sealed_answer_reads_tainted_once_tainted()",
+    "Erc8004RefTest.test_a_squatted_hash_gains_nothing_and_another_salt_recovers()",
+    "Erc8004RefTest.test_an_entry_holding_100_stays_current_after_the_agent_changes_hands()",
+    "Erc8004RefTest.test_another_answer_reads_mismatch_for_any_agent()",
+    "Erc8004RefTest.test_evidence_after_finality_brings_a_final_entry_down()",
+    "Erc8004RefTest.test_ref_an_approved_address_may_file_and_gains_nothing()",
+    "Erc8004RefTest.test_the_deadline_second_still_settles()",
+    "Erc8004RefTest.test_the_tag_names_the_requested_tier()",
+    "Erc8004T3Test.test_tier3_a_receipt_closed_indeterminate_reads_zero()",
+    "Erc8004T3Test.test_tier3_a_receipt_its_game_disproves_reads_tainted()",
+    "Erc8004T3Test.test_tier3_a_sealed_receipt_that_cannot_be_final_reads_zero_from_its_horizon()",
+    "Erc8004T3Test.test_tier3_a_tainted_receipt_closed_indeterminate_still_reads_tainted()",
+    "Erc8004T3Test.test_tier3_from_its_horizon_a_receipt_that_cannot_be_final_reads_zero_before_close()",
+    "Erc8004T3Test.test_tier3_reads_settled_in_its_window_and_final_after_it()",
+    "Erc8004Test.test_a_certified_answer_reads_settled_then_final_and_a_repeat_post_writes_nothing()",
+    "Erc8004Test.test_a_first_positive_verdict_needs_the_agents_own_request()",
+    "Erc8004Test.test_a_new_owner_is_credited_with_its_own_requests()",
+    "Erc8004Test.test_a_sealed_answer_reads_tainted_once_tainted()",
+    "Erc8004Test.test_a_squatted_hash_gains_nothing_and_another_salt_recovers()",
+    "Erc8004Test.test_an_entry_holding_100_stays_current_after_the_agent_changes_hands()",
+    "Erc8004Test.test_another_answer_reads_mismatch_for_any_agent()",
+    "Erc8004Test.test_evidence_after_finality_brings_a_final_entry_down()",
+    "Erc8004Test.test_the_deadline_second_still_settles()",
+    "Erc8004Test.test_the_tag_names_the_requested_tier()"
+   ]
+  },
+  {
+   "id": "m35",
+   "file": "src/adapters/Erc8004CifValidator.sol",
+   "doc": "tag format without the tier marker",
+   "named_test": "test_a_certified_answer_reads_settled_then_final_and_a_repeat_post_writes_nothing",
+   "outcome": "KILLED",
+   "named_test_failed": true,
+   "named_test_failed_mock": true,
+   "named_test_failed_ref": true,
+   "failed": [
+    "Erc8004RefT3Test.test_tier3_a_receipt_closed_indeterminate_reads_zero()",
+    "Erc8004RefT3Test.test_tier3_a_receipt_its_game_disproves_reads_tainted()",
+    "Erc8004RefT3Test.test_tier3_a_sealed_receipt_that_cannot_be_final_reads_zero_from_its_horizon()",
+    "Erc8004RefT3Test.test_tier3_a_tainted_receipt_closed_indeterminate_still_reads_tainted()",
+    "Erc8004RefT3Test.test_tier3_from_its_horizon_a_receipt_that_cannot_be_final_reads_zero_before_close()",
+    "Erc8004RefT3Test.test_tier3_reads_settled_in_its_window_and_final_after_it()",
+    "Erc8004RefTest.test_a_certified_answer_reads_settled_then_final_and_a_repeat_post_writes_nothing()",
+    "Erc8004RefTest.test_a_first_positive_verdict_needs_the_agents_own_request()",
+    "Erc8004RefTest.test_a_new_owner_is_credited_with_its_own_requests()",
+    "Erc8004RefTest.test_a_request_voided_by_equivocation_evidence_reads_voided()",
+    "Erc8004RefTest.test_a_sealed_answer_reads_tainted_once_tainted()",
+    "Erc8004RefTest.test_a_squatted_hash_gains_nothing_and_another_salt_recovers()",
+    "Erc8004RefTest.test_an_entry_holding_100_stays_current_after_the_agent_changes_hands()",
+    "Erc8004RefTest.test_an_open_request_is_undecided_through_its_deadline_and_then_reads_expired()",
+    "Erc8004RefTest.test_another_answer_reads_mismatch_for_any_agent()",
+    "Erc8004RefTest.test_evidence_after_finality_brings_a_final_entry_down()",
+    "Erc8004RefTest.test_ref_an_approved_address_may_file_and_gains_nothing()",
+    "Erc8004RefTest.test_the_deadline_second_still_settles()",
+    "Erc8004RefTest.test_the_tag_names_the_requested_tier()",
+    "Erc8004T3Test.test_tier3_a_receipt_closed_indeterminate_reads_zero()",
+    "Erc8004T3Test.test_tier3_a_receipt_its_game_disproves_reads_tainted()",
+    "Erc8004T3Test.test_tier3_a_sealed_receipt_that_cannot_be_final_reads_zero_from_its_horizon()",
+    "Erc8004T3Test.test_tier3_a_tainted_receipt_closed_indeterminate_still_reads_tainted()",
+    "Erc8004T3Test.test_tier3_from_its_horizon_a_receipt_that_cannot_be_final_reads_zero_before_close()",
+    "Erc8004T3Test.test_tier3_reads_settled_in_its_window_and_final_after_it()",
+    "Erc8004Test.test_a_certified_answer_reads_settled_then_final_and_a_repeat_post_writes_nothing()",
+    "Erc8004Test.test_a_first_positive_verdict_needs_the_agents_own_request()",
+    "Erc8004Test.test_a_new_owner_is_credited_with_its_own_requests()",
+    "Erc8004Test.test_a_request_voided_by_equivocation_evidence_reads_voided()",
+    "Erc8004Test.test_a_sealed_answer_reads_tainted_once_tainted()",
+    "Erc8004Test.test_a_squatted_hash_gains_nothing_and_another_salt_recovers()",
+    "Erc8004Test.test_an_entry_holding_100_stays_current_after_the_agent_changes_hands()",
+    "Erc8004Test.test_an_open_request_is_undecided_through_its_deadline_and_then_reads_expired()",
+    "Erc8004Test.test_another_answer_reads_mismatch_for_any_agent()",
+    "Erc8004Test.test_evidence_after_finality_brings_a_final_entry_down()",
+    "Erc8004Test.test_the_deadline_second_still_settles()",
+    "Erc8004Test.test_the_tag_names_the_requested_tier()"
+   ]
+  },
+  {
+   "id": "m36",
+   "file": "src/adapters/Erc8004CifValidator.sol",
+   "doc": "the tier-3 end before the taint: a tainted receipt closed INDETERMINATE reads indeterminate",
+   "named_test": "test_tier3_a_tainted_receipt_closed_indeterminate_still_reads_tainted",
+   "outcome": "KILLED",
+   "named_test_failed": true,
+   "named_test_failed_mock": true,
+   "named_test_failed_ref": true,
+   "failed": [
+    "Erc8004RefT3Test.test_tier3_a_tainted_receipt_closed_indeterminate_still_reads_tainted()",
+    "Erc8004T3Test.test_tier3_a_tainted_receipt_closed_indeterminate_still_reads_tainted()"
+   ]
+  },
+  {
+   "id": "m37",
+   "file": "src/adapters/Erc8004CifValidator.sol",
+   "doc": "the tier-3 end ignores finality: a final receipt reads indeterminate from its horizon",
+   "named_test": "test_tier3_reads_settled_in_its_window_and_final_after_it",
+   "outcome": "KILLED",
+   "named_test_failed": true,
+   "named_test_failed_mock": true,
+   "named_test_failed_ref": true,
+   "failed": [
+    "Erc8004RefT3Test.test_tier3_reads_settled_in_its_window_and_final_after_it()",
+    "Erc8004T3Test.test_tier3_reads_settled_in_its_window_and_final_after_it()"
+   ]
+  },
+  {
+   "id": "m38",
+   "file": "src/adapters/Erc8004CifValidator.sol",
+   "doc": "the sealed check before the taint: a tainted sealed answer has no verdict",
+   "named_test": "test_a_sealed_answer_reads_tainted_once_tainted",
+   "outcome": "KILLED",
+   "named_test_failed": true,
+   "named_test_failed_mock": true,
+   "named_test_failed_ref": true,
+   "failed": [
+    "Erc8004RefT3Test.test_tier3_a_sealed_receipt_that_cannot_be_final_reads_zero_from_its_horizon()",
+    "Erc8004RefTest.test_a_sealed_answer_reads_tainted_once_tainted()",
+    "Erc8004T3Test.test_tier3_a_sealed_receipt_that_cannot_be_final_reads_zero_from_its_horizon()",
+    "Erc8004Test.test_a_sealed_answer_reads_tainted_once_tainted()"
+   ]
+  },
+  {
+   "id": "m39",
+   "file": "src/adapters/Erc8004CifValidator.sol",
+   "doc": "the sealed check before the tier-3 end: a sealed receipt that cannot be final has no verdict",
+   "named_test": "test_tier3_a_sealed_receipt_that_cannot_be_final_reads_zero_from_its_horizon",
+   "outcome": "KILLED",
+   "named_test_failed": true,
+   "named_test_failed_mock": true,
+   "named_test_failed_ref": true,
+   "failed": [
+    "Erc8004RefT3Test.test_tier3_a_sealed_receipt_that_cannot_be_final_reads_zero_from_its_horizon()",
+    "Erc8004T3Test.test_tier3_a_sealed_receipt_that_cannot_be_final_reads_zero_from_its_horizon()"
+   ]
+  },
+  {
+   "id": "m40",
+   "file": "src/adapters/Erc8004CifValidator.sol",
+   "doc": "Posted always reports 100",
+   "named_test": "test_evidence_after_finality_brings_a_final_entry_down",
+   "outcome": "KILLED",
+   "named_test_failed": true,
+   "named_test_failed_mock": true,
+   "named_test_failed_ref": true,
+   "failed": [
+    "Erc8004RefT3Test.test_tier3_a_receipt_closed_indeterminate_reads_zero()",
+    "Erc8004RefTest.test_evidence_after_finality_brings_a_final_entry_down()",
+    "Erc8004T3Test.test_tier3_a_receipt_closed_indeterminate_reads_zero()",
+    "Erc8004Test.test_evidence_after_finality_brings_a_final_entry_down()"
+   ]
+  },
+  {
+   "id": "m41",
+   "file": "src/adapters/Erc8004CifValidator.sol",
+   "doc": "a response URI is written",
+   "named_test": "test_a_certified_answer_reads_settled_then_final_and_a_repeat_post_writes_nothing",
+   "outcome": "KILLED",
+   "named_test_failed": true,
+   "named_test_failed_mock": true,
+   "named_test_failed_ref": true,
+   "failed": [
+    "Erc8004RefTest.test_a_certified_answer_reads_settled_then_final_and_a_repeat_post_writes_nothing()",
+    "Erc8004Test.test_a_certified_answer_reads_settled_then_final_and_a_repeat_post_writes_nothing()"
+   ]
+  },
+  {
+   "id": "m42",
+   "file": "src/adapters/Erc8004CifValidator.sol",
+   "doc": "the validator check after the verdict: the hub's state leaks to any caller",
+   "named_test": "test_an_entry_naming_another_validator_is_refused_before_the_hub_is_read",
+   "outcome": "KILLED",
+   "named_test_failed": true,
+   "named_test_failed_mock": true,
+   "named_test_failed_ref": true,
+   "failed": [
+    "Erc8004RefTest.test_an_entry_naming_another_validator_is_refused_before_the_hub_is_read()",
+    "Erc8004Test.test_an_entry_naming_another_validator_is_refused_before_the_hub_is_read()"
+   ]
+  },
+  {
+   "id": "m43",
+   "file": "src/adapters/Erc8004CifValidator.sol",
+   "doc": "no code check on the hub",
+   "named_test": "test_the_adapter_refuses_a_hub_or_registry_without_code",
+   "outcome": "KILLED",
+   "named_test_failed": true,
+   "named_test_failed_mock": true,
+   "named_test_failed_ref": true,
+   "failed": [
+    "Erc8004RefTest.test_the_adapter_refuses_a_hub_or_registry_without_code()",
+    "Erc8004Test.test_the_adapter_refuses_a_hub_or_registry_without_code()"
+   ]
+  },
+  {
+   "id": "m44",
+   "file": "src/adapters/Erc8004CifValidator.sol",
+   "doc": "no code check on the registry",
+   "named_test": "test_the_adapter_refuses_a_hub_or_registry_without_code",
+   "outcome": "KILLED",
+   "named_test_failed": true,
+   "named_test_failed_mock": true,
+   "named_test_failed_ref": true,
+   "failed": [
+    "Erc8004RefTest.test_the_adapter_refuses_a_hub_or_registry_without_code()",
+    "Erc8004Test.test_the_adapter_refuses_a_hub_or_registry_without_code()"
+   ]
+  }
+ ],
+ "equivalent_checks": [
+  {
+   "id": "e1",
+   "file": "src/adapters/Erc8004CifValidator.sol",
+   "doc": "dedupe ignores the receipt digest, which the response and tag already determine for one request",
+   "outcome": "SURVIVED",
+   "failed": []
+  }
+ ]
+}

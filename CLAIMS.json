@@ -1,0 +1,4595 @@
+{
+  "claims": [
+    {
+      "claim": "A receipt for another chain or another hub is refused, and an accepted report cannot be replayed.",
+      "id": "C-V15-01",
+      "source": [
+        {
+          "file": "contracts/src/InferenceHub.sol",
+          "token": "revert BadReceipt(CIF_REC_DEPLOYMENT)"
+        }
+      ],
+      "spec": "HUB-S1, P3",
+      "status": "ENFORCED",
+      "test": [
+        {
+          "file": "contracts/test/Hub.t.sol",
+          "token": "test_report_replay_other_chain_other_hub_and_twice"
+        }
+      ]
+    },
+    {
+      "claim": "The receipt must name the model the request asked for, even when the governing anchor set lists other models.",
+      "id": "C-V15-02",
+      "source": [
+        {
+          "file": "contracts/src/InferenceHub.sol",
+          "token": "r.modelRoot != q.p.modelRoot"
+        }
+      ],
+      "spec": "HUB-S6",
+      "status": "ENFORCED",
+      "test": [
+        {
+          "file": "contracts/test/Hub.t.sol",
+          "token": "test_settle_receipt_may_not_name_another_model_even_if_the_set_lists_it"
+        }
+      ]
+    },
+    {
+      "claim": "The model leaf must be proved against the governing anchor set's models root.",
+      "id": "C-V15-03",
+      "source": [
+        {
+          "file": "contracts/src/InferenceHub.sol",
+          "token": "BadReceipt(CIF_REC_MODEL_PROOF)"
+        }
+      ],
+      "spec": "HUB-S6",
+      "status": "ENFORCED",
+      "test": [
+        {
+          "file": "contracts/test/Hub.t.sol",
+          "token": "test_settle_weights_legs"
+        }
+      ]
+    },
+    {
+      "claim": "A runtime class revoked in the governing anchor set cannot serve.",
+      "id": "C-V15-04",
+      "source": [
+        {
+          "file": "contracts/src/InferenceHub.sol",
+          "token": "BadReceipt(CIF_REC_RUNTIME_CLASS_NOT_ADMITTED)"
+        }
+      ],
+      "spec": "HUB-S7",
+      "status": "ENFORCED",
+      "test": [
+        {
+          "file": "contracts/test/Hub.t.sol",
+          "token": "test_revoked_runtime_in_new_set_blocks_head_but_not_pinned_old_set"
+        }
+      ]
+    },
+    {
+      "claim": "The signing workflow must be listed in the governing set's verifiers table with the appraisal role, the signed workflow id and a live validity window.",
+      "id": "C-V15-05",
+      "source": [
+        {
+          "file": "contracts/src/InferenceHub.sol",
+          "token": "BadReceipt(CIF_REC_WORKFLOW_PROOF)"
+        }
+      ],
+      "spec": "HUB-S5",
+      "status": "ENFORCED",
+      "test": [
+        {
+          "file": "contracts/test/Hub.t.sol",
+          "token": "test_settle_workflow_legs"
+        },
+        {
+          "file": "contracts/test/Hub.t.sol",
+          "token": "test_settle_workflow_leaf_not_yet_valid_is_refused_then_accepted_when_valid"
+        }
+      ]
+    },
+    {
+      "claim": "A receipt may rest only on an anchor set within the consumer's allowed lag of the head.",
+      "id": "C-V15-06",
+      "source": [
+        {
+          "file": "contracts/src/InferenceHub.sol",
+          "token": "BadReceipt(CIF_REC_ANCHOR_LAG)"
+        }
+      ],
+      "spec": "HUB-S3",
+      "status": "ENFORCED",
+      "test": [
+        {
+          "file": "contracts/test/Hub.t.sol",
+          "token": "test_settle_anchor_lag_and_old_set_after_publication"
+        }
+      ]
+    },
+    {
+      "claim": "A receipt older than the governing set's maximum receipt age, or dated in the future, is refused.",
+      "id": "C-V15-07",
+      "source": [
+        {
+          "file": "contracts/src/InferenceHub.sol",
+          "token": "rec.maxReceiptAge"
+        }
+      ],
+      "spec": "HUB-S4",
+      "status": "ENFORCED",
+      "test": [
+        {
+          "file": "contracts/test/Hub.t.sol",
+          "token": "test_settle_window_and_age_boundaries"
+        }
+      ]
+    },
+    {
+      "claim": "Tier and agreement threshold k in the receipt must equal those the consumer requested.",
+      "id": "C-V15-08",
+      "source": [
+        {
+          "file": "contracts/src/InferenceHub.sol",
+          "token": "BadReceipt(CIF_REC_TIER)"
+        }
+      ],
+      "spec": "HUB-S8",
+      "status": "ENFORCED",
+      "test": [
+        {
+          "file": "contracts/test/Hub.t.sol",
+          "token": "test_settle_tier_legs"
+        }
+      ]
+    },
+    {
+      "claim": "The attester bitmap may name only members of the governing set's roster, and a tier-2 receipt settles only with at least t attesters: t = (n + f) / 2 + 1 for a direct-mode settle (r40's uniqueness bound, not f + 1), and f + 1 through the forwarder, which checks the signatures itself; a larger k raises the bar and can never lower it.",
+      "id": "C-V15-09",
+      "source": [
+        {
+          "file": "contracts/src/InferenceHub.sol",
+          "token": "Leg L7"
+        }
+      ],
+      "spec": "HUB-S8",
+      "status": "ENFORCED",
+      "test": [
+        {
+          "file": "contracts/test/Hub.t.sol",
+          "token": "test_settle_tier2_threshold_has_t_floor"
+        },
+        {
+          "file": "contracts/test/Hub.t.sol",
+          "token": "test_settle_tier2_floor_is_the_uniqueness_bound_beyond_three_f_plus_one"
+        },
+        {
+          "file": "contracts/test/Hub.t.sol",
+          "token": "test_settle_attester_bound_is_the_governing_sets_roster_not_the_heads"
+        }
+      ]
+    },
+    {
+      "claim": "The output commitment is bound to the request id, so an answer cannot be replayed to another request.",
+      "id": "C-V15-10",
+      "source": [
+        {
+          "file": "contracts/src/CifTypes.sol",
+          "token": "function outputCommitment"
+        }
+      ],
+      "spec": "HUB-S10",
+      "status": "ENFORCED",
+      "test": [
+        {
+          "file": "contracts/test/Hub.t.sol",
+          "token": "test_settle_binding_legs"
+        },
+        {
+          "file": "contracts/test/Vectors.t.sol",
+          "token": "test_request_id_and_output_commitment"
+        }
+      ]
+    },
+    {
+      "claim": "A request settles once; a settled, expired or unknown request cannot be settled again.",
+      "id": "C-V15-11",
+      "source": [
+        {
+          "file": "contracts/src/InferenceHub.sol",
+          "token": "revert NotOpen("
+        }
+      ],
+      "spec": "HUB-S12",
+      "status": "ENFORCED",
+      "test": [
+        {
+          "file": "contracts/test/Hub.t.sol",
+          "token": "test_settle_unknown_and_twice_and_expired"
+        }
+      ]
+    },
+    {
+      "claim": "Settlement after the deadline is refused, and a refund is possible only after the deadline.",
+      "id": "C-V15-12",
+      "source": [
+        {
+          "file": "contracts/src/InferenceHub.sol",
+          "token": "revert PastDeadline("
+        },
+        {
+          "file": "contracts/src/InferenceHub.sol",
+          "token": "revert NotYetExpired("
+        }
+      ],
+      "spec": "HUB-S2, HUB-M4",
+      "status": "ENFORCED",
+      "test": [
+        {
+          "file": "contracts/test/Hub.t.sol",
+          "token": "test_refund_after_deadline_only"
+        }
+      ]
+    },
+    {
+      "claim": "A token that charges a fee on transfer or returns false is refused at request time.",
+      "id": "C-V15-13",
+      "source": [
+        {
+          "file": "contracts/src/InferenceHub.sol",
+          "token": "revert TokenMisbehaved()"
+        }
+      ],
+      "spec": "HUB-R5",
+      "status": "ENFORCED",
+      "test": [
+        {
+          "file": "contracts/test/Hub.t.sol",
+          "token": "test_request_refuses_fee_on_transfer_and_false_returning_tokens"
+        }
+      ]
+    },
+    {
+      "claim": "A consumer callback that reverts cannot block settlement; the result stays readable and CallbackFailed is emitted.",
+      "id": "C-V15-14",
+      "source": [
+        {
+          "file": "contracts/src/InferenceHub.sol",
+          "token": "CallbackFailed("
+        }
+      ],
+      "spec": "HUB-D1",
+      "status": "ENFORCED",
+      "test": [
+        {
+          "file": "contracts/test/Hub.t.sol",
+          "token": "test_callback_revert_does_not_block_settlement"
+        }
+      ]
+    },
+    {
+      "claim": "A relayer cannot make settlement succeed while starving the callback of gas (floor callbackGas*64/63 + 60000).",
+      "id": "C-V15-15",
+      "source": [
+        {
+          "file": "contracts/src/InferenceHub.sol",
+          "token": "revert InsufficientGas()"
+        }
+      ],
+      "spec": "HUB-D2",
+      "status": "ENFORCED",
+      "test": [
+        {
+          "file": "contracts/test/Hub.t.sol",
+          "token": "test_callback_gas_starvation_reverts_the_settlement"
+        },
+        {
+          "file": "contracts/test/Hub.t.sol",
+          "token": "test_callback_gas_floor_holds_for_every_relay_that_could_verify_but_not_deliver"
+        }
+      ]
+    },
+    {
+      "claim": "A callback cannot re-enter the hub.",
+      "id": "C-V15-16",
+      "source": [
+        {
+          "file": "contracts/src/InferenceHub.sol",
+          "token": "error Locked()"
+        }
+      ],
+      "spec": "HUB-D1",
+      "status": "ENFORCED",
+      "test": [
+        {
+          "file": "contracts/test/Hub.t.sol",
+          "token": "test_callback_reentrancy_is_locked_out"
+        }
+      ]
+    },
+    {
+      "claim": "A result becomes final only after its finality window, once; finalize before the window or twice reverts.",
+      "id": "C-V15-17",
+      "source": [
+        {
+          "file": "contracts/src/InferenceHub.sol",
+          "token": "revert FinalityPending("
+        },
+        {
+          "file": "contracts/src/InferenceHub.sol",
+          "token": "revert AlreadyFinal()"
+        }
+      ],
+      "spec": "HUB-D3, HUB-D4",
+      "status": "ENFORCED",
+      "test": [
+        {
+          "file": "contracts/test/Hub.t.sol",
+          "token": "test_finality_window_and_finalize"
+        }
+      ]
+    },
+    {
+      "claim": "Two authentic conflicting receipts for one request, each under an anchor set the request could have been settled under (r68, C-R68-01), void it if open or taint it if settled, except a settled tier-3 request whose two quorums share no signer, which is left to its game (v21 D15a). A tainted request is never final, also when the evidence comes after finality (V19-O9; money already paid stays paid), and the example guard never pays on it.",
+      "id": "C-V15-18",
+      "source": [
+        {
+          "file": "contracts/src/InferenceHub.sol",
+          "token": "ReceiptEquivocation("
+        }
+      ],
+      "spec": "HUB-E1",
+      "status": "ENFORCED",
+      "test": [
+        {
+          "file": "contracts/test/Hub.t.sol",
+          "token": "test_equivocation_voids_open_request_and_refunds"
+        },
+        {
+          "file": "contracts/test/Hub.t.sol",
+          "token": "test_equivocation_taints_settled_request_and_blocks_finality"
+        },
+        {
+          "file": "contracts/test/Consumer.t.sol",
+          "token": "test_equivocating_quorum_taints_an_approval_and_the_guard_never_pays"
+        },
+        {
+          "file": "contracts/test/Hub.t.sol",
+          "token": "test_equivocation_under_a_set_accepted_while_open_still_binds"
+        }
+      ]
+    },
+    {
+      "claim": "Both receipts offered as equivocation evidence must themselves be authentic and conflicting.",
+      "id": "C-V15-19",
+      "source": [
+        {
+          "file": "contracts/src/InferenceHub.sol",
+          "token": "revert NotConflicting()"
+        }
+      ],
+      "spec": "HUB-E1, HUB-E2",
+      "status": "ENFORCED",
+      "test": [
+        {
+          "file": "contracts/test/Hub.t.sol",
+          "token": "test_equivocation_requires_two_authentic_conflicting_receipts"
+        },
+        {
+          "file": "contracts/test/Hub.t.sol",
+          "token": "test_equivocation_first_bundle_must_be_authentic_too"
+        }
+      ]
+    },
+    {
+      "claim": "A roster must have 1 to 31 distinct non-zero members with n > 3f.",
+      "id": "C-V15-20",
+      "source": [
+        {
+          "file": "contracts/src/AnchorSetRegistry.sol",
+          "token": "revert BadFaultBound("
+        }
+      ],
+      "spec": "REG-2",
+      "status": "ENFORCED",
+      "test": [
+        {
+          "file": "contracts/test/Registry.t.sol",
+          "token": "test_ctor_n_not_above_3f"
+        },
+        {
+          "file": "contracts/test/Registry.t.sol",
+          "token": "test_ctor_roster_duplicate"
+        }
+      ]
+    },
+    {
+      "claim": "An anchor set must advance the sequence and name its predecessor's digest.",
+      "id": "C-V15-21",
+      "source": [
+        {
+          "file": "contracts/src/AnchorSetRegistry.sol",
+          "token": "revert SequenceDoesNotAdvance("
+        },
+        {
+          "file": "contracts/src/AnchorSetRegistry.sol",
+          "token": "revert SupersedesMismatch("
+        }
+      ],
+      "spec": "REG-5",
+      "status": "ENFORCED",
+      "test": [
+        {
+          "file": "contracts/test/Registry.t.sol",
+          "token": "test_publish_sequence_must_advance"
+        },
+        {
+          "file": "contracts/test/Registry.t.sol",
+          "token": "test_publish_supersedes_must_match_head"
+        }
+      ]
+    },
+    {
+      "claim": "Changing the publishers (donId, configVersion, f or the roster) needs a quorum of the previous roster and a quorum of the new one over the same payload (direct mode).",
+      "id": "C-V15-22",
+      "source": [
+        {
+          "file": "contracts/src/AnchorSetRegistry.sol",
+          "token": "revert UnexpectedRotationBundle()"
+        }
+      ],
+      "spec": "REG-6, REG-7",
+      "status": "ENFORCED",
+      "test": [
+        {
+          "file": "contracts/test/Registry.t.sol",
+          "token": "test_rotation_needs_old_and_new_quorum_and_works"
+        },
+        {
+          "file": "contracts/test/Registry.t.sol",
+          "token": "test_rotation_next_must_carry_identical_payload"
+        }
+      ]
+    },
+    {
+      "claim": "Two authentic conflicting anchor sets from the predecessor's roster freeze the registry when the evidence is timely (r69, REG-10c); it stays frozen and refuses requests and settlement.",
+      "id": "C-V15-23",
+      "source": [
+        {
+          "file": "contracts/src/AnchorSetRegistry.sol",
+          "token": "revert Frozen()"
+        }
+      ],
+      "spec": "REG-10",
+      "status": "ENFORCED",
+      "test": [
+        {
+          "file": "contracts/test/Registry.t.sol",
+          "token": "test_equivocation_freezes_registry"
+        },
+        {
+          "file": "contracts/test/Hub.t.sol",
+          "token": "test_settle_refused_while_registry_is_frozen"
+        }
+      ]
+    },
+    {
+      "claim": "In direct mode a foreign, duplicate or malformed signature reverts even when a quorum is otherwise present; a high-s twin counts as a duplicate.",
+      "id": "C-V15-24",
+      "source": [
+        {
+          "file": "contracts/src/ReportLib.sol",
+          "token": "revert ForeignSigner("
+        },
+        {
+          "file": "contracts/src/ReportLib.sol",
+          "token": "revert DuplicateSigner("
+        }
+      ],
+      "spec": "SIG-1..SIG-3",
+      "status": "ENFORCED",
+      "test": [
+        {
+          "file": "contracts/test/Registry.t.sol",
+          "token": "test_publish_foreign_and_duplicate_signers_revert_even_with_quorum_present"
+        },
+        {
+          "file": "contracts/test/Registry.t.sol",
+          "token": "test_publish_malleated_high_s_signature_counts_as_duplicate"
+        }
+      ]
+    },
+    {
+      "claim": "No single-byte change to a signed report is accepted (every byte is inside the signed digest).",
+      "id": "C-V15-25",
+      "source": [
+        {
+          "file": "contracts/src/ReportLib.sol",
+          "token": "function signedDigest"
+        }
+      ],
+      "spec": "P4",
+      "status": "ENFORCED",
+      "test": [
+        {
+          "file": "contracts/test/Hub.t.sol",
+          "token": "testFuzz_any_single_byte_flip_of_a_signed_report_reverts"
+        }
+      ]
+    },
+    {
+      "claim": "Forwarder metadata must be exactly 64 bytes, and the entrypoint answers only to the pinned forwarder with the pinned workflow owner.",
+      "id": "C-V15-26",
+      "source": [
+        {
+          "file": "contracts/src/ReportLib.sol",
+          "token": "revert BadForwarderMetadata("
+        },
+        {
+          "file": "contracts/src/InferenceHub.sol",
+          "token": "revert NotForwarder("
+        }
+      ],
+      "spec": "REG-9",
+      "status": "ENFORCED",
+      "test": [
+        {
+          "file": "contracts/test/Hub.t.sol",
+          "token": "test_forwarder_metadata_must_be_exactly_64_bytes"
+        },
+        {
+          "file": "contracts/test/Hub.t.sol",
+          "token": "test_forwarder_only_entrypoint_checks"
+        },
+        {
+          "file": "contracts/test/Registry.t.sol",
+          "token": "test_forwarder_mode_refuses_unlisted_workflow_owner_and_role"
+        }
+      ]
+    },
+    {
+      "claim": "A Merkle path longer than 32 or against the zero root proves nothing; a leaf is never proved against a different root.",
+      "id": "C-V15-27",
+      "source": [
+        {
+          "file": "contracts/src/Merkle.sol",
+          "token": "MAX_DEPTH"
+        }
+      ],
+      "spec": "SPEC 4.1",
+      "status": "ENFORCED",
+      "test": [
+        {
+          "file": "contracts/test/Merkle.t.sol",
+          "token": "test_depth_cap_is_32"
+        },
+        {
+          "file": "contracts/test/Merkle.t.sol",
+          "token": "test_zero_root_proves_nothing"
+        },
+        {
+          "file": "contracts/test/Merkle.t.sol",
+          "token": "testFuzz_a_leaf_is_never_proved_against_a_different_root"
+        }
+      ]
+    },
+    {
+      "claim": "Escrow is conserved: the hub's token balance equals open escrow plus unclaimed credits across random request, settle, refund, withdraw, warp and equivocation sequences.",
+      "id": "C-V15-28",
+      "spec": "HUB-M5, P1",
+      "status": "TESTED",
+      "test": [
+        {
+          "file": "contracts/test/Invariant.t.sol",
+          "token": "invariant_token_balance_equals_open_escrow_plus_credits"
+        },
+        {
+          "file": "contracts/test/Hub.t.sol",
+          "token": "testFuzz_settlement_conserves_escrow"
+        }
+      ]
+    },
+    {
+      "claim": "At every moment a result marked final is untainted: equivocation evidence that taints a final request also clears its final mark, so finality can be undone (V19-O9).",
+      "id": "C-V15-29",
+      "spec": "HUB-E1, HUB-D4",
+      "status": "TESTED",
+      "test": [
+        {
+          "file": "contracts/test/Invariant.t.sol",
+          "token": "invariant_final_results_are_untainted"
+        }
+      ]
+    },
+    {
+      "claim": "A DAO treasury consumer acts only on a result for the model and parameters it pinned, from the hub it named, and pays nothing on a reject answer; the flow runs through the real KeystoneForwarder source and through direct relay.",
+      "id": "C-V15-30",
+      "spec": "SPEC 5.4, 10",
+      "status": "TESTED",
+      "test": [
+        {
+          "file": "contracts/test/Consumer.t.sol",
+          "token": "test_dao_flow_through_the_chainlink_forwarder"
+        },
+        {
+          "file": "contracts/test/Consumer.t.sol",
+          "token": "test_dao_flow_in_direct_mode"
+        },
+        {
+          "file": "contracts/test/Consumer.t.sol",
+          "token": "test_proposal_asks_exactly_what_the_dao_pinned"
+        },
+        {
+          "file": "contracts/test/Consumer.t.sol",
+          "token": "test_tier_one_result_is_refused_by_the_hub_before_the_guard_sees_it"
+        }
+      ]
+    },
+    {
+      "claim": "Every digest, domain tag, Merkle path, report header and signed digest the contracts compute is reproduced byte for byte by an independent Python implementation with its own keccak-256 and secp256k1.",
+      "id": "C-V15-31",
+      "spec": "SPEC 4",
+      "status": "TESTED",
+      "test": [
+        {
+          "file": "contracts/test/Vectors.t.sol",
+          "token": "test_anchor_set_digests_and_the_publishers_digest"
+        },
+        {
+          "file": "contracts/test/Vectors.t.sol",
+          "token": "test_receipt_digest"
+        },
+        {
+          "file": "contracts/test/Vectors.t.sol",
+          "token": "test_report_header_payload_digest_and_python_signatures"
+        },
+        {
+          "file": "contracts/test/Vectors.t.sol",
+          "token": "test_keccak_matches_on_every_block_boundary"
+        }
+      ]
+    },
+    {
+      "claim": "Gas on a local test chain (r69's figures, `contracts/bench/HUB-GAS-REPORT.txt`): request 330,276; settle 517,180 with no consumer code and 809,117 with a recording consumer (forge gas report, single tests). SPEC Section 10 gives the earlier editions' figures, among them r18's to r22's 338,101, 531,652 and 823,653.",
+      "id": "C-V15-32",
+      "spec": "SPEC 10",
+      "status": "TESTED",
+      "test": [
+        {
+          "file": "contracts/test/Hub.t.sol",
+          "token": "test_settle_happy_records_result"
+        },
+        {
+          "file": "contracts/test/Hub.t.sol",
+          "token": "test_finality_window_and_finalize"
+        }
+      ]
+    },
+    {
+      "claim": "Tier 4 (a proof that the appraisal accepted the evidence) is design only, with no stub in the repository. The contracts implement tiers 1 and 2, and tier 3 as a reference dispute game bound to receipts, with exact trace specifications for small integer networks (SPEC 8.1 to 8.4). (Corrected in r70: until then this row called tier 3 design only as well, which it has not been since v17.)",
+      "doc": [
+        {
+          "file": "SPEC.md",
+          "token": "## 8. Tiers"
+        }
+      ],
+      "id": "C-V15-33",
+      "spec": "SPEC 8",
+      "status": "DESIGN"
+    },
+    {
+      "claim": "(v15; revised in r70) The ERC-8004 validator exists only as a prototype adapter, `src/adapters/Erc8004CifValidator.sol`, whose verdicts follow the hub (the C-R70 rows). It replaces the v15 design, which would have posted only final results: a certified answer reads 100 `cif-settled` once settled and `cif-final` once final. It has run only in local tests, over registries written from the ERC text and over the ERC's reference registries deployed in the test EVM, never on a public chain or against a registry deployed there.",
+      "doc": [
+        {
+          "file": "SPEC.md",
+          "token": "Nothing ran on a chain."
+        },
+        {
+          "file": "product/PRODUCT-DESIGN.md",
+          "token": "8004"
+        }
+      ],
+      "id": "C-V15-34",
+      "spec": "SPEC 11.2; PRODUCT-DESIGN",
+      "status": "OPEN"
+    },
+    {
+      "claim": "Cross-chain delivery of a receipt digest (a CCIP leg) is not implemented.",
+      "doc": [
+        {
+          "file": "SPEC.md",
+          "token": "V15-O6"
+        }
+      ],
+      "id": "C-V15-35",
+      "spec": "SPEC 12 (V15-O6)",
+      "status": "DESIGN"
+    },
+    {
+      "claim": "At most f of the n oracle signers are faulty; quorum signatures are f+1.",
+      "doc": [
+        {
+          "file": "SPEC.md",
+          "token": "## 9. What is cryptographic, what is economic, what is trusted"
+        }
+      ],
+      "id": "C-V15-36",
+      "spec": "SPEC 9",
+      "status": "ASSUMED"
+    },
+    {
+      "claim": "The enclave vendor roots are unbroken and the machine is where its operator says it is; recent physical memory-bus attacks make this weaker against a physically capable operator.",
+      "doc": [
+        {
+          "file": "research/RELATED-WORK.md",
+          "token": "tee.fail"
+        }
+      ],
+      "id": "C-V15-37",
+      "spec": "SPEC 9, RELATED-WORK",
+      "status": "ASSUMED"
+    },
+    {
+      "claim": "For two or more executors the admitted runtime class makes the output a function of the request: a deterministic decoding policy, and kernels whose results depend neither on the batch a request shares nor on the parallel layout the class allows, nor, in a quorum of different device models, on the device.",
+      "doc": [
+        {
+          "file": "SPEC.md",
+          "token": "deterministic"
+        }
+      ],
+      "id": "C-V15-38",
+      "spec": "SPEC 9 (assumption 5)",
+      "status": "ASSUMED"
+    },
+    {
+      "claim": "Uniqueness of a receipt (only one can reach quorum) needs quorums of more than (n+f)/2 signers (2f+1 when n = 3f+1); the forwarder checks `f+1`, and the design answers with detection and a finality window.",
+      "doc": [
+        {
+          "file": "SPEC.md",
+          "token": "O1 uniqueness needs quorums of more than (n+f)/2 signers (2f+1 when n = 3f+1)"
+        }
+      ],
+      "id": "C-V15-39",
+      "spec": "SPEC 12 (O1)",
+      "status": "OPEN"
+    },
+    {
+      "claim": "No stake or slashing is modelled for a roster operator in forwarder mode (V15-O1): attesters reserve `L` on settlement (C-T3-10) and lose it on a won claim (C-T3-11); watchers bond stake but are not slashed (`WatcherRegistry` states it: seats are paid, not fined); and direct-mode signers are slashed on equivocation (`InferenceHub._slashIntersection`). The forwarder mode's accepted record carries no signer set, so no roster operator is slashable there (V16-O2).",
+      "doc": [
+        {
+          "file": "SPEC.md",
+          "token": "V15-O1 no operator stake or slashing"
+        }
+      ],
+      "id": "C-V15-40",
+      "spec": "SPEC 12",
+      "status": "OPEN"
+    },
+    {
+      "claim": "Nothing is measured on real TEEs or a real DON (V15-O2); all evidence is simulated and all signatures use test keys.",
+      "doc": [
+        {
+          "file": "SPEC.md",
+          "token": "V15-O2 nothing here is measured on real TEEs or a real DON"
+        }
+      ],
+      "id": "C-V15-41",
+      "spec": "SPEC 12",
+      "status": "OPEN"
+    },
+    {
+      "claim": "Forwarder mode does not enforce the roster-rotation rule that direct mode enforces (V15-O3): the accepted record carries no signer set, and the forwarder's verified quorum is the only evidence the registry has. A test pins this behaviour (`test_forwarder_mode_does_not_enforce_rotation_rule_documented_gap`); direct mode enforces it (`publish` verifies the rotation bundle).",
+      "doc": [
+        {
+          "file": "SPEC.md",
+          "token": "V15-O3 in Mode F the registry does not enforce the S4 rotation rule"
+        }
+      ],
+      "id": "C-V15-42",
+      "spec": "SPEC 12",
+      "status": "OPEN"
+    },
+    {
+      "claim": "A tier-1 or tier-2 receipt may carry a packed payee list; the split is bound by payeesDigest inside the receipt digest, the roster is paid only when the digest is zero, and tier 3 refuses a list (V15-O4 closed).",
+      "doc": [
+        {
+          "file": "SPEC.md",
+          "token": "V15-O4"
+        }
+      ],
+      "id": "C-V15-43",
+      "source": [
+        {
+          "file": "contracts/src/InferenceHub.sol",
+          "token": "revert BadReceipt(CIF_REC_PAYEES_DIGEST)"
+        }
+      ],
+      "spec": "SPEC 9",
+      "status": "ENFORCED",
+      "test": [
+        {
+          "file": "contracts/test/Hub.t.sol",
+          "token": "test_r67_packed_split_pays_each_payee_with_the_remainder_to_the_first"
+        }
+      ]
+    },
+    {
+      "claim": "A low-entropy query committed as a bare hash can be guessed offline unless the consumer salts it (V15-O7).",
+      "doc": [
+        {
+          "file": "SPEC.md",
+          "token": "V15-O7"
+        }
+      ],
+      "id": "C-V15-44",
+      "spec": "SPEC 4.2, 12",
+      "status": "OPEN"
+    },
+    {
+      "claim": "The contracts are unaudited.",
+      "doc": [
+        {
+          "file": "VERIFICATION.md",
+          "token": "unaudited"
+        }
+      ],
+      "id": "C-V15-45",
+      "spec": "VERIFICATION",
+      "status": "OPEN"
+    },
+    {
+      "claim": "Equivocation evidence must be two receipt-kind payloads; a signed payload of another kind is refused even when it decodes to a conflicting receipt.",
+      "id": "C-V15-46",
+      "source": [
+        {
+          "file": "contracts/src/InferenceHub.sol",
+          "token": "ra.kind != CifTypes.KIND_RECEIPT || rb.kind != CifTypes.KIND_RECEIPT"
+        }
+      ],
+      "spec": "HUB-E1",
+      "status": "ENFORCED",
+      "test": [
+        {
+          "file": "contracts/test/Hub.t.sol",
+          "token": "test_equivocation_both_payloads_must_be_receipts"
+        }
+      ]
+    },
+    {
+      "claim": "Forwarder mode refuses conflicting reports for a set published under a changed DON configuration as equivocation evidence unless the predecessor's roster signed them (V15-O8). A test pins this behaviour (`test_forwarder_mode_equivocation_evidence_under_the_new_config_is_refused_documented_limit`); the evidence path verifies its own bundle against the predecessor's roster (`AnchorSetRegistry.sol:191`).",
+      "doc": [
+        {
+          "file": "SPEC.md",
+          "token": "V15-O8 in Mode F"
+        }
+      ],
+      "id": "C-V15-47",
+      "spec": "SPEC 6, 12",
+      "status": "OPEN"
+    },
+    {
+      "claim": "Nothing can be deposited in AttesterBond until the deployer has frozen the slasher set, and after that the set cannot change.",
+      "id": "C-V16-01",
+      "source": [
+        {
+          "file": "contracts/src/AttesterBond.sol",
+          "token": "if (!slashersFrozen) revert SlashersNotFrozen();"
+        },
+        {
+          "file": "contracts/src/AttesterBond.sol",
+          "token": "if (msg.sender != deployer) revert NotDeployer(msg.sender);"
+        },
+        {
+          "file": "contracts/src/AttesterBond.sol",
+          "token": "if (slashersFrozen) revert SlashersFrozen();"
+        }
+      ],
+      "spec": "HUB-X2",
+      "status": "ENFORCED",
+      "test": [
+        {
+          "file": "contracts/test/Bond.t.sol",
+          "token": "test_deposit_is_refused_until_the_slasher_set_is_frozen"
+        },
+        {
+          "file": "contracts/test/Bond.t.sol",
+          "token": "test_only_the_deployer_names_slashers_and_freezes_once"
+        }
+      ]
+    },
+    {
+      "claim": "Money an owner has asked to withdraw, and stake reserved for a live tier-3 receipt, are never slashable, and a slasher takes at most the free part of the bond (`bondOf - pendingOf - reservedOf`).",
+      "id": "C-V16-02",
+      "source": [
+        {
+          "file": "contracts/src/AttesterBond.sol",
+          "token": "return bondOf[who] - pendingOf[who] - reservedOf[who];"
+        },
+        {
+          "file": "contracts/src/AttesterBond.sol",
+          "token": "taken = amount < slashable ? amount : slashable;"
+        }
+      ],
+      "spec": "HUB-X1",
+      "status": "ENFORCED",
+      "test": [
+        {
+          "file": "contracts/test/Bond.t.sol",
+          "token": "test_slash_takes_at_most_the_slashable_part_and_pays_the_beneficiary"
+        },
+        {
+          "file": "contracts/test/Slash.t.sol",
+          "token": "test_pending_stake_is_not_slashed"
+        },
+        {
+          "file": "contracts/test/Bond.t.sol",
+          "token": "testFuzz_bond_always_covers_pending_and_the_balance"
+        },
+        {
+          "file": "contracts/test/S4Invariants.t.sol",
+          "token": "test_row4_the_reserved_recovery_survives_a_generic_slash"
+        }
+      ]
+    },
+    {
+      "claim": "A pending unbond is paid out only after the cooldown; cancelling puts it back under the slasher.",
+      "id": "C-V16-03",
+      "source": [
+        {
+          "file": "contracts/src/AttesterBond.sol",
+          "token": "if (block.timestamp < ready) revert NotReady(ready);"
+        }
+      ],
+      "spec": "HUB-X4",
+      "status": "ENFORCED",
+      "test": [
+        {
+          "file": "contracts/test/Bond.t.sol",
+          "token": "test_unbond_moves_money_out_of_reach_and_pays_after_the_cooldown"
+        },
+        {
+          "file": "contracts/test/Bond.t.sol",
+          "token": "test_cancel_puts_the_pending_amount_back_under_the_slasher"
+        }
+      ]
+    },
+    {
+      "claim": "Receipt equivocation slashes only the addresses that signed BOTH conflicting bundles, for their whole free stake; since v20 `equivocationBurnBps` of it (never zero) burns and the payee's share rounds down, so a signer that reports itself through another address keeps at most the unburned share.",
+      "id": "C-V16-04",
+      "source": [
+        {
+          "file": "contracts/src/InferenceHub.sol",
+          "token": "if (rosterB[j] == who) {"
+        },
+        {
+          "file": "contracts/src/AttesterBond.sol",
+          "token": "function slash(address who, uint256 amount, address beneficiary)"
+        },
+        {
+          "file": "contracts/src/InferenceHub.sol",
+          "token": "uint256 pay = (free * (10_000 - equivocationBurnBps)) / 10_000;"
+        },
+        {
+          "file": "contracts/src/InferenceHub.sol",
+          "token": "if (equivocationBurnBps_ == 0 || equivocationBurnBps_ > 10_000) revert BadBurn(equivocationBurnBps_);"
+        }
+      ],
+      "spec": "HUB-E3, HUB-X5",
+      "status": "ENFORCED",
+      "test": [
+        {
+          "file": "contracts/test/Slash.t.sol",
+          "token": "test_settled_equivocation_slashes_the_intersection_to_the_requester"
+        },
+        {
+          "file": "contracts/test/Slash.t.sol",
+          "token": "test_disjoint_quorums_prove_no_individual_fault_and_slash_nobody"
+        },
+        {
+          "file": "contracts/test/Slash.t.sol",
+          "token": "test_a_self_report_keeps_at_most_the_unburned_share"
+        },
+        {
+          "file": "contracts/test/S4Invariants.t.sol",
+          "token": "test_the_equivocation_split_rounds_against_self_recovery"
+        },
+        {
+          "file": "contracts/test/S4Survivors.t.sol",
+          "token": "test_a_zero_equivocation_burn_is_refused"
+        }
+      ]
+    },
+    {
+      "claim": "The slashed stake goes to the requester for a settled request and to the finder otherwise: an open request is refunded when the report voids it and a voided one was refunded already, so a later decisive pair on a voided request pays the finder.",
+      "id": "C-V16-05",
+      "source": [
+        {
+          "file": "contracts/src/InferenceHub.sol",
+          "token": "was == Status.Settled ? q.requester : msg.sender"
+        }
+      ],
+      "spec": "HUB-E3",
+      "status": "ENFORCED",
+      "test": [
+        {
+          "file": "contracts/test/Slash.t.sol",
+          "token": "test_settled_equivocation_slashes_the_intersection_to_the_requester"
+        },
+        {
+          "file": "contracts/test/Slash.t.sol",
+          "token": "test_open_equivocation_slashes_to_the_finder_not_the_requester"
+        },
+        {
+          "file": "contracts/test/Slash.t.sol",
+          "token": "test_a_second_report_on_a_voided_request_pays_the_finder"
+        }
+      ]
+    },
+    {
+      "claim": "An accepted anchor set records the bitmap of its signers, and registry equivocation slashes the publishers set in both bitmaps.",
+      "id": "C-V16-06",
+      "source": [
+        {
+          "file": "contracts/src/AnchorSetRegistry.sol",
+          "token": "acceptedBitmap: bitmap"
+        },
+        {
+          "file": "contracts/src/AnchorSetRegistry.sol",
+          "token": "if ((accepted & bit) == 0 || (evidence & bit) == 0) continue;"
+        }
+      ],
+      "spec": "REG-10b",
+      "status": "ENFORCED",
+      "test": [
+        {
+          "file": "contracts/test/Registry.t.sol",
+          "token": "test_equivocation_slashes_the_publishers_that_signed_both_sets"
+        }
+      ]
+    },
+    {
+      "claim": "Forwarder mode: an accepted record stores no signer bitmap — the KeystoneForwarder (chainlink-evm pin b6427ea1f4847d640abdf24dbd6c6f01d7799d59) reports the workflow metadata and the report without the quorum (`AnchorSetRegistry.sol:172-174`, `InferenceHub.sol:246`), so `reportEquivocation` freezes the registry but cannot slash: `acc.acceptedBitmap == 0` makes the intersection empty. `test_forwarder_mode_stores_no_bitmap_and_slashes_nothing` pins the zero bitmap and the freeze over a registry without a bond contract, where no slash could happen anyway; since r69 `test_r69_forwarder_mode_late_evidence_neither_freezes_nor_slashes` shows the slash half with every publisher bonded, and that only timely evidence freezes, so late evidence about such a record neither freezes nor slashes and changes no state (it emits `LateAnchorEquivocation`, and with a bond contract an `EquivocationSlashed` with zero signers and a zero total). Direct mode's accepted bitmaps work and slash. The tree records this as an open item (V16-O2), not a defect.",
+      "doc": [
+        {
+          "file": "SPEC.md",
+          "token": "V16-O2 a record accepted in Mode F"
+        },
+        {
+          "file": "SPEC.md",
+          "token": "and late evidence changes no state, as in a registry deployed"
+        }
+      ],
+      "id": "C-V16-07",
+      "spec": "SPEC 5.1, 12; REG-10b, REG-10c",
+      "status": "OPEN",
+      "test": [
+        {
+          "file": "contracts/test/Registry.t.sol",
+          "token": "function test_forwarder_mode_stores_no_bitmap_and_slashes_nothing()"
+        },
+        {
+          "file": "contracts/test/Registry.t.sol",
+          "token": "function test_r69_forwarder_mode_late_evidence_neither_freezes_nor_slashes()"
+        }
+      ]
+    },
+    {
+      "claim": "Slashing is capped at the free stake; for tiers 1 and 2 it is not tracked per receipt (since v20 tier 3 reserves each receipt's liability, C-T3-10), and a consumer that acted on a later-tainted result has no insurance claim (V16-O1 narrowed, V16-O3).",
+      "demo": [
+        {
+          "file": "v20-evidence/s4a/S4Gaps.t.sol",
+          "token": "test_gap_fee_the_attester_keeps_its_payment_after_losing"
+        }
+      ],
+      "doc": [
+        {
+          "file": "SPEC.md",
+          "token": "V16-O1 slashing is capped"
+        },
+        {
+          "file": "SPEC.md",
+          "token": "**V16-O1** — for tier 3, exposure is booked per receipt"
+        }
+      ],
+      "id": "C-V16-08",
+      "spec": "SPEC 12",
+      "status": "OPEN"
+    },
+    {
+      "claim": "The disputed interval strictly shrinks every round, at least halving it, and an interval of one transition accepts no further reveal.",
+      "id": "C-RE-01",
+      "source": [
+        {
+          "file": "contracts/src/DisputeBisection.sol",
+          "token": "if (c.hi - c.lo < 2) revert Converged(c.lo, c.hi);"
+        }
+      ],
+      "spec": "RE-3",
+      "status": "ENFORCED",
+      "test": [
+        {
+          "file": "contracts/test/Dispute.t.sol",
+          "token": "testFuzz_the_interval_always_strictly_halves"
+        },
+        {
+          "file": "contracts/test/Dispute.t.sol",
+          "token": "test_a_reveal_on_a_converged_interval_reverts"
+        }
+      ]
+    },
+    {
+      "claim": "Every state either side shows is proven against that side's own root at an index the contract supplies; a state from another tree or another index reverts.",
+      "id": "C-RE-02",
+      "source": [
+        {
+          "file": "contracts/src/DisputeBisection.sol",
+          "token": "return Merkle.verify(p.path, root, _leaf(index, p.state));"
+        },
+        {
+          "file": "contracts/src/DisputeBisection.sol",
+          "token": "keccak256(abi.encodePacked(index, state))"
+        }
+      ],
+      "spec": "RE-1, RE-2, RE-3",
+      "status": "ENFORCED",
+      "test": [
+        {
+          "file": "contracts/test/Dispute.t.sol",
+          "token": "test_a_reveal_must_prove_against_the_revealers_own_root_at_the_midpoint"
+        },
+        {
+          "file": "contracts/test/Dispute.t.sol",
+          "token": "test_answer_must_start_from_the_claims_input_and_end_in_the_disputed_output"
+        },
+        {
+          "file": "contracts/test/Dispute.t.sol",
+          "token": "test_open_rejects_degenerate_input"
+        }
+      ]
+    },
+    {
+      "claim": "A verifier that accepts both transitions or neither decides nothing: the call reverts and no money moves. (A verifier that accepts a wrong successor is not detected: it is the trust root, C-RE-06.)",
+      "id": "C-RE-03",
+      "source": [
+        {
+          "file": "contracts/src/DisputeBisection.sol",
+          "token": "if (challengerStepValid == respondentStepValid) revert Undecidable(challengerStepValid);"
+        }
+      ],
+      "spec": "RE-4",
+      "status": "ENFORCED",
+      "test": [
+        {
+          "file": "contracts/test/Dispute.t.sol",
+          "token": "test_a_verifier_that_accepts_everything_decides_nothing"
+        },
+        {
+          "file": "contracts/test/Dispute.t.sol",
+          "token": "test_a_verifier_that_refuses_everything_moves_no_money_and_times_out_into_refunds"
+        }
+      ]
+    },
+    {
+      "claim": "A claim id is single-use, a finished claim accepts no further move, and the game never touches a hub's escrow.",
+      "id": "C-RE-04",
+      "source": [
+        {
+          "file": "contracts/src/DisputeBisection.sol",
+          "token": "revert ClaimExists(claimId)"
+        },
+        {
+          "file": "contracts/src/DisputeBisection.sol",
+          "token": "if (c.stage == 3) revert AlreadyDecided(claimId);"
+        }
+      ],
+      "spec": "RE-6, RE-7",
+      "status": "ENFORCED",
+      "test": [
+        {
+          "file": "contracts/test/Dispute.t.sol",
+          "token": "test_a_claim_cannot_be_reopened_or_answered_twice"
+        },
+        {
+          "file": "contracts/test/Dispute.t.sol",
+          "token": "test_a_finished_claim_accepts_no_further_move"
+        }
+      ]
+    },
+    {
+      "claim": "A token that reports success without moving the exact amount reverts the call, on deposit and on payout; a transfer call that reverts or answers anything but no data or exactly `true` is refused by name (`TransferFailed`), and a token that answers with no data works.",
+      "id": "C-RE-05",
+      "source": [
+        {
+          "file": "contracts/src/DisputeBisection.sol",
+          "token": "if (token.balanceOf(address(this)) != before + amount) revert TokenMisbehaved();"
+        },
+        {
+          "file": "contracts/src/DisputeBisection.sol",
+          "token": "if (token.balanceOf(address(this)) != before - amount) revert TokenMisbehaved();"
+        },
+        {
+          "file": "contracts/src/DisputeBisection.sol",
+          "token": "if (!ok || (ret.length != 0 && (ret.length < 32 || abi.decode(ret, (uint256)) != 1))) revert TransferFailed(to, amount);"
+        }
+      ],
+      "spec": "RE-8",
+      "status": "ENFORCED",
+      "test": [
+        {
+          "file": "contracts/test/Dispute.t.sol",
+          "token": "test_a_token_that_moves_nothing_cannot_be_used"
+        },
+        {
+          "file": "contracts/test/Dispute.t.sol",
+          "token": "test_a_token_that_does_not_pay_out_cannot_settle"
+        },
+        {
+          "file": "contracts/test/Dispute.t.sol",
+          "token": "test_a_token_that_refuses_a_transfer_is_named"
+        },
+        {
+          "file": "contracts/test/Dispute.t.sol",
+          "token": "test_a_token_answer_other_than_true_or_nothing_is_a_named_refusal"
+        },
+        {
+          "file": "contracts/test/Dispute.t.sol",
+          "token": "test_a_token_that_returns_nothing_still_works"
+        },
+        {
+          "file": "contracts/test/Dispute.t.sol",
+          "token": "test_a_token_without_code_fails_at_the_first_balance_read"
+        }
+      ]
+    },
+    {
+      "claim": "T3 as named promises bisection over encrypted execution; nothing here encrypts anything, and every trace comes from an interpreter of its specification (the toy runtime, QVM v1 since v18, or QVM v2 since v19), not from an engine on real hardware. This is a game reference, not a tier.",
+      "doc": [
+        {
+          "file": "SPEC.md",
+          "token": "a bisection over\n*encrypted* inputs"
+        }
+      ],
+      "id": "C-RE-06",
+      "spec": "Section 8.1",
+      "status": "OPEN"
+    },
+    {
+      "claim": "Against a verifier that accepts exactly the true successor, compared byte for byte, a side whose tree is the true trace and which moves and settles in time wins, whatever states the other side's tree lets it reveal (fuzzed in both roles with a tree holding two states per index, trace lengths 1 to 64; in half the runs the wrong states keep the true value and differ only in the bytes after it). The toy verifier accepts exactly one output per input.",
+      "id": "C-RE-07",
+      "source": [
+        {
+          "file": "contracts/src/DisputeBisection.sol",
+          "token": "both roots hold the same state at `lo`, and different states at `hi`."
+        }
+      ],
+      "spec": "RE-4, Section 8.1",
+      "status": "TESTED",
+      "test": [
+        {
+          "file": "contracts/test/Dispute.t.sol",
+          "token": "testFuzz_an_honest_challenger_wins_whatever_the_respondent_reveals"
+        },
+        {
+          "file": "contracts/test/Dispute.t.sol",
+          "token": "testFuzz_an_honest_respondent_wins_whatever_the_challenger_reveals"
+        },
+        {
+          "file": "contracts/test/Dispute.t.sol",
+          "token": "test_a_difference_hidden_in_ignored_bytes_still_loses"
+        },
+        {
+          "file": "contracts/test/Dispute.t.sol",
+          "token": "test_the_toy_verifier_accepts_exactly_one_output_per_input"
+        }
+      ]
+    },
+    {
+      "claim": "A converged dispute nobody settles in time, an undecidable one included, returns each side its own bond and names no winner; a missed mid-game turn costs only the side whose turn it was.",
+      "id": "C-RE-08",
+      "source": [
+        {
+          "file": "contracts/src/DisputeBisection.sol",
+          "token": "emit Unresolved(claimId);"
+        },
+        {
+          "file": "contracts/src/DisputeBisection.sol",
+          "token": "address loser = c.turn == 0 ? c.respondent : c.challenger;"
+        }
+      ],
+      "spec": "RE-5",
+      "status": "ENFORCED",
+      "test": [
+        {
+          "file": "contracts/test/Dispute.t.sol",
+          "token": "test_a_converged_game_nobody_settles_refunds_each_side"
+        },
+        {
+          "file": "contracts/test/Dispute.t.sol",
+          "token": "test_a_silent_challenger_mid_game_loses_its_bond"
+        },
+        {
+          "file": "contracts/test/Dispute.t.sol",
+          "token": "test_a_silent_respondent_mid_game_loses_its_bond"
+        }
+      ]
+    },
+    {
+      "claim": "(v17) A tier-3 claim's terms are derived from the receipt the hub stored and the request it answers (the defending root, steps and disputed output from the trace leaf the receipt was settled with, and no other leaf of its evidence, state 0 from the specification, the bond from the escrow, the id from the request, the challenger's root and, since v20, the challenger; since v22 a deferred receipt's root comes from the attester's binding answer, C-V22-07, and a prefix claim takes its steps from the challenger's `h` and has no output term, C-V22-03), and a challenger's win on a live receipt makes it INVALID, taints it and discharges its attester's liability.",
+      "doc": [
+        {
+          "file": "SPEC.md",
+          "token": "Section 8.2 is that integration (v17)."
+        }
+      ],
+      "id": "C-RE-09",
+      "source": [
+        {
+          "file": "contracts/src/ReceiptDispute.sol",
+          "token": "if (CifTypes.receiptDigest(r) != q.receiptDigest) revert WrongReceipt(r.requestId);"
+        },
+        {
+          "file": "contracts/src/ReceiptDispute.sol",
+          "token": "if (CifTypes.traceLeaf(t) != settledTraceOf[r.requestId]) revert NotTheSettledTrace(r.requestId);"
+        },
+        {
+          "file": "contracts/src/ReceiptDispute.sol",
+          "token": "if (keccak256(o.first.state) != keccak256(s0)) revert BadStart(r.requestId);"
+        },
+        {
+          "file": "contracts/src/ReceiptDispute.sol",
+          "token": "hub.taint(id);"
+        },
+        {
+          "file": "contracts/src/DisputeBisection.sol",
+          "token": "c.steps = h;"
+        },
+        {
+          "file": "contracts/src/ReceiptDispute.sol",
+          "token": "else if (boundRoot[ch.requestId] != 0) {"
+        }
+      ],
+      "spec": "T3-4, T3-7, T3-21, T3-22, Section 8.2",
+      "status": "ENFORCED",
+      "test": [
+        {
+          "file": "contracts/test/T3.t.sol",
+          "token": "test_a_lying_receipt_is_tainted_and_its_attester_slashed"
+        },
+        {
+          "file": "contracts/test/T3.t.sol",
+          "token": "test_a_challenge_must_name_the_stored_receipt_and_its_trace_leaf"
+        },
+        {
+          "file": "contracts/test/T3.t.sol",
+          "token": "test_the_challengers_state_zero_is_the_specifications_not_its_own"
+        },
+        {
+          "file": "contracts/test/T3.t.sol",
+          "token": "test_only_the_trace_leaf_the_receipt_was_settled_with_can_be_challenged"
+        },
+        {
+          "file": "contracts/test/M2.t.sol",
+          "token": "test_prefix_claim_ids_bind_the_domain_and_h"
+        },
+        {
+          "file": "contracts/test/T3D.t.sol",
+          "token": "test_the_bound_root_answers_every_later_claim_and_cannot_change"
+        }
+      ]
+    },
+    {
+      "claim": "A bond whose double would overflow is refused at open, so a payout of 2 x bond can always be computed.",
+      "id": "C-RE-10",
+      "source": [
+        {
+          "file": "contracts/src/DisputeBisection.sol",
+          "token": "if (bond > type(uint256).max / 2) revert BondTooLarge(bond);"
+        }
+      ],
+      "spec": "RE-1",
+      "status": "ENFORCED",
+      "test": [
+        {
+          "file": "contracts/test/Dispute.t.sol",
+          "token": "test_the_largest_accepted_bond_still_pays_out"
+        },
+        {
+          "file": "contracts/test/Dispute.t.sol",
+          "token": "test_open_rejects_degenerate_input"
+        }
+      ]
+    },
+    {
+      "claim": "A whole dispute over 4,294,967,295 steps (the uint32 maximum) settles in 32 rounds and 67 transactions for about 5.5 million gas, with no transaction above about 372 thousand gas (local EVM, shanghai rules, each call measured as its own transaction).",
+      "id": "C-RE-11",
+      "spec": "Section 8.1",
+      "status": "TESTED",
+      "test": [
+        {
+          "file": "contracts/bench/DisputeGas.t.sol",
+          "token": "_report(type(uint32).max, 3_000_000_001);"
+        },
+        {
+          "file": "contracts/bench/GAS-RECEIPT.txt",
+          "token": "steps 4294967295"
+        }
+      ]
+    },
+    {
+      "claim": "Every state a party proves (except the respondent's state 0, equal by hash to the challenger's, which `open` publishes) is published with its party and index in a `StateShown` event, so a third party that reads only the logs and `claimOf` can settle a converged game, including after a reveal made through another contract.",
+      "id": "C-RE-12",
+      "source": [
+        {
+          "file": "contracts/src/DisputeBisection.sol",
+          "token": "event StateShown(bytes32 indexed claimId, address indexed party, uint32 index, bytes state);"
+        }
+      ],
+      "spec": "Section 8.1",
+      "status": "TESTED",
+      "test": [
+        {
+          "file": "contracts/test/Dispute.t.sol",
+          "token": "test_anyone_can_settle_from_the_logs_alone"
+        },
+        {
+          "file": "contracts/test/Dispute.t.sol",
+          "token": "test_every_move_is_published_with_its_terms"
+        }
+      ]
+    },
+    {
+      "claim": "Every state either side proves is at most the deployment's `maxStateBytes` long, so a `decide` carries at most three states of that size and a side cannot make settlement too large to send by revealing an oversized state, directly or through a contract.",
+      "id": "C-RE-13",
+      "source": [
+        {
+          "file": "contracts/src/DisputeBisection.sol",
+          "token": "if (p.state.length > maxStateBytes) revert StateTooLarge(p.state.length, maxStateBytes);"
+        },
+        {
+          "file": "contracts/src/DisputeBisection.sol",
+          "token": "if (maxStateBytes_ == 0) revert ZeroStateSize();"
+        }
+      ],
+      "spec": "RE-9",
+      "status": "ENFORCED",
+      "test": [
+        {
+          "file": "contracts/test/Dispute.t.sol",
+          "token": "test_a_state_longer_than_the_cap_is_refused_wherever_it_is_proven"
+        },
+        {
+          "file": "contracts/test/Dispute.t.sol",
+          "token": "test_constructor_rejects_zero_inputs"
+        }
+      ]
+    },
+    {
+      "claim": "An honest receipt stands against any lying challenger, and an honest challenger beats any lying receipt, with the money of Section 8.2's table, given an exact specification (fuzzed in both roles against a liar whose tree holds the true and the wrong state at every index from the fault on and which shows either at each reveal; trace lengths 1 to 40; in half the runs the wrong states keep every value and differ only in the bytes after it).",
+      "id": "C-T3-01",
+      "spec": "T3-4 to T3-7, Section 8.2",
+      "status": "TESTED",
+      "test": [
+        {
+          "file": "contracts/test/T3.t.sol",
+          "token": "testFuzz_an_honest_challenger_beats_any_lying_receipt"
+        },
+        {
+          "file": "contracts/test/T3.t.sol",
+          "token": "testFuzz_an_honest_receipt_beats_any_lying_challenger"
+        }
+      ]
+    },
+    {
+      "claim": "A tier-3 result cannot become final, and `isFinal` answers false, while a challenge against it is live; since v20 it becomes final only as a VALID receipt, so a receipt a game made INVALID, or one closed INDETERMINATE, never becomes final.",
+      "id": "C-T3-02",
+      "source": [
+        {
+          "file": "contracts/src/InferenceHub.sol",
+          "token": "if (live != 0) revert DisputeLive(live);"
+        },
+        {
+          "file": "contracts/src/InferenceHub.sol",
+          "token": "&& (q.p.tier != CifTypes.TIER_T3 || disputes.canFinalize(id));"
+        },
+        {
+          "file": "contracts/src/InferenceHub.sol",
+          "token": "if (msg.sender != address(disputes)) revert NotDisputes(msg.sender);"
+        },
+        {
+          "file": "contracts/src/ReceiptDispute.sol",
+          "token": "if (bk.status != STATUS_LIVE || bk.unsafe || liveChallenges[id] != 0) return false;"
+        }
+      ],
+      "spec": "T3-8, T3-11",
+      "status": "ENFORCED",
+      "test": [
+        {
+          "file": "contracts/test/T3.t.sol",
+          "token": "test_an_honest_receipt_survives_a_lying_challenger_and_finality_waits_for_the_game"
+        },
+        {
+          "file": "contracts/test/T3.t.sol",
+          "token": "test_only_the_dispute_contract_opens_games_and_taints_receipts"
+        },
+        {
+          "file": "contracts/test/S4Survivors.t.sol",
+          "token": "test_only_a_settled_request_is_final"
+        }
+      ]
+    },
+    {
+      "claim": "A tier-3 receipt that no game could be played over (no trace leaf, zero steps, another specification, a leaf outside its evidence root) is never settled.",
+      "id": "C-T3-03",
+      "source": [
+        {
+          "file": "contracts/src/ReceiptDispute.sol",
+          "token": "if (steps == 0) revert EmptyTrace(id);"
+        },
+        {
+          "file": "contracts/src/ReceiptDispute.sol",
+          "token": "revert TraceNotInEvidence(id);"
+        }
+      ],
+      "spec": "T3-3",
+      "status": "ENFORCED",
+      "test": [
+        {
+          "file": "contracts/test/T3.t.sol",
+          "token": "test_settlement_refuses_a_tier_3_receipt_nobody_could_challenge"
+        },
+        {
+          "file": "contracts/test/T3.t.sol",
+          "token": "test_only_the_hub_asks_for_a_trace_check"
+        }
+      ]
+    },
+    {
+      "claim": "One output claim per receipt, challenger root and challenger (since v22 also one prefix claim per height `h`, whose id binds its own domain and `h`, C-V22-03), opened only through the dispute contract; the dispute contract cannot be deployed unless the hub names it, the hub has a bond contract on the same token, and that contract names it as the reserver and (v20.1) does not list it as a slasher.",
+      "id": "C-T3-04",
+      "source": [
+        {
+          "file": "contracts/src/ReceiptDispute.sol",
+          "token": "return keccak256(abi.encode(CifTypes.D_T3_CLAIM, address(hub), requestId, rootChallenger, challenger));"
+        },
+        {
+          "file": "contracts/src/DisputeBisection.sol",
+          "token": "if (opener != address(0) && msg.sender != opener) revert NotOpener(msg.sender);"
+        },
+        {
+          "file": "contracts/src/ReceiptDispute.sol",
+          "token": "if (address(s) == address(0)) revert BadParams(\"no bond\");"
+        },
+        {
+          "file": "contracts/src/ReceiptDispute.sol",
+          "token": "if (s.isSlasher(address(this))) revert BadParams(\"slasher\");"
+        },
+        {
+          "file": "contracts/src/ReceiptDispute.sol",
+          "token": "if (s.reserver() != address(this)) revert BadParams(\"not the reserver\");"
+        },
+        {
+          "file": "contracts/src/ReceiptDispute.sol",
+          "token": ": keccak256(abi.encode(CifTypes.D_T3_PREFIX, address(hub), r.requestId, o.rootChallenger, challenger, h));"
+        }
+      ],
+      "spec": "T3-1, T3-4, T3-10, T3-21",
+      "status": "ENFORCED",
+      "test": [
+        {
+          "file": "contracts/test/T3.t.sol",
+          "token": "test_one_claim_per_root_and_a_second_root_opens_its_own"
+        },
+        {
+          "file": "contracts/test/T3.t.sol",
+          "token": "test_only_the_dispute_contract_opens_games_and_taints_receipts"
+        },
+        {
+          "file": "contracts/test/T3.t.sol",
+          "token": "test_the_dispute_contract_refuses_a_hub_that_does_not_name_it_and_bad_parameters"
+        },
+        {
+          "file": "contracts/test/S4cRecovery.t.sol",
+          "token": "test_tier3_refuses_a_hub_without_a_bond_contract"
+        },
+        {
+          "file": "contracts/test/S4Survivors.t.sol",
+          "token": "test_the_dispute_contract_refuses_v20_economics_and_a_bond_it_cannot_reserve_on"
+        },
+        {
+          "file": "contracts/test/S4dFollowups.t.sol",
+          "token": "test_d13_dispute_contract_refuses_a_slasher_role"
+        },
+        {
+          "file": "contracts/test/M2.t.sol",
+          "token": "test_prefix_claim_ids_bind_the_domain_and_h"
+        }
+      ]
+    },
+    {
+      "claim": "A receipt nobody defends, a defender that stops mid-game, and a receipt whose trace does not end in its own output all lose.",
+      "id": "C-T3-05",
+      "source": [
+        {
+          "file": "contracts/src/ReceiptDispute.sol",
+          "token": "revert OutputNotCommitted(claimId);"
+        }
+      ],
+      "spec": "T3-5, T3-7",
+      "status": "ENFORCED",
+      "test": [
+        {
+          "file": "contracts/test/T3.t.sol",
+          "token": "test_a_receipt_nobody_defends_loses"
+        },
+        {
+          "file": "contracts/test/T3.t.sol",
+          "token": "test_a_defender_that_stops_mid_game_loses"
+        },
+        {
+          "file": "contracts/test/T3.t.sol",
+          "token": "test_a_receipt_whose_trace_does_not_end_in_its_output_cannot_be_defended"
+        }
+      ]
+    },
+    {
+      "claim": "(v20) The first claim won against a live receipt and settled before `T*` discharges its attester's liability `L` once, into the dispute contract (v20.1), which credits `I + R` to the requester the hub recorded and `K` to the burn address whatever addresses challenge, and the requester is credited the whole held charge; every winning challenger is credited its `2B` and nothing more; every payout of the dispute contract is a credit only its owner can withdraw, and a credit is written only for money that reached it.",
+      "id": "C-T3-06",
+      "source": [
+        {
+          "file": "contracts/src/ReceiptDispute.sol",
+          "token": "payees[0] = address(this);"
+        },
+        {
+          "file": "contracts/src/ReceiptDispute.sol",
+          "token": "amounts[0] = liability;"
+        },
+        {
+          "file": "contracts/src/ReceiptDispute.sol",
+          "token": "claimable[bk.requester] += bk.indemnity + bk.recovery;"
+        },
+        {
+          "file": "contracts/src/ReceiptDispute.sol",
+          "token": "claimable[CifTypes.BURN_ADDRESS] += bk.penalty;"
+        },
+        {
+          "file": "contracts/src/ReceiptDispute.sol",
+          "token": "claimable[ch.challenger] += 2 * ch.bond;"
+        },
+        {
+          "file": "contracts/src/ReceiptDispute.sol",
+          "token": "if (token.balanceOf(address(this)) != before + inflow) revert TokenMisbehaved();"
+        }
+      ],
+      "spec": "T3-7, T3-9, T3-14",
+      "status": "ENFORCED",
+      "test": [
+        {
+          "file": "contracts/test/S4cRecovery.t.sol",
+          "token": "test_aliases_cannot_redirect_requester_recovery"
+        },
+        {
+          "file": "contracts/test/S4cRecovery.t.sol",
+          "token": "test_recovery_is_credited_at_the_first_timely_fault"
+        },
+        {
+          "file": "contracts/test/S4Invariants.t.sol",
+          "token": "test_a_settle_at_t_star_ends_the_receipt_as_close_would"
+        },
+        {
+          "file": "contracts/test/S4cRecovery.t.sol",
+          "token": "test_requester_recovered_reports_the_one_discharge"
+        },
+        {
+          "file": "contracts/test/T3.t.sol",
+          "token": "test_an_attester_challenging_itself_gets_only_its_bonds_and_loses_L"
+        },
+        {
+          "file": "contracts/test/T3.t.sol",
+          "token": "test_an_attester_that_is_its_own_requester_is_paid_I_plus_R_and_loses_K"
+        },
+        {
+          "file": "contracts/test/T3.t.sol",
+          "token": "test_a_credit_is_paid_once_and_only_to_its_owner"
+        },
+        {
+          "file": "contracts/test/T3.t.sol",
+          "token": "test_a_payment_in_that_does_not_arrive_is_refused_at_settlement"
+        },
+        {
+          "file": "contracts/test/S4dFollowups.t.sol",
+          "token": "test_d9_the_discharge_counts_its_arrival"
+        }
+      ]
+    },
+    {
+      "claim": "(v20) A hold or a lock blocks withdrawal but no longer widens what a slasher can take, a hold is released only by the slasher that placed it, and tier 3 places neither: it reserves (C-T3-10).",
+      "id": "C-T3-07",
+      "source": [
+        {
+          "file": "contracts/src/AttesterBond.sol",
+          "token": "if (holdsOf[msg.sender] != 0) revert OnHold(msg.sender, holdsOf[msg.sender]);"
+        },
+        {
+          "file": "contracts/src/AttesterBond.sol",
+          "token": "uint256 mine = holdsBy[msg.sender][who];"
+        },
+        {
+          "file": "contracts/src/AttesterBond.sol",
+          "token": "return bondOf[who] - pendingOf[who] - reservedOf[who];"
+        }
+      ],
+      "spec": "HUB-X6, HUB-X7",
+      "status": "ENFORCED",
+      "test": [
+        {
+          "file": "contracts/test/S4Survivors.t.sol",
+          "token": "test_a_hold_or_a_lock_still_blocks_withdraw"
+        },
+        {
+          "file": "contracts/test/T3.t.sol",
+          "token": "test_only_a_slasher_holds_and_a_release_needs_a_hold"
+        },
+        {
+          "file": "contracts/test/T3.t.sol",
+          "token": "test_a_slasher_releases_only_the_holds_it_placed"
+        },
+        {
+          "file": "contracts/test/T3.t.sol",
+          "token": "test_a_lock_is_not_placed_by_tier_3_and_only_a_slasher_moves_it_later"
+        }
+      ]
+    },
+    {
+      "claim": "(v20) For tier 3 an attester's exposure is booked per receipt and a receipt whose attester has less than `L` of free stake is not settled, so it is no longer slashed only for the bond it has; what remains of V16-O1 is that `L` is the whole recovery, `I` may be less than the loss, and stake above the live reservations is free. A defender other than the receipt's attester is not paid.",
+      "demo": [
+        {
+          "file": "v20-evidence/s4a/S4Gaps.t.sol",
+          "token": "test_gap_admission_a_one_unit_bond_settles_and_is_all_that_is_slashed"
+        }
+      ],
+      "doc": [
+        {
+          "file": "SPEC.md",
+          "token": "**V16-O1** — for tier 3, exposure is booked per receipt"
+        }
+      ],
+      "id": "C-T3-08",
+      "spec": "Section 8.2, SPEC 12",
+      "status": "OPEN",
+      "test": [
+        {
+          "file": "contracts/test/T3.t.sol",
+          "token": "test_a_receipt_with_less_than_L_free_stake_does_not_settle"
+        }
+      ]
+    },
+    {
+      "claim": "(v18.1) When a receipt stands, the attester it names is credited `defendBps` of the losing challenger's bond and the rest is burned; since v20 no address is compared, so an attester challenging its own receipt in its own name is credited the share and loses the rest, and `defendBps` below 10,000 means every self-challenge costs the unshared part.",
+      "id": "C-T3-09",
+      "source": [
+        {
+          "file": "contracts/src/ReceiptDispute.sol",
+          "token": "uint256 share = (b * defendBps) / 10_000;"
+        },
+        {
+          "file": "contracts/src/ReceiptDispute.sol",
+          "token": "if (defendBps_ >= 10_000) revert BadParams(\"defend share\");"
+        }
+      ],
+      "spec": "T3-1, T3-7",
+      "status": "ENFORCED",
+      "test": [
+        {
+          "file": "contracts/test/T3.t.sol",
+          "token": "test_an_honest_receipt_survives_a_lying_challenger_and_finality_waits_for_the_game"
+        },
+        {
+          "file": "contracts/test/T3.t.sol",
+          "token": "test_an_attester_challenging_its_own_honest_receipt_in_its_own_name_takes_the_share_and_pays_the_rest"
+        },
+        {
+          "file": "contracts/test/T3.t.sol",
+          "token": "test_a_self_challenge_through_another_address_still_costs_the_unshared_part"
+        },
+        {
+          "file": "contracts/test/T3.t.sol",
+          "token": "test_the_dispute_contract_refuses_a_hub_that_does_not_name_it_and_bad_parameters"
+        }
+      ]
+    },
+    {
+      "claim": "(v20) Settling a tier-3 receipt reserves exactly `L = I + R + K` of its attester's free stake until the receipt ends (discharged by the first winning claim settled while the receipt is LIVE and before `T*`, released at VALID or INDETERMINATE): reserved stake cannot be withdrawn or slashed, a challenge keeps the reservation past the window, and a receipt whose attester has less than `L` free is not settled.",
+      "id": "C-T3-10",
+      "source": [
+        {
+          "file": "contracts/src/ReceiptDispute.sol",
+          "token": "stake.reserve(id, attester, liability);"
+        },
+        {
+          "file": "contracts/src/AttesterBond.sol",
+          "token": "if (free < amount) revert BelowReserved(amount, free);"
+        },
+        {
+          "file": "contracts/src/AttesterBond.sol",
+          "token": "reservedOf[who] += amount;"
+        }
+      ],
+      "spec": "T3-3, T3-14, HUB-X8",
+      "status": "ENFORCED",
+      "test": [
+        {
+          "file": "contracts/test/T3.t.sol",
+          "token": "test_the_settlement_reserves_the_attester_until_the_receipt_closes"
+        },
+        {
+          "file": "contracts/test/T3.t.sol",
+          "token": "test_a_challenge_keeps_the_reservation_past_the_window"
+        },
+        {
+          "file": "contracts/test/T3.t.sol",
+          "token": "test_a_receipt_with_less_than_L_free_stake_does_not_settle"
+        },
+        {
+          "file": "contracts/test/T3.t.sol",
+          "token": "test_a_pending_unbond_is_no_capacity_and_the_reservation_backs_L"
+        },
+        {
+          "file": "contracts/test/S4Invariants.t.sol",
+          "token": "test_a_reservation_is_discharged_exactly_once"
+        }
+      ]
+    },
+    {
+      "claim": "(v20) No payee exception compares addresses: when a claim is won and settled while the receipt is LIVE and before `T*` the attester loses exactly `L` whichever addresses challenge and receive, an all-role coalition loses at least `K` in that discharge, and a double signer reporting itself to the hub through another address keeps at most the unburned share (V19-O4 closed); since v20.1 the registry's publisher slash applies no address test either (V20-O10 closed).",
+      "demo": [
+        {
+          "file": "v20-evidence/s4a/S4Gaps.t.sol",
+          "token": "test_gap_v19_o4_dispute_coalition_recovers_everything"
+        },
+        {
+          "file": "v20-evidence/s4a/S4Gaps.t.sol",
+          "token": "test_gap_v19_o4_hub_open_request_self_report_via_second_address"
+        },
+        {
+          "file": "v20-evidence/s4a/S4Gaps.t.sol",
+          "token": "test_gap_v19_o4_hub_settled_request_via_requester_address"
+        }
+      ],
+      "doc": [
+        {
+          "file": "SPEC.md",
+          "token": "**V19-O4** — the exceptions that compared addresses only are gone"
+        }
+      ],
+      "id": "C-T3-11",
+      "source": [
+        {
+          "file": "contracts/src/ReceiptDispute.sol",
+          "token": "claimable[CifTypes.BURN_ADDRESS] += bk.penalty;"
+        },
+        {
+          "file": "contracts/src/InferenceHub.sol",
+          "token": "if (free != pay) taken += bond.slash(who, free - pay, CifTypes.BURN_ADDRESS);"
+        }
+      ],
+      "spec": "T3-7, T3-14, HUB-X5, REG-10b, SPEC 12 (V19-O4, V20-O10)",
+      "status": "ENFORCED",
+      "test": [
+        {
+          "file": "contracts/test/S4Invariants.t.sol",
+          "token": "test_row1_coalition_loses_at_least_K"
+        },
+        {
+          "file": "contracts/test/S4Invariants.t.sol",
+          "token": "test_row2_equivocation_slasher_keeps_at_most_the_unburned_share"
+        },
+        {
+          "file": "contracts/test/S4cRecovery.t.sol",
+          "token": "test_aliases_cannot_redirect_requester_recovery"
+        },
+        {
+          "file": "contracts/test/Registry.t.sol",
+          "token": "test_d10_a_publisher_reporting_itself_keeps_at_most_the_unburned_share"
+        }
+      ]
+    },
+    {
+      "claim": "(v20) One liability per receipt: the first winning claim settled while the receipt is LIVE and before `T*` discharges `L`, and any other winning claim on the same receipt is credited its `2B` and debits nothing (V19-O5 closed).",
+      "demo": [
+        {
+          "file": "v20-evidence/s4a/S4Gaps.t.sol",
+          "token": "test_gap_v19_o5_a_second_claim_takes_the_top_up"
+        }
+      ],
+      "doc": [
+        {
+          "file": "SPEC.md",
+          "token": "**V19-O5** — one `L` per receipt"
+        }
+      ],
+      "id": "C-T3-12",
+      "source": [
+        {
+          "file": "contracts/src/AttesterBond.sol",
+          "token": "if (r.status != RESERVATION_LIVE) revert ReservationClosed(id, r.status);"
+        },
+        {
+          "file": "contracts/src/ReceiptDispute.sol",
+          "token": "if (bk.status == STATUS_LIVE) {"
+        }
+      ],
+      "spec": "T3-14, HUB-X8, SPEC 12 (V19-O5)",
+      "status": "ENFORCED",
+      "test": [
+        {
+          "file": "contracts/test/S4Invariants.t.sol",
+          "token": "test_row3_a_second_win_debits_nothing"
+        },
+        {
+          "file": "contracts/test/S4Invariants.t.sol",
+          "token": "test_a_reservation_is_discharged_exactly_once"
+        }
+      ]
+    },
+    {
+      "claim": "(v20) A generic slash reaches only `bondOf - pendingOf - reservedOf`, so it cannot take a reservation, and the indemnity and the recovery a reservation backs are paid in full (V19-O6 closed).",
+      "demo": [
+        {
+          "file": "v20-evidence/s4a/S4Gaps.t.sol",
+          "token": "test_gap_v19_o6_equivocation_slash_leaves_the_challenger_no_reward"
+        }
+      ],
+      "doc": [
+        {
+          "file": "SPEC.md",
+          "token": "**V19-O6** — a generic slash reaches only"
+        }
+      ],
+      "id": "C-T3-13",
+      "source": [
+        {
+          "file": "contracts/src/AttesterBond.sol",
+          "token": "return bondOf[who] - pendingOf[who] - reservedOf[who];"
+        }
+      ],
+      "spec": "HUB-X1, HUB-X8, SPEC 12 (V19-O6)",
+      "status": "ENFORCED",
+      "test": [
+        {
+          "file": "contracts/test/S4Invariants.t.sol",
+          "token": "test_row4_the_reserved_recovery_survives_a_generic_slash"
+        },
+        {
+          "file": "contracts/test/S4Survivors.t.sol",
+          "token": "test_a_discharge_takes_exactly_L_and_leaves_the_rest_free"
+        }
+      ]
+    },
+    {
+      "claim": "(v20) A game with no winner marks a live receipt unsafe; an unsafe receipt is never final and closes INDETERMINATE at `T*` (V19-O7 closed).",
+      "demo": [
+        {
+          "file": "v20-evidence/s4a/S4Gaps.t.sol",
+          "token": "test_gap_v19_o7_a_no_winner_game_leaves_the_receipt_final"
+        }
+      ],
+      "doc": [
+        {
+          "file": "SPEC.md",
+          "token": "**V19-O7** — a no-winner game settled while the receipt is LIVE marks it unsafe"
+        }
+      ],
+      "id": "C-T3-14",
+      "source": [
+        {
+          "file": "contracts/src/ReceiptDispute.sol",
+          "token": "if (bk.status == STATUS_LIVE) bk.unsafe = true;"
+        },
+        {
+          "file": "contracts/src/ReceiptDispute.sol",
+          "token": "if (bk.status != STATUS_LIVE || bk.unsafe || liveChallenges[id] != 0) return false;"
+        }
+      ],
+      "spec": "T3-7, T3-11, T3-13, SPEC 12 (V19-O7)",
+      "status": "ENFORCED",
+      "test": [
+        {
+          "file": "contracts/test/S4Invariants.t.sol",
+          "token": "test_row5_a_no_winner_game_is_never_final"
+        },
+        {
+          "file": "contracts/test/S4Invariants.t.sol",
+          "token": "test_a_no_winner_claim_settled_after_close_changes_no_receipt_state"
+        }
+      ]
+    },
+    {
+      "claim": "(v20) A claim's id binds the request, the challenger's trace root and the challenger, so a copier of a public opening opens its own claim and cannot take over another's; no challenger is paid any part of the liability (V19-O8 closed).",
+      "demo": [
+        {
+          "file": "v20-evidence/s4a/S4Gaps.t.sol",
+          "token": "test_gap_v19_o8_a_copied_opening_owns_the_claim_and_its_reward"
+        }
+      ],
+      "doc": [
+        {
+          "file": "SPEC.md",
+          "token": "**V19-O8** — a claim id binds the challenger"
+        }
+      ],
+      "id": "C-T3-15",
+      "source": [
+        {
+          "file": "contracts/src/ReceiptDispute.sol",
+          "token": "return keccak256(abi.encode(CifTypes.D_T3_CLAIM, address(hub), requestId, rootChallenger, challenger));"
+        }
+      ],
+      "spec": "T3-10, SPEC 12 (V19-O8)",
+      "status": "ENFORCED",
+      "test": [
+        {
+          "file": "contracts/test/S4Invariants.t.sol",
+          "token": "test_row6_a_copied_opening_is_its_own_claim_and_gains_nothing"
+        }
+      ]
+    },
+    {
+      "claim": "Finality can be undone: equivocation evidence against a final request taints it and isFinal turns false; since v20 the money already paid stays paid (D7), and the item stays open (V19-O9). Since r68 only evidence under anchor sets between the request's floor and the head its settlement read does so (C-R68-01), and their members can still do it after unbonding (C-V20-02).",
+      "demo": [
+        {
+          "file": "v20-evidence/s4a/S4Gaps.t.sol",
+          "token": "test_gap_v19_o9_equivocation_after_finality_undoes_it"
+        }
+      ],
+      "doc": [
+        {
+          "file": "SPEC.md",
+          "token": "V19-O9:"
+        },
+        {
+          "file": "SPEC.md",
+          "token": "and **V19-O9**, which v20 documents rather than changes"
+        }
+      ],
+      "id": "C-T3-16",
+      "spec": "SPEC 12 (V19-O9)",
+      "status": "OPEN",
+      "test": [
+        {
+          "file": "contracts/test/S4Invariants.t.sol",
+          "token": "test_row7_equivocation_after_finality_keeps_the_money"
+        }
+      ]
+    },
+    {
+      "claim": "(v20) `T*` is frozen at settlement and `close` is open to anyone from it, so the number of claims opened no longer bounds finality in time (V19-O10 closed).",
+      "demo": [
+        {
+          "file": "v20-evidence/s4a/S4Gaps.t.sol",
+          "token": "test_gap_v19_o10_an_unsettled_claim_keeps_finalize_reverting"
+        }
+      ],
+      "doc": [
+        {
+          "file": "SPEC.md",
+          "token": "**V19-O10** — `T*` is frozen at settlement"
+        }
+      ],
+      "id": "C-T3-17",
+      "source": [
+        {
+          "file": "contracts/src/ReceiptDispute.sol",
+          "token": "if (block.timestamp < bk.tStar) revert TooEarly(bk.tStar);"
+        },
+        {
+          "file": "contracts/src/ReceiptDispute.sol",
+          "token": "bk.tStar = uint64(block.timestamp) + window + _horizon(steps);"
+        }
+      ],
+      "spec": "T3-13, SPEC 12 (V19-O10)",
+      "status": "ENFORCED",
+      "test": [
+        {
+          "file": "contracts/test/S4Invariants.t.sol",
+          "token": "test_row8_close_at_t_star_ends_an_unsettled_claim"
+        },
+        {
+          "file": "contracts/test/S4Invariants.t.sol",
+          "token": "test_t_star_counts_ceil_log2_rounds"
+        },
+        {
+          "file": "contracts/test/S4Invariants.t.sol",
+          "token": "test_t_star_is_after_the_last_second_the_longest_game_can_be_decided"
+        }
+      ]
+    },
+    {
+      "claim": "(v20) A tier-3 receipt's attester bit must be among the recovered signers in Mode D, and in Mode F the named attester must sign the receipt digest with a recovery byte of 0 or 1; settlement refuses otherwise, so a quorum of f+1 can no longer put a member that did not sign at risk (V19-O11 closed).",
+      "demo": [
+        {
+          "file": "v20-evidence/s4a/S4Gaps.t.sol",
+          "token": "test_gap_v19_o11_an_unsigned_member_is_named_locked_and_slashed"
+        }
+      ],
+      "doc": [
+        {
+          "file": "SPEC.md",
+          "token": "**V19-O11** — a tier-3 attester bit must be a recovered signer"
+        }
+      ],
+      "id": "C-T3-18",
+      "source": [
+        {
+          "file": "contracts/src/InferenceHub.sol",
+          "token": "error AttesterDidNotSign();"
+        },
+        {
+          "file": "contracts/src/ReceiptDispute.sol",
+          "token": "if (!_consents(x.receipt, sig, attester)) revert BadConsent(id);"
+        },
+        {
+          "file": "contracts/src/ReceiptDispute.sol",
+          "token": "if (sig.length != 65 || uint8(sig[64]) > 1) return false;"
+        }
+      ],
+      "spec": "T3-3, SPEC 9, SPEC 12 (V19-O11)",
+      "status": "ENFORCED",
+      "test": [
+        {
+          "file": "contracts/test/S4Invariants.t.sol",
+          "token": "test_row11_an_unsigned_member_is_refused"
+        },
+        {
+          "file": "contracts/test/S4Survivors.t.sol",
+          "token": "test_forwarder_mode_settles_a_tier_3_receipt_only_on_the_attesters_own_consent"
+        },
+        {
+          "file": "contracts/test/T3.t.sol",
+          "token": "test_the_attester_slashed_is_the_one_the_bitmap_names"
+        }
+      ]
+    },
+    {
+      "claim": "(v20) A tier-3 receipt's charge is held by the dispute contract and paid to the treasury and the attester only when the receipt becomes VALID; on INVALID or INDETERMINATE it goes back whole to the requester, and a split that does not add up is refused.",
+      "id": "C-T3-19",
+      "source": [
+        {
+          "file": "contracts/src/ReceiptDispute.sol",
+          "token": "if (fee + payout != escrow) revert BadSum(fee + payout, escrow);"
+        },
+        {
+          "file": "contracts/src/ReceiptDispute.sol",
+          "token": "if (bk.status == STATUS_VALID) return true;"
+        }
+      ],
+      "spec": "T3-11, T3-12",
+      "status": "ENFORCED",
+      "test": [
+        {
+          "file": "contracts/test/S4Invariants.t.sol",
+          "token": "test_row9_the_fee_is_held_until_valid"
+        },
+        {
+          "file": "contracts/test/S4Invariants.t.sol",
+          "token": "test_credit_fee_refuses_a_split_that_does_not_add_up"
+        },
+        {
+          "file": "contracts/test/S4Survivors.t.sol",
+          "token": "test_close_at_t_star_finalises_an_honest_receipt_and_pays_the_fee_and_the_share"
+        }
+      ]
+    },
+    {
+      "claim": "(v20) A tier-3 receipt is LIVE, VALID, INVALID or INDETERMINATE; `close` accepts only a LIVE receipt at or after `T*` and ends it INDETERMINATE when it is unsafe, has a live claim, answers a tainted request or (v22 D1, with a watch registry) has an incomplete watch, and VALID otherwise; a `settle` at `T*` ends the receipt as `close` would.",
+      "id": "C-T3-20",
+      "source": [
+        {
+          "file": "contracts/src/ReceiptDispute.sol",
+          "token": "if (block.timestamp < bk.tStar) revert TooEarly(bk.tStar);"
+        },
+        {
+          "file": "contracts/src/ReceiptDispute.sol",
+          "token": "if (bk.unsafe || liveChallenges[id] != 0 || _tainted(id) || !_watched(id)) {"
+        }
+      ],
+      "spec": "T3-11, T3-13, T3-26",
+      "status": "ENFORCED",
+      "test": [
+        {
+          "file": "contracts/test/S4cRecovery.t.sol",
+          "token": "test_close_refuses_an_invalid_receipt"
+        },
+        {
+          "file": "contracts/test/S4Invariants.t.sol",
+          "token": "test_a_settle_at_t_star_ends_the_receipt_as_close_would"
+        },
+        {
+          "file": "contracts/test/S4Invariants.t.sol",
+          "token": "test_an_equivocation_tainted_receipt_closes_indeterminate"
+        },
+        {
+          "file": "contracts/test/S5D1.t.sol",
+          "token": "test_d1_1_an_undrawn_watch_closes_indeterminate"
+        },
+        {
+          "file": "contracts/test/S5D1.t.sol",
+          "token": "test_d1_2_a_thin_set_with_an_empty_seat_is_indeterminate"
+        }
+      ]
+    },
+    {
+      "claim": "(v20) The bond contract names one reserver, once, before the freeze; a reservation id is opened once, and a reservation ends exactly once, released or discharged for exactly its amount to named payees.",
+      "id": "C-T3-21",
+      "source": [
+        {
+          "file": "contracts/src/AttesterBond.sol",
+          "token": "if (reserver != address(0)) revert ReserverAlreadySet(reserver);"
+        },
+        {
+          "file": "contracts/src/AttesterBond.sol",
+          "token": "if (sum != r.amount) revert BadAmounts(sum, r.amount);"
+        }
+      ],
+      "spec": "HUB-X8",
+      "status": "ENFORCED",
+      "test": [
+        {
+          "file": "contracts/test/BondReservation.t.sol",
+          "token": "test_the_reserver_is_named_once_before_the_freeze_and_never_zero"
+        },
+        {
+          "file": "contracts/test/BondReservation.t.sol",
+          "token": "test_a_reservation_id_is_opened_once_whatever_became_of_it"
+        },
+        {
+          "file": "contracts/test/BondReservation.t.sol",
+          "token": "test_a_release_ends_the_reservation_once"
+        },
+        {
+          "file": "contracts/test/BondReservation.t.sol",
+          "token": "test_a_discharge_pays_exactly_the_reservation_to_named_payees"
+        }
+      ]
+    },
+    {
+      "claim": "(v20) Every discharge of a receipt's liability burns at least `minPenalty` (a watch seat's `W`, reserved on the attester's bond beside the liability since v21 D14, is discharged to the seat, since v22 to the registry, and burns nothing), which the dispute contract refuses to be zero, so an all-role coalition loses something on every receipt a claim makes invalid, however small its escrow.",
+      "id": "C-T3-22",
+      "source": [
+        {
+          "file": "contracts/src/ReceiptDispute.sol",
+          "token": "if (econ_.minPenalty == 0 || econ_.minPenalty > CifTypes.MAX_AMOUNT) revert BadParams(\"minimum penalty\");"
+        },
+        {
+          "file": "contracts/src/ReceiptDispute.sol",
+          "token": "if (penalty < minPenalty) penalty = minPenalty;"
+        },
+        {
+          "file": "contracts/src/ReceiptDispute.sol",
+          "token": "stake.discharge(rid, payees, amounts);"
+        }
+      ],
+      "spec": "T3-1, T3-3, T3-18",
+      "status": "ENFORCED",
+      "test": [
+        {
+          "file": "contracts/test/S4Survivors.t.sol",
+          "token": "test_a_fault_on_a_tiny_escrow_still_burns_the_minimum_penalty"
+        }
+      ]
+    },
+    {
+      "claim": "The equivocation deterrent is the free stake. Since v20.1, while an attester has a live reservation a new reservation or unbond request must leave `liveFreeFloor` free, but the floor is a deployment parameter (zero turns it off), one pool per attester, and can be swept by a first report; with no live reservation all the free stake can be unbonded before the evidence is reported (V20-O2, narrowed).",
+      "doc": [
+        {
+          "file": "SPEC.md",
+          "token": "**V20-O2** — while an attester has a live reservation"
+        }
+      ],
+      "id": "C-V20-02",
+      "spec": "SPEC 12 (V20-O2), HUB-X9",
+      "status": "OPEN"
+    },
+    {
+      "claim": "The bond records each proved offence (request, signer): the first report takes the free stake it finds, a repeat report on the same fault takes nothing, a report with nothing reachable leaves the offence open, and a key the first pair did not prove is still slashed by a later pair (V20-O4, closed in r49). One offence pays once, at its first nonzero report, whoever files it, so a signer can settle its own record through a second address while its free stake sits near the floor and a later honest finder gets nothing even after the rest of the stake comes free (r50 trade-off, pinned by test_a_self_report_at_the_floor_settles_the_offence_and_a_later_finder_gets_nothing).",
+      "doc": [
+        {
+          "file": "SPEC.md",
+          "token": "**V20-O4 (closed in r49)** — the bond records each proved offence"
+        }
+      ],
+      "id": "C-V20-04",
+      "source": [
+        {
+          "file": "contracts/src/AttesterBond.sol",
+          "token": "function claimOffence(bytes32 requestId, address who) external onlySlasher returns (uint256 free)"
+        },
+        {
+          "file": "contracts/src/AttesterBond.sol",
+          "token": "bytes32 offence = keccak256(abi.encode(requestId, who));\n        if (offenceSettled[offence]) return 0;"
+        },
+        {
+          "file": "contracts/src/InferenceHub.sol",
+          "token": "uint256 free = bond.claimOffence(id, who);"
+        }
+      ],
+      "spec": "SPEC 12 (V20-O4, closed in r49)",
+      "status": "ENFORCED",
+      "test": [
+        {
+          "file": "contracts/test/Slash.t.sol",
+          "token": "test_a_repeat_report_on_a_settled_offence_takes_nothing"
+        },
+        {
+          "file": "contracts/test/Slash.t.sol",
+          "token": "test_a_report_with_nothing_slashable_leaves_the_offence_open"
+        },
+        {
+          "file": "contracts/test/S4Invariants.t.sol",
+          "token": "test_a_replayed_report_pays_once_and_the_redeposit_stays"
+        },
+        {
+          "file": "contracts/test/Slash.t.sol",
+          "token": "test_a_self_report_at_the_floor_settles_the_offence_and_a_later_finder_gets_nothing"
+        }
+      ]
+    },
+    {
+      "claim": "`indemnityBps` and `penaltyBps` are capped at 10,000, so an indemnity or a penalty larger than the escrow is unrepresentable (V20-O5, a product bound).",
+      "doc": [
+        {
+          "file": "SPEC.md",
+          "token": "**V20-O5** — `indemnityBps` and `penaltyBps` are each capped at 10,000"
+        }
+      ],
+      "id": "C-V20-05",
+      "spec": "SPEC 12 (V20-O5)",
+      "status": "OPEN"
+    },
+    {
+      "claim": "The defense is not passive: the answer, each later move, the `decide` and the `settle` before `T*` need someone to act in time (V20-O6).",
+      "doc": [
+        {
+          "file": "SPEC.md",
+          "token": "**V20-O6** — the defense is not passive"
+        }
+      ],
+      "id": "C-V20-06",
+      "spec": "SPEC 12 (V20-O6)",
+      "status": "OPEN"
+    },
+    {
+      "claim": "A signing-quorum coalition outside the fault bound can still deny a result its finality at little collateral cost: evidence from disjoint quorums taints a settled tier-1 or tier-2 request while proving no individually slashable signer, and voids an open request of any tier, so `f+1` faulty members who see an honest report first can front-run its settlement. Since v21 (D15a) a settled tier-3 receipt is not exposed: disjoint evidence neither taints it nor slashes anyone, and its game decides (V20-O7, narrowed). Evidence needs `f+1` signatures a side in either mode, so r40's direct-mode tier-2 floor `t = (n+f)/2 + 1` closes neither case: when `n <= 3f+2` any `f+1` conflicting signers include one of the report's `t` signers, whom anyone may later prove and slash with the whole report, and from `n = 3f+3`, at tier 1 and behind the forwarder no such signer need exist (r69 correction).",
+      "doc": [
+        {
+          "file": "SPEC.md",
+          "token": "**V20-O7** (narrowed in v21 by D15a) — a signing-quorum coalition outside the fault bound can still deny a result its"
+        }
+      ],
+      "id": "C-V20-07",
+      "spec": "SPEC 12 (V20-O7), v21 D15a",
+      "status": "OPEN",
+      "test": [
+        {
+          "file": "contracts/test/S4Invariants.t.sol",
+          "token": "test_an_equivocation_tainted_receipt_closes_indeterminate"
+        },
+        {
+          "file": "contracts/test/D15a.t.sol",
+          "token": "test_d15a_tier1_disjoint_evidence_still_taints_a_settled_request"
+        },
+        {
+          "file": "contracts/test/Hub.t.sol",
+          "token": "test_tier2_floor_leaves_disjoint_evidence_open_from_n_equal_3f_plus_3"
+        },
+        {
+          "file": "contracts/test/Hub.t.sol",
+          "token": "test_tier2_evidence_below_n_equal_3f_plus_3_exposes_a_signer_of_both()"
+        }
+      ]
+    },
+    {
+      "claim": "The funded discovery path is the drawn seat (v21 D14; v22 seat pool through the VRF beacon): a drawn seat that sealed its checkpoint before `T_c` and wins its own claim is paid `W` at once and at `T*` an equal share of the unpaid seats' `W`. An honest challenger that is neither a drawn seat nor the requester is deliberately unpaid: it gets its `2B` back and nothing more. `S4cRecovery` pins that an alias of the lying attester which opens first and settles first receives exactly its `2B` and burns `K` (\"in either order of settlement … `K` burns, each challenger gets back exactly its fronted `2B`\"); `D14`'s all-roles coalition pins the attester-as-challenger case (`K` still burns); `D16` pins \"the challenger's own front and bond, nothing more\". Crediting `K` to the winning challenger would let an attester-controlled alias launder `K` back. The watchers' bound is an equilibrium of a one-shot model, the seats are public after the draw and can be bribed, no silent seat is fined, and a paid seat gains when another seat's payout misses `T*` (V20-O8, narrowed).",
+      "doc": [
+        {
+          "file": "SPEC.md",
+          "token": "**V20-O8** (narrowed in v21 by D14, and in v22 by the seat pool, the VRF beacon and the completeness rule) — no bounty for an independent discoverer"
+        }
+      ],
+      "id": "C-V20-08",
+      "spec": "SPEC 12 (V20-O8), v21 D14, v22",
+      "status": "OPEN",
+      "test": [
+        {
+          "file": "contracts/test/D14.t.sol",
+          "token": "test_a_non_seat_claimant_wins_and_gets_only_its_2B"
+        },
+        {
+          "file": "contracts/test/SeatPool.t.sol",
+          "token": "test_a_lone_winner_takes_the_whole_pool"
+        },
+        {
+          "file": "contracts/test/S5D1.t.sol",
+          "token": "test_d1_1_an_undrawn_watch_closes_indeterminate"
+        }
+      ]
+    },
+    {
+      "claim": "(v20.1) A won claim's discharge is paid into the dispute contract and credited, `I + R` to the requester and `K` to the burn address, so no recipient the token refuses can make the winning `settle` revert, and an attester that is also the requester still loses `K`; `settle` checks that `L` arrived (V20-O9 closed).",
+      "doc": [
+        {
+          "file": "SPEC.md",
+          "token": "**V20-O9** — the discharge pays `L` into the dispute contract"
+        }
+      ],
+      "id": "C-V20-09",
+      "source": [
+        {
+          "file": "contracts/src/ReceiptDispute.sol",
+          "token": "payees[0] = address(this);"
+        },
+        {
+          "file": "contracts/src/ReceiptDispute.sol",
+          "token": "claimable[bk.requester] += bk.indemnity + bk.recovery;"
+        },
+        {
+          "file": "contracts/src/ReceiptDispute.sol",
+          "token": "inflow = slashed;"
+        }
+      ],
+      "spec": "T3-7, T3-9, T3-14, SPEC 12 (V20-O9)",
+      "status": "ENFORCED",
+      "test": [
+        {
+          "file": "contracts/test/S4dFollowups.t.sol",
+          "token": "test_d9_a_requester_refusing_payment_cannot_block_the_discharge"
+        },
+        {
+          "file": "contracts/test/S4dFollowups.t.sol",
+          "token": "test_d9_an_attester_that_is_its_own_requester_still_loses_K"
+        },
+        {
+          "file": "contracts/test/S4dFollowups.t.sol",
+          "token": "test_d9_the_discharge_counts_its_arrival"
+        }
+      ]
+    },
+    {
+      "claim": "(v20.1) The registry's equivocation slash applies no address test: each named publisher's free stake is split, the registry's own `equivocationBurnBps` (1 to 10,000) to the burn address and the rest, rounded down, to the reporter, so a publisher reporting itself through another address keeps only the unburned share (V20-O10 closed).",
+      "doc": [
+        {
+          "file": "SPEC.md",
+          "token": "**V20-O10** — the registry's equivocation slash takes the hub's split"
+        }
+      ],
+      "id": "C-V20-10",
+      "source": [
+        {
+          "file": "contracts/src/AnchorSetRegistry.sol",
+          "token": "uint256 pay = (free * (10_000 - equivocationBurnBps)) / 10_000;"
+        },
+        {
+          "file": "contracts/src/AnchorSetRegistry.sol",
+          "token": "if (equivocationBurnBps_ == 0 || equivocationBurnBps_ > 10_000) revert BadBurn(equivocationBurnBps_);"
+        }
+      ],
+      "spec": "REG-1, REG-10b, SPEC 12 (V20-O10)",
+      "status": "ENFORCED",
+      "test": [
+        {
+          "file": "contracts/test/Registry.t.sol",
+          "token": "test_d10_a_publisher_reporting_itself_keeps_at_most_the_unburned_share"
+        },
+        {
+          "file": "contracts/test/Registry.t.sol",
+          "token": "test_d10_registry_refuses_a_zero_or_oversized_burn_share"
+        },
+        {
+          "file": "contracts/test/Registry.t.sol",
+          "token": "test_registry_self_report_keeps_at_most_the_unburned_share"
+        }
+      ]
+    },
+    {
+      "claim": "A won claim is not proof of a wrong result: a defense that is not on chain by its deadline plus what is left of its side's overtime reserve (v21 D16) loses like a wrong one, so a requester and a challenger who can keep every defense of an honest receipt off the chain for longer than the reserve take `I + R` of its attester's stake, `K` of it burns, and with assigned watchers each winning seat takes `W` (since v22 with a share of the unpaid seats' `W`); no decision from the transcript, the clock and the bonds alone avoids this without an inclusion assumption (PQ-0294 F1), and the protocol assumes a defense is included within the reserve (V20-O11).",
+      "doc": [
+        {
+          "file": "SPEC.md",
+          "token": "**V20-O11** — a won claim is not proof of a wrong result"
+        }
+      ],
+      "id": "C-V20-11",
+      "source": [
+        {
+          "file": "contracts/src/DisputeBisection.sol",
+          "token": "c.winner = c.challenger;"
+        }
+      ],
+      "spec": "SPEC 12 (V20-O11), v21 D16",
+      "status": "OPEN",
+      "test": [
+        {
+          "file": "contracts/test/D16.t.sol",
+          "token": "test_an_honest_defender_late_within_its_overtime_keeps_its_stake"
+        },
+        {
+          "file": "contracts/test/D16.t.sol",
+          "token": "test_an_absent_liar_loses_its_full_liability_once_its_overtime_is_gone"
+        }
+      ]
+    },
+    {
+      "claim": "(v20.1) Amounts are bounded by `MAX_AMOUNT = (2^256 - 1) / 10,000`: no bond exceeds it, a refused deposit moves no token, and the dispute contract refuses a `minBond` or `minPenalty` above it, so `2B`, `B * defendBps` and the equivocation split cannot overflow (V20-O12 closed).",
+      "doc": [
+        {
+          "file": "SPEC.md",
+          "token": "**V20-O12** — `MAX_AMOUNT = (2^256 - 1) / 10,000` bounds every account's bond"
+        }
+      ],
+      "id": "C-V20-12",
+      "source": [
+        {
+          "file": "contracts/src/CifTypes.sol",
+          "token": "uint256 internal constant MAX_AMOUNT = type(uint256).max / 10_000;"
+        },
+        {
+          "file": "contracts/src/AttesterBond.sol",
+          "token": "if (amount > CifTypes.MAX_AMOUNT - bond) revert BondCap(msg.sender, bond, amount);"
+        },
+        {
+          "file": "contracts/src/ReceiptDispute.sol",
+          "token": "if (minBond_ == 0 || minBond_ > CifTypes.MAX_AMOUNT) revert BadParams(\"bond\");"
+        },
+        {
+          "file": "contracts/src/ReceiptDispute.sol",
+          "token": "if (econ_.minPenalty == 0 || econ_.minPenalty > CifTypes.MAX_AMOUNT) revert BadParams(\"minimum penalty\");"
+        }
+      ],
+      "spec": "HUB-X9, T3-1, SPEC 12 (V20-O12)",
+      "status": "ENFORCED",
+      "test": [
+        {
+          "file": "contracts/test/S4dFollowups.t.sol",
+          "token": "test_d11_a_deposit_above_the_cap_moves_no_token"
+        },
+        {
+          "file": "contracts/test/S4dFollowups.t.sol",
+          "token": "test_d11_constructor_refuses_amounts_above_the_bound"
+        }
+      ]
+    },
+    {
+      "claim": "(v20.1) While an attester has a live reservation, or is under a registry lock (r45, r69), a new reservation or an unbond request that would leave less than the bond contract's `liveFreeFloor` free is refused, and a zero reservation is refused; slashes, discharges, releases and withdrawals of money already pending ignore the floor.",
+      "id": "C-V20-13",
+      "source": [
+        {
+          "file": "contracts/src/AttesterBond.sol",
+          "token": "if (free - amount < liveFreeFloor) revert BelowFreeFloor(who, free - amount, liveFreeFloor);"
+        },
+        {
+          "file": "contracts/src/AttesterBond.sol",
+          "token": "if (slashable - amount < floor) revert BelowFreeFloor(msg.sender, slashable - amount, floor);"
+        },
+        {
+          "file": "contracts/src/AttesterBond.sol",
+          "token": "return (reservedOf[who] == 0 && block.timestamp >= lockedUntil[who]) ? 0 : liveFreeFloor;"
+        }
+      ],
+      "spec": "HUB-X4, HUB-X8, HUB-X9",
+      "status": "ENFORCED",
+      "test": [
+        {
+          "file": "contracts/test/S4dFollowups.t.sol",
+          "token": "test_d12_floor_fixture"
+        },
+        {
+          "file": "contracts/test/S4dFollowups.t.sol",
+          "token": "test_d12_floor_fixture_pending_stake_is_not_free"
+        },
+        {
+          "file": "contracts/test/S4dFollowups.t.sol",
+          "token": "test_d12_a_reservation_may_leave_exactly_F_free_and_no_less"
+        },
+        {
+          "file": "contracts/test/S4dFollowups.t.sol",
+          "token": "test_d12_the_floor_applies_only_while_a_reservation_is_live"
+        },
+        {
+          "file": "contracts/test/S4dFollowups.t.sol",
+          "token": "test_d12_a_zero_reservation_is_refused"
+        },
+        {
+          "file": "contracts/test/S4dFollowups.t.sol",
+          "token": "test_d12_slash_ignores_the_floor"
+        }
+      ]
+    },
+    {
+      "claim": "(v20.1) The tier-3 dispute contract holds no slasher role: its constructor refuses a bond contract that lists it as a slasher, so its only power over stake is the reservation it places as the reserver.",
+      "id": "C-V20-14",
+      "source": [
+        {
+          "file": "contracts/src/ReceiptDispute.sol",
+          "token": "if (s.isSlasher(address(this))) revert BadParams(\"slasher\");"
+        }
+      ],
+      "spec": "T3-1, HUB-X8",
+      "status": "ENFORCED",
+      "test": [
+        {
+          "file": "contracts/test/S4dFollowups.t.sol",
+          "token": "test_d13_dispute_contract_refuses_a_slasher_role"
+        }
+      ]
+    },
+    {
+      "claim": "Equivocation evidence from two disjoint quorums does not taint a settled tier-3 request: the receipt's game decides it. Evidence with a signer of both bundles still taints and slashes that signer.",
+      "id": "C-V21-01",
+      "source": [
+        {
+          "file": "contracts/src/InferenceHub.sol",
+          "token": "|| q.p.tier != CifTypes.TIER_T3"
+        }
+      ],
+      "spec": "HUB-E1, HUB-E3, V20-O7",
+      "status": "ENFORCED",
+      "test": [
+        {
+          "file": "contracts/test/D15a.t.sol",
+          "token": "test_d15a_disjoint_evidence_leaves_an_honest_tier3_receipt_final"
+        },
+        {
+          "file": "contracts/test/D15a.t.sol",
+          "token": "test_d15a_a_common_signer_still_taints_and_is_slashed"
+        }
+      ]
+    },
+    {
+      "claim": "(v21 D16) Each side of a claim holds an overtime reserve set at the opening and never refilled: a move is accepted until its ordinary deadline plus what is left of the moving side's reserve, only its lateness past the ordinary deadline is taken from that reserve, and a converged game may be decided until its ordinary deadline plus the larger reserve left, which deciding spends neither.",
+      "id": "C-V21-02",
+      "source": [
+        {
+          "file": "contracts/src/DisputeBisection.sol",
+          "token": "if (block.timestamp > hard) revert DeadlinePassed(claimId, uint64(hard));"
+        },
+        {
+          "file": "contracts/src/DisputeBisection.sol",
+          "token": "return block.timestamp > d ? reserve - uint32(block.timestamp - d) : reserve;"
+        },
+        {
+          "file": "contracts/src/DisputeBisection.sol",
+          "token": "if (c.stage == 2 && c.hi - c.lo == 1) return uint256(c.deadline) + (r > x ? r : x);"
+        }
+      ],
+      "spec": "RE-10, RE-11 (v21 D16)",
+      "status": "ENFORCED",
+      "test": [
+        {
+          "file": "contracts/test/D16.t.sol",
+          "token": "test_a_late_answer_within_the_reserve_is_accepted_and_spends_exactly_its_lateness"
+        },
+        {
+          "file": "contracts/test/D16.t.sol",
+          "token": "test_at_the_hard_deadline_the_answer_is_accepted_and_forfeit_is_refused"
+        },
+        {
+          "file": "contracts/test/D16.t.sol",
+          "token": "test_one_second_after_the_hard_deadline_the_answer_is_refused_and_the_claim_forfeits"
+        },
+        {
+          "file": "contracts/test/D16.t.sol",
+          "token": "test_the_respondent_reserve_is_shared_by_its_answer_and_reveals_and_never_refilled"
+        },
+        {
+          "file": "contracts/test/D16.t.sol",
+          "token": "test_the_challenger_spending_its_own_reserve_leaves_the_respondents_untouched"
+        },
+        {
+          "file": "contracts/test/D16.t.sol",
+          "token": "test_the_decision_may_use_the_larger_remaining_reserve_and_spends_neither"
+        }
+      ]
+    },
+    {
+      "claim": "(v21 D16) Every deadline a claim over `steps` transitions can have lies within `maxDuration(steps)` of its opening (the answer window, `2 * ceil(log2(steps))` turn windows, the decision window and both reserves), and a tier-3 receipt's `T*` counts it: settlement plus the challenge window plus `maxDuration(steps)` plus `settleGrace`; the constructor refuses a decision window shorter than a turn.",
+      "id": "C-V21-03",
+      "source": [
+        {
+          "file": "contracts/src/ReceiptDispute.sol",
+          "token": "return game.maxDuration(steps) + settleGrace;"
+        },
+        {
+          "file": "contracts/src/DisputeBisection.sol",
+          "token": "revert DecisionWindowTooShort(timing_.decisionWindow, timing_.turnWindow);"
+        }
+      ],
+      "spec": "RE-10, RE-11, T3-13 (v21 D16)",
+      "status": "ENFORCED",
+      "test": [
+        {
+          "file": "contracts/test/D16.t.sol",
+          "token": "testFuzz_every_deadline_of_a_claim_lies_within_max_duration"
+        },
+        {
+          "file": "contracts/test/D16.t.sol",
+          "token": "test_t_star_counts_the_decision_window_and_both_reserves"
+        },
+        {
+          "file": "contracts/test/D16.t.sol",
+          "token": "test_a_decision_window_shorter_than_a_turn_is_refused"
+        }
+      ]
+    },
+    {
+      "claim": "(v21 D14) With assigned watchers a receipt's seats are drawn once, by anyone, after block `settleBlock + delta` (`delta >= 2`) and within the 256 blocks after it (since v22 within 8,191 when the EIP-2935 history contract is accepted, C-V22-08, and never later than `C_min` before `T_c`, C-V22-10), weighting only stake bonded at the settle block and not asked out; the beacon is the draw block's `prevRandao`, read from an RLP header that must hash to the block's hash, so the block's builder cannot move the seats; a drawn watcher cannot withdraw before `T*`. This is the header beacon; since v22 a rollup deployment may use the VRF beacon instead (C-V22-09).",
+      "id": "C-V21-04",
+      "source": [
+        {
+          "file": "contracts/src/WatcherRegistry.sol",
+          "token": "if (w.drawn) revert AlreadyDrawn(requestId);"
+        },
+        {
+          "file": "contracts/src/WatcherRegistry.sol",
+          "token": "if (block.number > last) revert DrawExpired(uint64(last));"
+        },
+        {
+          "file": "contracts/src/WatcherRegistry.sol",
+          "token": "if (keccak256(header) != hash) revert BadHeader(drawBlock);"
+        },
+        {
+          "file": "contracts/src/WatcherRegistry.sol",
+          "token": "if (block.timestamp < lock) revert Locked(lock);"
+        },
+        {
+          "file": "contracts/src/ReceiptDispute.sol",
+          "token": "if (watch_.drawDelay < 2) revert BadParams(\"draw delay\");"
+        }
+      ],
+      "spec": "T3-16, T3-17 (v21 D14), T3-24, T3-26",
+      "status": "ENFORCED",
+      "test": [
+        {
+          "file": "contracts/test/D14.t.sol",
+          "token": "test_the_draw_window_and_its_one_shot"
+        },
+        {
+          "file": "contracts/test/D14.t.sol",
+          "token": "test_the_last_draw_block_is_legal"
+        },
+        {
+          "file": "contracts/test/D14.t.sol",
+          "token": "test_stake_bonded_after_settle_block_has_no_weight"
+        },
+        {
+          "file": "contracts/test/D14.t.sol",
+          "token": "test_cancelling_an_unbond_restores_the_weight"
+        },
+        {
+          "file": "contracts/test/D14.t.sol",
+          "token": "test_the_beacon_is_the_headers_prev_randao_not_its_hash"
+        },
+        {
+          "file": "contracts/test/D14.t.sol",
+          "token": "test_the_blocks_builder_cannot_move_the_seats"
+        },
+        {
+          "file": "contracts/test/D14.t.sol",
+          "token": "test_a_header_that_is_not_the_blocks_is_refused"
+        },
+        {
+          "file": "contracts/test/D14.t.sol",
+          "token": "test_a_malformed_header_is_refused_even_when_it_hashes_right"
+        },
+        {
+          "file": "contracts/test/D14.t.sol",
+          "token": "test_a_drawn_watcher_is_locked_until_t_star"
+        }
+      ]
+    },
+    {
+      "claim": "(v21 D14) With assigned watchers no tier-3 claim of any kind, the requester's included, opens before the commit deadline `T_c`; only a drawn seat commits for its seat, once and before `T_c`; and the constructor refuses a minimum challenge window not longer than `(delta + 256) * blockSeconds + C`.",
+      "id": "C-V21-05",
+      "source": [
+        {
+          "file": "contracts/src/ReceiptDispute.sol",
+          "token": "if (block.timestamp < tc) revert CommitPhase(r.requestId, tc);"
+        },
+        {
+          "file": "contracts/src/ReceiptDispute.sol",
+          "token": "if (minChallengeWindow_ <= span + watch_.commitWindow) revert BadParams(\"horizon\");"
+        },
+        {
+          "file": "contracts/src/WatcherRegistry.sol",
+          "token": "if (msg.sender != seat) revert NotSeat(requestId, i);"
+        },
+        {
+          "file": "contracts/src/WatcherRegistry.sol",
+          "token": "if (block.timestamp >= w.commitDeadline) revert CommitClosed(requestId, w.commitDeadline);"
+        }
+      ],
+      "spec": "T3-17, T3-18 (v21 D14)",
+      "status": "ENFORCED",
+      "test": [
+        {
+          "file": "contracts/test/D14.t.sol",
+          "token": "test_a_challenge_before_t_c_reverts_for_every_caller"
+        },
+        {
+          "file": "contracts/test/D14.t.sol",
+          "token": "test_only_the_seat_commits_for_its_seat"
+        },
+        {
+          "file": "contracts/test/D14.t.sol",
+          "token": "test_a_window_that_ends_at_t_c_is_refused"
+        },
+        {
+          "file": "contracts/test/D14.t.sol",
+          "token": "test_the_constructor_refuses_bad_watch_parameters"
+        }
+      ]
+    },
+    {
+      "claim": "(v21 D14; since v22 S1 on `WatcherRegistry`) A drawn seat that committed before `T_c` and wins its own claim while the receipt is INVALID and before `T*` is credited `W` from the attester's bond once, in the registry's own ledger under a balance check, if its reveal opens its commitment and the claim's root holds the revealed state at the seat's beacon-chosen index; copying, a reused root with a wrong leaf, a leaked root sealed with the public state-0 leaf, a win at or after `T*` and a lost claim are paid nothing beyond the claim's `2B`, and nobody can void a seat's bounty by settling first.",
+      "id": "C-V21-06",
+      "source": [
+        {
+          "file": "contracts/src/WatcherRegistry.sol",
+          "token": "if (block.timestamp >= w.tStar) revert SeatNotPayable(claimId);"
+        },
+        {
+          "file": "contracts/src/WatcherRegistry.sol",
+          "token": "if (c != keccak256(abi.encode(seat, requestId, rootChallenger, leaf, salt))) return 0;"
+        },
+        {
+          "file": "contracts/src/WatcherRegistry.sol",
+          "token": "if (w.steps >= 2 && !Merkle.verify(path, rootChallenger, leaf)) return 0;"
+        },
+        {
+          "file": "contracts/src/WatcherRegistry.sol",
+          "token": "if (w.paid[i]) revert SeatAlreadyPaid(requestId, i);"
+        },
+        {
+          "file": "contracts/src/WatcherRegistry.sol",
+          "token": "if (w.tStar == 0 || !ch.won || IReceiptDisputeView(disputes).statusOf(requestId) != RD_STATUS_INVALID) {"
+        },
+        {
+          "file": "contracts/src/WatcherRegistry.sol",
+          "token": "if (token.balanceOf(address(this)) != before + amount) revert TokenMisbehaved();"
+        }
+      ],
+      "spec": "T3-18, T3-19 (v21 D14; v22 S1)",
+      "status": "ENFORCED",
+      "test": [
+        {
+          "file": "contracts/test/D14.t.sol",
+          "token": "test_a_late_seat_win_pays_W_on_top_of_2B_and_passes_the_balance_check"
+        },
+        {
+          "file": "contracts/test/D14.t.sol",
+          "token": "test_a_timeout_win_pays_the_seat_W"
+        },
+        {
+          "file": "contracts/test/D14.t.sol",
+          "token": "test_one_of_two_seats_wins_and_one_stays_silent"
+        },
+        {
+          "file": "contracts/test/D14.t.sol",
+          "token": "test_two_of_two_seats_win"
+        },
+        {
+          "file": "contracts/test/D14.t.sol",
+          "token": "test_copying_is_not_paid"
+        },
+        {
+          "file": "contracts/test/D14.t.sol",
+          "token": "test_a_reused_true_root_with_a_wrong_leaf_is_not_paid"
+        },
+        {
+          "file": "contracts/test/D14.t.sol",
+          "token": "test_a_leaked_root_sealed_with_the_public_state_0_leaf_is_not_paid"
+        },
+        {
+          "file": "contracts/test/D14.t.sol",
+          "token": "test_no_seat_bounty_at_t_star_or_for_a_lost_claim"
+        },
+        {
+          "file": "contracts/test/D14.t.sol",
+          "token": "test_a_stranger_cannot_strand_the_seat_bounty"
+        },
+        {
+          "file": "contracts/test/D14.t.sol",
+          "token": "test_only_a_seat_opens_on_an_invalid_receipt"
+        }
+      ]
+    },
+    {
+      "claim": "(v21 D14; since v22 S1 on `WatcherRegistry`) At or after `T*` anyone may call `closeWatch`, which ends every seat reservation still held, once (a second call pays nothing): with no paid seat it releases them all, as in v21, and with paid seats it pools them (C-V22-04); no seat is paid at or after `T*`, so `closeWatch` and a late `settle` never touch the same reservation, in either order; closing the watch of a receipt that ends INDETERMINATE, or that no seat claims, releases every seat reservation.",
+      "id": "C-V21-07",
+      "source": [
+        {
+          "file": "contracts/src/WatcherRegistry.sol",
+          "token": "if (block.timestamp < t) revert TooEarly(t);"
+        },
+        {
+          "file": "contracts/src/WatcherRegistry.sol",
+          "token": "if (w.closed) return;"
+        }
+      ],
+      "spec": "T3-19 (v21 D14; v22 S1, pool)",
+      "status": "ENFORCED",
+      "test": [
+        {
+          "file": "contracts/test/D14.t.sol",
+          "token": "test_close_watch_waits_for_t_star_and_is_idempotent"
+        },
+        {
+          "file": "contracts/test/D14.t.sol",
+          "token": "test_close_watch_then_a_late_settle_does_not_revert"
+        },
+        {
+          "file": "contracts/test/D14.t.sol",
+          "token": "test_close_first_then_a_late_settle_does_not_revert"
+        },
+        {
+          "file": "contracts/test/D14.t.sol",
+          "token": "test_indeterminate_releases_every_seat_reservation"
+        },
+        {
+          "file": "contracts/test/D14.t.sol",
+          "token": "test_no_seat_claims_releases_every_reservation"
+        },
+        {
+          "file": "contracts/test/SeatPool.t.sol",
+          "token": "test_no_paid_seat_releases_all_three"
+        },
+        {
+          "file": "contracts/test/S5D1.t.sol",
+          "token": "test_d1_9_close_watch_after_d1_releases_and_pays_nobody"
+        }
+      ]
+    },
+    {
+      "claim": "(v21 D14) With assigned watchers, `s < 1`, `ell < 1` and `pi* = c_w / ((1 - ell) * (W - c_d)) < 1` (so `W > c_d`), if `(1 - r) * s^k < lambda` the attester of the one-shot model lies at a rate of at most `pi*`, and the equilibrium is unique except on the boundary `1 - r = lambda`; under the v22 seat pool the bound still holds, with leaks provided a leak grows no less likely as more seats win (C-V22-11); lead-derived and script-checked, not machine-proved, and not a measured rate.",
+      "doc": [
+        {
+          "file": "SPEC.md",
+          "token": "`pi* = c_w / ((1 - ell) * (W - c_d)) < 1`, which needs `W > c_d`"
+        },
+        {
+          "file": "SPEC.md",
+          "token": "rate of at most `pi*`, whatever `k`, `s`, `r`, `G` or `L` is; the equilibrium is unique except on the boundary"
+        },
+        {
+          "file": "SPEC.md",
+          "token": "The bound above still holds. With leaks, it holds provided the chance of a leak does not fall as more seats win."
+        }
+      ],
+      "id": "C-V21-08",
+      "spec": "SPEC 9 (v21 D14; v22 seat pool)",
+      "status": "DESIGN"
+    },
+    {
+      "claim": "(v22 S1) The watch's money is the registry's: a seat's `W` and its pool share are credits in `WatcherRegistry`'s own `claimable` ledger, paid only by `withdrawCredit`, which the bond's `withdraw` never reads; the dispute contract's one watch entry point, `seatMoney`, is the registry's alone and only for a seat below `k`, and derives the reservation id itself, so the registry can end a seat's reservation but never a receipt's liability `L`.",
+      "id": "C-V22-01",
+      "source": [
+        {
+          "file": "contracts/src/ReceiptDispute.sol",
+          "token": "if (msg.sender != address(watchers) || i >= watchK) revert SeatNotPayable(id);"
+        },
+        {
+          "file": "contracts/src/WatcherRegistry.sol",
+          "token": "amount = claimable[msg.sender];"
+        }
+      ],
+      "spec": "T3-16, T3-18, T3-19 (v22 S1)",
+      "status": "ENFORCED",
+      "test": [
+        {
+          "file": "contracts/test/D14.t.sol",
+          "token": "test_seatMoney_is_only_the_registrys"
+        },
+        {
+          "file": "contracts/test/D14.t.sol",
+          "token": "test_seatMoney_refuses_a_seat_past_k"
+        },
+        {
+          "file": "contracts/test/D14.t.sol",
+          "token": "test_bond_and_bounty_ledgers_do_not_mix"
+        }
+      ]
+    },
+    {
+      "claim": "(v22 M1) A trace specification reports the steps one unit buys, read once at construction (both QVM specifications: 1,000), and a tier-3 receipt charging more units than `ceil(steps / stepsPerUnit)` is refused before its liability is reserved; a one-step trace buys one unit, charging less settles, and a specification reporting zero leaves units unbound, as in v21. The bound limits what a trace can charge; it does not prove that the trace was the work the requester wanted.",
+      "id": "C-V22-02",
+      "source": [
+        {
+          "file": "contracts/src/ReceiptDispute.sol",
+          "token": "if (spu != 0 && x.receipt.units > (uint256(steps) + spu - 1) / spu) revert UnitsOverTrace(id);"
+        }
+      ],
+      "spec": "T3-20 (v22 M1)",
+      "status": "ENFORCED",
+      "test": [
+        {
+          "file": "contracts/test/M1.t.sol",
+          "token": "test_one_unit_over_the_ceiling_is_refused"
+        },
+        {
+          "file": "contracts/test/M1.t.sol",
+          "token": "test_units_at_the_ceiling_settle_at_an_exact_multiple"
+        },
+        {
+          "file": "contracts/test/M1.t.sol",
+          "token": "test_units_at_the_ceiling_settle_off_a_multiple"
+        },
+        {
+          "file": "contracts/test/M1.t.sol",
+          "token": "test_a_one_step_trace_buys_exactly_one_unit"
+        },
+        {
+          "file": "contracts/test/M1.t.sol",
+          "token": "test_charging_less_than_the_trace_allows_settles"
+        },
+        {
+          "file": "contracts/test/M1.t.sol",
+          "token": "test_the_bound_is_checked_before_the_liability_is_reserved"
+        },
+        {
+          "file": "contracts/test/M1.t.sol",
+          "token": "test_with_the_specification_at_zero_the_same_over_unit_receipt_settles"
+        },
+        {
+          "file": "contracts/test/M1.t.sol",
+          "token": "test_the_qvm_specifications_buy_a_thousand_steps_per_unit"
+        }
+      ]
+    },
+    {
+      "claim": "(v22 M2) A padded trace loses: a prefix claim at `0 < h < steps`, whose challenger must prove a final state at `h` under its own root, wins at once with cause PADDED when the respondent's state at `h` is final too, and otherwise the bisection decides over `[0, h]`; a prefix claim's id binds its own domain and `h`, its challenger pays `2B` as any claim's does, an honest receipt (its first final state at `steps`) beats any prefix claim, and output claims never consult finality.",
+      "id": "C-V22-03",
+      "source": [
+        {
+          "file": "contracts/src/ReceiptDispute.sol",
+          "token": "if (h == 0 || h >= o.trace.steps) revert BadPrefix(h, o.trace.steps);"
+        },
+        {
+          "file": "contracts/src/DisputeBisection.sol",
+          "token": "if (!ITraceSpec(address(verifier)).isFinal(atH.state)) revert NotFinal(claimId);"
+        },
+        {
+          "file": "contracts/src/DisputeBisection.sol",
+          "token": "c.cause = CAUSE_PADDED;"
+        }
+      ],
+      "spec": "T3-21 (v22 M2)",
+      "status": "ENFORCED",
+      "test": [
+        {
+          "file": "contracts/test/M2.t.sol",
+          "token": "test_a_padded_receipt_loses_at_once_with_cause_padded"
+        },
+        {
+          "file": "contracts/test/M2.t.sol",
+          "token": "test_an_honest_receipt_beats_a_prefix_claim_by_cause_step"
+        },
+        {
+          "file": "contracts/test/M2.t.sol",
+          "token": "test_prefix_index_zero_and_at_or_past_steps_are_refused"
+        },
+        {
+          "file": "contracts/test/M2.t.sol",
+          "token": "test_a_non_final_challenger_state_at_h_is_refused"
+        },
+        {
+          "file": "contracts/test/M2.t.sol",
+          "token": "test_prefix_claim_ids_bind_the_domain_and_h"
+        },
+        {
+          "file": "contracts/test/M2.t.sol",
+          "token": "test_qvm_v1_final_statuses_are_halted_and_fault"
+        },
+        {
+          "file": "contracts/test/M2.t.sol",
+          "token": "test_qvm_v2_final_statuses_are_halted_trap_and_fault"
+        },
+        {
+          "file": "contracts/test/PrefixGuards.t.sol",
+          "token": "test_a_prefix_challenger_pays_twice_the_bond"
+        }
+      ]
+    },
+    {
+      "claim": "(v22 seat pool) At or after `T*`, with `n >= 1` paid seats, `closeWatch` discharges each unpaid seat's `W` into the registry under a balance check and credits each paid seat `floor((k - n) * W / n)` and the attester the remainder, which is below `n`, so each paid seat ends with between `W` and `k * W`; a seat whose claim won but whose commitment does not open, or which stayed silent or claimed late, gets nothing from the pool, and the pool is paid once.",
+      "id": "C-V22-04",
+      "source": [
+        {
+          "file": "contracts/src/WatcherRegistry.sol",
+          "token": "uint256 share = pool / n;"
+        },
+        {
+          "file": "contracts/src/WatcherRegistry.sol",
+          "token": "claimable[w.attester] += pool - share * n;"
+        },
+        {
+          "file": "contracts/src/WatcherRegistry.sol",
+          "token": "if (w.closed) return;"
+        },
+        {
+          "file": "contracts/src/WatcherRegistry.sol",
+          "token": "if (token.balanceOf(address(this)) != before + w.bounty) revert TokenMisbehaved();"
+        }
+      ],
+      "spec": "T3-19 (v22 seat pool)",
+      "status": "ENFORCED",
+      "test": [
+        {
+          "file": "contracts/test/SeatPool.t.sol",
+          "token": "test_a_lone_winner_takes_the_whole_pool"
+        },
+        {
+          "file": "contracts/test/SeatPool.t.sol",
+          "token": "test_three_winners_keep_W_each_and_close_moves_nothing"
+        },
+        {
+          "file": "contracts/test/SeatPool.t.sol",
+          "token": "test_two_winners_share_one_W_and_the_remainder_goes_to_the_attester"
+        },
+        {
+          "file": "contracts/test/SeatPool.t.sol",
+          "token": "test_a_copier_whose_claim_won_does_not_share"
+        },
+        {
+          "file": "contracts/test/SeatPool.t.sol",
+          "token": "test_no_paid_seat_releases_all_three"
+        },
+        {
+          "file": "contracts/test/SeatPool.t.sol",
+          "token": "test_the_pool_is_paid_once_and_no_seat_is_paid_after_t_star"
+        }
+      ]
+    },
+    {
+      "claim": "(v22) The registry's 65,536 slots recycle: the minimum first bond is fixed and nonzero at construction, a deposit that would start a bond from zero is refused below it — the first, and one made while the whole bond is asked out and its slot is still held — an unbond leaves nothing or at least the minimum, and a withdrawal that takes a bond to zero frees its slot for a newcomer, so dust deposits cannot fill the registry and a full registry recovers when a watcher leaves.",
+      "id": "C-V22-05",
+      "source": [
+        {
+          "file": "contracts/src/WatcherRegistry.sol",
+          "token": "if (minFirstBond_ == 0) revert ZeroAmount();"
+        },
+        {
+          "file": "contracts/src/WatcherRegistry.sol",
+          "token": "uint256 free = bond - pendingOf[msg.sender];"
+        },
+        {
+          "file": "contracts/src/WatcherRegistry.sol",
+          "token": "if (free == 0 && amount < minFirstBond) revert BondBelowMinimum(amount);"
+        },
+        {
+          "file": "contracts/src/WatcherRegistry.sol",
+          "token": "if (left != 0 && left < minFirstBond) revert BondBelowMinimum(left);"
+        },
+        {
+          "file": "contracts/src/WatcherRegistry.sol",
+          "token": "if (bond == 0) _freeSlot(msg.sender);"
+        }
+      ],
+      "spec": "T3-16 (v22 ZS)",
+      "status": "ENFORCED",
+      "test": [
+        {
+          "file": "contracts/test/ZombieSlots.t.sol",
+          "token": "test_ZombieFlood_one_wei_depositors_take_no_slot"
+        },
+        {
+          "file": "contracts/test/ZombieSlots.t.sol",
+          "token": "test_UnbondFloor_leaves_all_or_at_least_the_minimum"
+        },
+        {
+          "file": "contracts/test/ZombieSlots.t.sol",
+          "token": "test_ZombieFlood_a_dust_deposit_cannot_revive_a_slot_after_its_bond_is_asked_out"
+        },
+        {
+          "file": "contracts/test/ZombieSlots.t.sol",
+          "token": "test_SlotRecycle_a_full_exit_frees_the_slot_and_a_newcomer_reuses_it"
+        },
+        {
+          "file": "contracts/test/ZombieSlots.t.sol",
+          "token": "test_ZombieFlood_a_full_registry_recovers_when_a_watcher_leaves"
+        },
+        {
+          "file": "contracts/test/ZombieSlots.t.sol",
+          "token": "test_ZombieFlood_a_zero_minimum_is_refused_at_construction"
+        }
+      ]
+    },
+    {
+      "claim": "(v22) A draw seats the holder of a slot as of the receipt's settle block, at the weight it had then, even when the slot has changed hands since; a slot's checkpoints are never reset on handover, and a query block of 2^64 or more reads the latest weight instead of a wrapped early one.",
+      "id": "C-V22-06",
+      "source": [
+        {
+          "file": "contracts/src/WatcherRegistry.sol",
+          "token": "return occupantAt(node - SLOTS + 1, blockNumber);"
+        },
+        {
+          "file": "contracts/src/WatcherRegistry.sol",
+          "token": "_recordOccupant(slot, address(0), now_);"
+        },
+        {
+          "file": "contracts/src/WatcherRegistry.sol",
+          "token": "if (h[mid].number <= blockNumber) lo = mid + 1;"
+        }
+      ],
+      "spec": "T3-16, T3-17 (v22 ZS, N2)",
+      "status": "ENFORCED",
+      "test": [
+        {
+          "file": "contracts/test/ZombieSlots.t.sol",
+          "token": "test_ShadowDraw_a_reused_slot_names_its_holder_at_the_settle_block"
+        },
+        {
+          "file": "contracts/test/ZombieSlots.t.sol",
+          "token": "test_RecycledSlotNewOccupant_is_drawn_at_its_own_weight"
+        },
+        {
+          "file": "contracts/test/ZombieSlots.t.sol",
+          "token": "test_OccupantTurnover_each_watch_resolves_to_its_own_settle_block_holder"
+        },
+        {
+          "file": "contracts/test/ZombieSlots.t.sol",
+          "token": "test_CheckpointInvariance_against_the_frozen_v21_registry"
+        },
+        {
+          "file": "contracts/test/ZombieSlots.t.sol",
+          "token": "test_WeightAt_beyond_2_64_reads_the_current_weight"
+        },
+        {
+          "file": "contracts/test/WRN2.t.sol",
+          "token": "test_a_block_number_past_uint64_reads_the_latest_weight"
+        }
+      ]
+    },
+    {
+      "claim": "(v22 tier 3D) A deployment may name a deferred trace profile distinct from the eager one: a receipt on it settles with a zero trace root and an eager receipt needs a real one; the attester binds the root with its first answer to a claim, in the same call, which nobody else can make and which never changes, so every later claim answers with the bound root and a copied honest root cannot defend a wrong output; an attester that never binds loses the claim, and a missed binding settled at `T*` ends INDETERMINATE. With no deferred profile nothing changes.",
+      "id": "C-V22-07",
+      "source": [
+        {
+          "file": "contracts/src/ReceiptDispute.sol",
+          "token": "if (deferredSpecId_ != 0 && deferredSpecId_ == sid) revert BadParams(\"deferred spec\");"
+        },
+        {
+          "file": "contracts/src/ReceiptDispute.sol",
+          "token": "if (deferredSpecId != 0 && (x.trace.traceRoot == 0) != (tid == deferredSpecId)) revert BadTraceRoot(id);"
+        },
+        {
+          "file": "contracts/src/ReceiptDispute.sol",
+          "token": "if (msg.sender != ch.attester) revert NotAttester(claimId);"
+        },
+        {
+          "file": "contracts/src/ReceiptDispute.sol",
+          "token": "if (root == 0) revert NotBound(claimId);"
+        },
+        {
+          "file": "contracts/src/ReceiptDispute.sol",
+          "token": "if (root != 0) revert AlreadyBound(claimId);"
+        },
+        {
+          "file": "contracts/src/ReceiptDispute.sol",
+          "token": "else if (boundRoot[ch.requestId] != 0) {"
+        }
+      ],
+      "spec": "T3-22, T3-23 (v22 3D)",
+      "status": "ENFORCED",
+      "test": [
+        {
+          "file": "contracts/test/T3D.t.sol",
+          "token": "test_a_deferred_leaf_needs_a_zero_root_and_an_eager_one_a_real_root"
+        },
+        {
+          "file": "contracts/test/T3D.t.sol",
+          "token": "test_the_deferred_id_must_differ_from_the_eager_one"
+        },
+        {
+          "file": "contracts/test/T3D.t.sol",
+          "token": "test_a_copied_honest_root_cannot_defend_a_wrong_output"
+        },
+        {
+          "file": "contracts/test/T3D.t.sol",
+          "token": "test_the_bound_root_answers_every_later_claim_and_cannot_change"
+        },
+        {
+          "file": "contracts/test/T3D.t.sol",
+          "token": "test_an_outsider_cannot_make_the_first_binding_answer"
+        },
+        {
+          "file": "contracts/test/T3D.t.sol",
+          "token": "test_the_binding_answer_must_carry_a_root"
+        },
+        {
+          "file": "contracts/test/T3D.t.sol",
+          "token": "test_a_binding_answer_that_reverts_leaves_nothing_bound"
+        },
+        {
+          "file": "contracts/test/T3D.t.sol",
+          "token": "test_an_attester_that_never_binds_loses_the_receipt"
+        },
+        {
+          "file": "contracts/test/T3D.t.sol",
+          "token": "test_a_missed_binding_settled_at_t_star_ends_indeterminate"
+        },
+        {
+          "file": "contracts/test/T3D.t.sol",
+          "token": "test_with_3d_off_a_zero_root_receipt_settles_and_nothing_can_be_bound"
+        }
+      ]
+    },
+    {
+      "claim": "(v22) On Ethereum L1 a draw may take the late path: when the draw block's `blockhash` is gone the registry reads the block's hash from the EIP-2935 history contract at a fixed address, trusted only when that address's code hash equals the fixed one, and the draw window grows from 256 to 8,191 blocks; a zero, malformed or reverting answer is refused, the header must still hash to the stored hash, and a late draw gives the same seats. Recorded Sepolia headers of the Osaka and Glamsterdam forks give their `prevRandao`.",
+      "id": "C-V22-08",
+      "source": [
+        {
+          "file": "contracts/src/WatcherRegistry.sol",
+          "token": "return HISTORY.codehash == HISTORY_CODEHASH;"
+        },
+        {
+          "file": "contracts/src/WatcherRegistry.sol",
+          "token": "uint256 last = uint256(w.drawBlock) + (accepted ? HISTORY_WINDOW : DRAW_BLOCKS);"
+        },
+        {
+          "file": "contracts/src/WatcherRegistry.sol",
+          "token": "if (!ok || ret.length != 32) revert BadHeader(drawBlock);"
+        },
+        {
+          "file": "contracts/src/WatcherRegistry.sol",
+          "token": "if (hash == 0) revert BadHeader(drawBlock);"
+        }
+      ],
+      "spec": "T3-17, T3-24 (v22 S4)",
+      "status": "ENFORCED",
+      "test": [
+        {
+          "file": "contracts/test/S4Beacon.t.sol",
+          "token": "test_a_draw_300_blocks_late_gives_the_same_seats"
+        },
+        {
+          "file": "contracts/test/S4Beacon.t.sol",
+          "token": "test_without_the_history_contract_the_draw_expires_at_257"
+        },
+        {
+          "file": "contracts/test/S4Beacon.t.sol",
+          "token": "test_a_wrong_contract_at_history_is_never_trusted"
+        },
+        {
+          "file": "contracts/test/S4Beacon.t.sol",
+          "token": "test_a_zero_history_slot_is_a_bad_header"
+        },
+        {
+          "file": "contracts/test/S4Beacon.t.sol",
+          "token": "test_the_history_window_ends_at_8191_blocks"
+        },
+        {
+          "file": "contracts/test/S4Beacon.t.sol",
+          "token": "test_a_header_that_does_not_hash_to_the_stored_hash_is_refused"
+        },
+        {
+          "file": "contracts/test/S4Beacon.t.sol",
+          "token": "test_within_256_blocks_the_history_contract_is_not_read"
+        },
+        {
+          "file": "contracts/test/D3RecordedHeader.t.sol",
+          "token": "test_a_recorded_osaka_header_gives_its_prev_randao"
+        },
+        {
+          "file": "contracts/test/D3RecordedHeader.t.sol",
+          "token": "test_a_recorded_glamsterdam_header_gives_its_prev_randao"
+        },
+        {
+          "file": "contracts/test/D3RecordedHeader.t.sol",
+          "token": "test_a_recorded_header_with_one_byte_changed_is_refused"
+        }
+      ]
+    },
+    {
+      "claim": "(v22) A rollup deployment may switch to the VRF beacon once, by the deployer, before the registry is wired: the registry owns its subscription, each watch makes exactly one request (none when the commit deadline is too near), only the fixed coordinator's word counts and only by the draw deadline `T_c - vrfLead`, a withheld or failed word leaves the watch with no seats and is never re-requested, and with `arbClock` the stake snapshot is keyed to the L2 block, so stake bonded after settlement has no weight.",
+      "id": "C-V22-09",
+      "source": [
+        {
+          "file": "contracts/src/WatcherRegistry.sol",
+          "token": "if (vrfMode) revert AlreadyBeacon();"
+        },
+        {
+          "file": "contracts/src/WatcherRegistry.sol",
+          "token": "if (vrfLead_ <= cMin) revert BadVrfLead(vrfLead_);"
+        },
+        {
+          "file": "contracts/src/WatcherRegistry.sol",
+          "token": "if (msg.sender != coordinator) revert NotCoordinator(msg.sender);"
+        },
+        {
+          "file": "contracts/src/WatcherRegistry.sol",
+          "token": "if (block.timestamp > w.drawDeadline) return;"
+        },
+        {
+          "file": "contracts/src/WatcherRegistry.sol",
+          "token": "if (w.tStar != 0) revert WatchExists(requestId);"
+        }
+      ],
+      "spec": "T3-25 (v22 S4)",
+      "status": "ENFORCED",
+      "test": [
+        {
+          "file": "contracts/test/S4Vrf.t.sol",
+          "token": "test_set_beacon_is_once_before_disputes_and_by_the_deployer"
+        },
+        {
+          "file": "contracts/test/S4Vrf.t.sol",
+          "token": "test_the_request_binds_the_pinned_layout_and_its_own_subscription"
+        },
+        {
+          "file": "contracts/test/S4Vrf.t.sol",
+          "token": "test_only_the_coordinator_may_fulfil"
+        },
+        {
+          "file": "contracts/test/S4Vrf.t.sol",
+          "token": "test_a_late_fulfilment_stores_nothing_and_a_word_at_the_deadline_counts"
+        },
+        {
+          "file": "contracts/test/S4Vrf.t.sol",
+          "token": "test_a_second_fulfilment_is_ignored_and_one_request_is_made"
+        },
+        {
+          "file": "contracts/test/S4Vrf.t.sol",
+          "token": "test_a_reverted_request_leaves_a_terminal_watch_and_the_fallback_works"
+        },
+        {
+          "file": "contracts/test/S4Vrf.t.sol",
+          "token": "test_the_seats_match_a_local_recomputation_from_the_stored_word"
+        },
+        {
+          "file": "contracts/test/S4Vrf.t.sol",
+          "token": "test_with_arbclock_a_later_l2_block_deposit_is_excluded_from_the_draw"
+        },
+        {
+          "file": "contracts/test/S5D1.t.sol",
+          "token": "test_d1_15_a_withheld_word_is_never_re_requested"
+        }
+      ]
+    },
+    {
+      "claim": "(v22 D1) With a watch registry a tier-3 receipt becomes VALID only if its watch is complete, every one of its `k` seats filled: `canFinalize` waits for it, and at `T*` `close` sends an incomplete watch INDETERMINATE, releasing the liability, refunding the charge and burning nothing; no seat is drawn later than `C_min` before `T_c`, and `0 < C_min < C` is checked at construction; a deployment with no registry finalizes and closes as before.",
+      "id": "C-V22-10",
+      "source": [
+        {
+          "file": "contracts/src/ReceiptDispute.sol",
+          "token": "return address(watchers) == address(0) || watchers.complete(id);"
+        },
+        {
+          "file": "contracts/src/ReceiptDispute.sol",
+          "token": "return !q.tainted && block.timestamp >= q.settledAt + q.p.finalityWindow && _watched(id);"
+        },
+        {
+          "file": "contracts/src/ReceiptDispute.sol",
+          "token": "if (watchers.cMin() >= watch_.commitWindow) revert BadParams(\"cMin\");"
+        },
+        {
+          "file": "contracts/src/WatcherRegistry.sol",
+          "token": "return w.tStar == 0 || w.filled == w.k;"
+        },
+        {
+          "file": "contracts/src/WatcherRegistry.sol",
+          "token": "if (block.timestamp + cMin > w.commitDeadline) revert DrawTooLate(w.commitDeadline - cMin);"
+        },
+        {
+          "file": "contracts/src/WatcherRegistry.sol",
+          "token": "if (cMin_ == 0) revert BadCMin(cMin_);"
+        }
+      ],
+      "spec": "T3-26 (v22 S5, D1)",
+      "status": "ENFORCED",
+      "test": [
+        {
+          "file": "contracts/test/S5D1.t.sol",
+          "token": "test_d1_1_an_undrawn_watch_closes_indeterminate"
+        },
+        {
+          "file": "contracts/test/S5D1.t.sol",
+          "token": "test_d1_2_a_thin_set_with_an_empty_seat_is_indeterminate"
+        },
+        {
+          "file": "contracts/test/S5D1.t.sol",
+          "token": "test_d1_3_a_complete_watch_is_valid"
+        },
+        {
+          "file": "contracts/test/S5D1.t.sol",
+          "token": "test_d1_4_finalize_waits_for_the_draw"
+        },
+        {
+          "file": "contracts/test/S5D1.t.sol",
+          "token": "test_d1_5_no_registry_finalizes_and_closes_as_before"
+        },
+        {
+          "file": "contracts/test/S5D1.t.sol",
+          "token": "test_d1_7_no_draw_is_never_final"
+        },
+        {
+          "file": "contracts/test/S5D1.t.sol",
+          "token": "test_d1_10_a_draw_past_the_cutoff_is_too_late"
+        },
+        {
+          "file": "contracts/test/S5D1.t.sol",
+          "token": "test_d1_10b_a_draw_at_the_cutoff_is_legal"
+        },
+        {
+          "file": "contracts/test/S5D1.t.sol",
+          "token": "test_d1_the_constructor_refuses_cmin_at_or_above_the_commit_window"
+        },
+        {
+          "file": "contracts/test/S5D1.t.sol",
+          "token": "test_d1_14_set_beacon_refuses_a_lead_at_or_below_cmin"
+        }
+      ]
+    },
+    {
+      "claim": "(v22 seat pool) With `n` seats paid a winning seat is paid `k * W / n`, between `W` and `k * W`. v21's bound on the lying rate still holds (with leaks, provided a leak grows no less likely as more seats win); the symmetric equilibrium is unique, its rate `c_w / (f(q) - c_d)` with `f(q) = W * (1 - (1 - q)^k) / q`, strictly below the bound for `k >= 2`; and where v21's seats never check (`W <= c_d + c_w < k * W`) checking can still be an equilibrium. Lead-derived and script-checked, not machine-proved, and not a measured rate.",
+      "doc": [
+        {
+          "file": "SPEC.md",
+          "token": "With the seat pool (v22, T3-19) a winning seat is paid `k * W / n` when `n` seats are paid, between `W` and `k * W`."
+        },
+        {
+          "file": "SPEC.md",
+          "token": "The symmetric equilibrium is unique. Its rate is `c_w / (f(q) - c_d)`"
+        },
+        {
+          "file": "SPEC.md",
+          "token": "v21's seats never check, but checking can still be an equilibrium under the pool."
+        }
+      ],
+      "id": "C-V22-11",
+      "spec": "SPEC 9 (v22 seat pool)",
+      "status": "DESIGN"
+    },
+    {
+      "claim": "(v22) The VRF beacon's operator is trusted to neither withhold the word nor collude with the sequencer, an assumption and not a bound; under the completeness rule a withheld word ends the receipt INDETERMINATE rather than unwatched and paid, a deployment that cannot accept the assumption keeps watchers off on that rollup, and no fine on the operator or second provider exists.",
+      "doc": [
+        {
+          "file": "SPEC.md",
+          "token": "the VRF beacon's operator is trusted to neither withhold the word"
+        },
+        {
+          "file": "SPEC.md",
+          "token": "a deployment that cannot accept the assumption keeps watchers off on"
+        }
+      ],
+      "id": "C-V22-12",
+      "spec": "SPEC 12 (new in v22), T3-25, T3-26",
+      "status": "ASSUMED",
+      "test": [
+        {
+          "file": "contracts/test/S5D1.t.sol",
+          "token": "test_d1_11_a_reverted_request_is_never_final"
+        }
+      ]
+    },
+    {
+      "claim": "(v18) `QvmTraceSpec` agrees with a second implementation of QVM v1, written from the specification alone, on every vector: section 8's arithmetic and three whole REQUANT instructions, 33 decoding verdicts, every step of three runs, 40 wrong successors (all refused) and 2 true ones.",
+      "id": "C-QVM-01",
+      "spec": "Section 8.3",
+      "status": "TESTED",
+      "test": [
+        {
+          "file": "contracts/test/QvmVectors.t.sol",
+          "token": "test_arithmetic_matches_the_second_implementation"
+        },
+        {
+          "file": "contracts/test/QvmVectors.t.sol",
+          "token": "test_decoding_matches_the_second_implementation"
+        },
+        {
+          "file": "contracts/test/QvmVectors.t.sol",
+          "token": "test_every_step_of_the_second_implementations_runs_verifies"
+        },
+        {
+          "file": "contracts/test/QvmVectors.t.sol",
+          "token": "test_the_second_implementations_wrong_successors_are_refused"
+        }
+      ]
+    },
+    {
+      "claim": "(v18) A QVM state has one successor: `verifyStep` refuses an INIT successor (revision 1's defect), a stutter, a skip and every flipped byte of the true successor, and never reverts.",
+      "id": "C-QVM-02",
+      "source": [
+        {
+          "file": "contracts/src/QvmTraceSpec.sol",
+          "token": "if (!okOut || y.status == S_INIT) return false;"
+        }
+      ],
+      "spec": "Section 8.3",
+      "status": "ENFORCED",
+      "test": [
+        {
+          "file": "contracts/test/Qvm.t.sol",
+          "token": "test_every_flipped_byte_of_a_successor_is_refused"
+        },
+        {
+          "file": "contracts/test/Qvm.t.sol",
+          "token": "test_stutters_and_skips_are_refused"
+        },
+        {
+          "file": "contracts/test/Qvm.t.sol",
+          "token": "testFuzz_never_reverts_on_a_mutated_real_state"
+        },
+        {
+          "file": "vectors/qvm-vectors.json",
+          "token": "y_init_true_successor"
+        }
+      ]
+    },
+    {
+      "claim": "(v18) Through the same hub and dispute contract as the toy specification's, a receipt that lies about one step of a real digit classifier's 89-step QVM trace is made INVALID, tainted and its attester's liability discharged, the game converging on that step; an honest receipt survives a lying challenger.",
+      "id": "C-QVM-03",
+      "spec": "T3-4 to T3-7, Section 8.3",
+      "status": "TESTED",
+      "test": [
+        {
+          "file": "contracts/test/QvmT3.t.sol",
+          "token": "test_a_lying_qvm_receipt_is_tainted_and_its_attester_slashed"
+        },
+        {
+          "file": "contracts/test/QvmT3.t.sol",
+          "token": "test_an_honest_qvm_receipt_survives_a_lying_challenger"
+        },
+        {
+          "file": "contracts/test/QvmT3.t.sol",
+          "token": "contract QvmDigitT3Test is QvmT3Test"
+        }
+      ]
+    },
+    {
+      "claim": "(v18) On each of ten test digits, QVM's output for the compiled 64-32-10 classifier equals an integer forward pass and the trainer's own int8 logits.",
+      "id": "C-QVM-04",
+      "spec": "Section 8.3",
+      "status": "TESTED",
+      "test": [
+        {
+          "file": "qvm/gen_qvm_digit.py",
+          "token": "assert out == forward_int8(layers, x), s[\"index\"]"
+        },
+        {
+          "file": "qvm/gen_qvm_digit.py",
+          "token": "assert out == s[\"logits_q\"], s[\"index\"]"
+        }
+      ]
+    },
+    {
+      "claim": "(v18; r22 figures) A whole dispute over the digit's 89-step QVM trace takes 7 rounds and 4,048,839 gas in 20 transactions when the receipt lies, withdrawals included (local EVM, each call its own transaction; r19: 4,047,731; r18: 4,043,108; r17: 4,045,523; r16: 4,092,077).",
+      "id": "C-QVM-05",
+      "spec": "Section 8.3",
+      "status": "TESTED",
+      "test": [
+        {
+          "file": "contracts/bench/QvmGas.t.sol",
+          "token": "QvmGasBench"
+        },
+        {
+          "file": "contracts/bench/GAS-RECEIPT-QVM.txt",
+          "token": "gas, all transactions 4048839"
+        }
+      ]
+    },
+    {
+      "claim": "QVM v1 runs only fully connected int8 layers with ReLU, so it cannot run a transformer (QVM v2 can: C-QVM2-01 to C-QVM2-11), and no engine on real hardware produces its per-step traces. The engine-probe matrix (`matrix-results.txt` b1ce2dbf, 3,715 B, run 2026-11-29, in the artifact bundle at `engine-probe/ENGINE-PROBE-RESULT.md`) measured ONNX Runtime 1.32.0 reproducing the QVM reference value in all nine cells, including five wrap crossings, and OpenVINO 2026.4.1 diverging in every cell with an fp32-accumulation signature — the value-level question is answered for one engine; the per-step, on-real-hardware question is not. Whether an accelerator's int8 matrix multiply matches DOT bit for bit is untested.",
+      "doc": [
+        {
+          "file": "SPEC.md",
+          "token": "It cannot run a transformer; QVM v2 (Section 8.4) can."
+        },
+        {
+          "file": "SPEC.md",
+          "token": "No GPU kernel produces these traces"
+        }
+      ],
+      "id": "C-QVM-06",
+      "spec": "Section 8.3, V18-O1, V18-O2",
+      "status": "OPEN"
+    },
+    {
+      "claim": "(v19) `Qvm2TraceSpec`, written from the specification alone, agrees with the specification author's reference on every vector: 177 decoding verdicts, 397 execution cases (158 of which trap), 10 initial states, every step of the reference traces, 56 wrong successors (all refused) and 5 output commitments; the vector file is for the specification in the tree.",
+      "id": "C-QVM2-01",
+      "spec": "Section 8.4",
+      "status": "TESTED",
+      "test": [
+        {
+          "file": "contracts/test/Qvm2Vectors.t.sol",
+          "token": "test_the_vectors_are_for_the_specification_in_the_tree"
+        },
+        {
+          "file": "contracts/test/Qvm2Vectors.t.sol",
+          "token": "test_decoding_matches"
+        },
+        {
+          "file": "contracts/test/Qvm2Vectors.t.sol",
+          "token": "test_execution_matches"
+        },
+        {
+          "file": "contracts/test/Qvm2Vectors.t.sol",
+          "token": "test_every_step_of_the_reference_traces_verifies"
+        },
+        {
+          "file": "contracts/test/Qvm2Vectors.t.sol",
+          "token": "test_the_wrong_successors_are_refused"
+        }
+      ]
+    },
+    {
+      "claim": "(v19) A QVM v2 state has one successor: a RUNNING state's is the TRAP state byte for byte when its instruction traps and otherwise the next state, never INIT or TRAP; INIT's is never INIT or TRAP; a final state (HALTED, FAULT, TRAP) is its own successor. Every changed byte of a true RUNNING or TRAP successor is refused, and `verifyStep` never reverts.",
+      "id": "C-QVM2-02",
+      "source": [
+        {
+          "file": "contracts/src/Qvm2TraceSpec.sol",
+          "token": "if (y.status == S_INIT || y.status == S_TRAP) return false;"
+        },
+        {
+          "file": "contracts/src/Qvm2TraceSpec.sol",
+          "token": "return uint8(stateOut[0]) == S_TRAP && uint32(bytes4(stateOut[1:5])) == uint32(x.pc)"
+        },
+        {
+          "file": "contracts/src/Qvm2TraceSpec.sol",
+          "token": "return keccak256(stateOut) == keccak256(stateIn);"
+        }
+      ],
+      "spec": "Section 8.4",
+      "status": "ENFORCED",
+      "test": [
+        {
+          "file": "contracts/test/Qvm2.t.sol",
+          "token": "testRunningSuccessorMustBeExact"
+        },
+        {
+          "file": "contracts/test/Qvm2.t.sol",
+          "token": "testTrapSuccessorMustBeExact"
+        },
+        {
+          "file": "contracts/test/Qvm2.t.sol",
+          "token": "testInitSuccessors"
+        },
+        {
+          "file": "contracts/test/Qvm2.t.sol",
+          "token": "testHaltedStateRepeats"
+        },
+        {
+          "file": "contracts/test/Qvm2.t.sol",
+          "token": "testFaultStateRepeats"
+        },
+        {
+          "file": "contracts/test/Qvm2.t.sol",
+          "token": "testFuzz_never_reverts"
+        },
+        {
+          "file": "contracts/test/Qvm2.t.sol",
+          "token": "testFuzz_a_mutated_true_successor_is_refused"
+        },
+        {
+          "file": "contracts/test/Qvm2.t.sol",
+          "token": "testFuzz_a_mutated_trap_successor_is_refused"
+        }
+      ]
+    },
+    {
+      "claim": "(v19) An instruction that decodes but whose arithmetic is undefined on its operands ends the run in TRAP instead of wrapping: an out-of-range NARROW, ADD, MUL, SHLV or RSUM, a CLAMP with crossed bounds, ISQRT of a negative lane, RECIP of a lane that is not positive, and ADDRQ on an invalid parameter word or a value outside 32 bits.",
+      "id": "C-QVM2-03",
+      "spec": "Section 8.4",
+      "status": "TESTED",
+      "test": [
+        {
+          "file": "contracts/test/Qvm2.t.sol",
+          "token": "testAddrqInvalidParameterWordTraps"
+        },
+        {
+          "file": "contracts/test/Qvm2.t.sol",
+          "token": "testAddrqRangeTraps"
+        },
+        {
+          "file": "contracts/test/Qvm2Vectors.t.sol",
+          "token": "test_execution_matches"
+        },
+        {
+          "file": "vectors/qvm2-vectors.json",
+          "token": "\"trap\": true"
+        }
+      ]
+    },
+    {
+      "claim": "(v19) A one-block transformer (8 tokens, width 32, 4 classes) compiled to a 7,582-word QVM v2 image gives the same answer as its integer model and as a direct reading of its contract on all 2,000 test sequences, with no trap; the three were written by different authors.",
+      "id": "C-QVM2-04",
+      "spec": "Section 8.4",
+      "status": "TESTED",
+      "test": [
+        {
+          "file": "tiny/COMPARE-RESULT.json",
+          "token": "\"A=B.run\": 2000"
+        },
+        {
+          "file": "tiny/COMPARE-RESULT.json",
+          "token": "\"B.run=B.oracle\": 2000"
+        },
+        {
+          "file": "tiny/compare_three.py",
+          "token": "pairs = {\"A=B.run\": (a, b_run), \"A=B.oracle\": (a, b_orc), \"B.run=B.oracle\": (b_run, b_orc)}"
+        }
+      ]
+    },
+    {
+      "claim": "(v19) Through the same hub and dispute contract, a receipt that lies about one step of the tiny transformer's 7,135-step QVM v2 trace (the last write of its answer, or a softmax reciprocal at step 3,726) is made INVALID, tainted and its attester's liability discharged, the game converging on that step; an honest receipt survives a lying challenger.",
+      "id": "C-QVM2-05",
+      "spec": "T3-4 to T3-7, Section 8.4",
+      "status": "TESTED",
+      "test": [
+        {
+          "file": "contracts/test/Qvm2T3.t.sol",
+          "token": "test_a_lying_receipt_is_tainted_and_its_attester_slashed"
+        },
+        {
+          "file": "contracts/test/Qvm2T3.t.sol",
+          "token": "test_an_honest_receipt_survives_a_lying_challenger"
+        },
+        {
+          "file": "contracts/test/Qvm2T3.t.sol",
+          "token": "Qvm2MidT3Test"
+        }
+      ]
+    },
+    {
+      "claim": "(v19; r22 figures) A whole dispute over the tiny transformer's 7,135-step trace takes 13 rounds and 6,608,436 gas in 32 transactions when the receipt lies, withdrawals included, with no transaction above 774,641 (local EVM, each call its own transaction; r19: 6,606,994 and 774,509; r18: 6,595,014 and 769,918; r17: 6,597,081 and 769,906; r16: 6,643,623 and 841,339).",
+      "id": "C-QVM2-06",
+      "spec": "Section 8.4",
+      "status": "TESTED",
+      "test": [
+        {
+          "file": "contracts/bench/Qvm2Gas.t.sol",
+          "token": "Qvm2GasBench"
+        },
+        {
+          "file": "contracts/bench/GAS-RECEIPT-QVM2.txt",
+          "token": "gas, all transactions 6608436"
+        },
+        {
+          "file": "contracts/bench/GAS-RECEIPT-QVM2.txt",
+          "token": "largest single transaction 774641"
+        }
+      ]
+    },
+    {
+      "claim": "The QVM v2 demonstrations are small models: the largest trained one is a published BERT-tiny classifier, two blocks of width 128 over 128 positions, measured outside the suite (v21; 3,040,522 steps per input); the others are two blocks of width 64 over 16 tokens (v20) and one block of width 32, and a 2,099,813-step model with random weights was disputed only to measure cost at length. No model of real size has run, no accelerator kernel is known to match v2's steps bit for bit, and the compiler refuses widths that are multiples of 4 but not of 8.",
+      "doc": [
+        {
+          "file": "SPEC.md",
+          "token": "**The models are small.**"
+        },
+        {
+          "file": "SPEC.md",
+          "token": "image runs 3,040,522 steps per input"
+        },
+        {
+          "file": "SPEC.md",
+          "token": "**Traces come from an interpreter or from a second implementation of the specification**"
+        },
+        {
+          "file": "SPEC.md",
+          "token": "**The compiler supports widths that are multiples of 4 but not of 8 only partially:**"
+        }
+      ],
+      "id": "C-QVM2-07",
+      "spec": "Section 8.4, V19-O1 to V19-O3",
+      "status": "OPEN"
+    },
+    {
+      "claim": "(v20) A lazy checkpoint commitment reproduces the flat per-state trace's root at every checkpoint of a 101,619-step trace (2,272 checks over five spacings, 0 mismatches; 2,122 re-checked by the lead on the fixed compiler's image), at 3.4 to 4.3 times less cost than the flat pass; a digest-leaf variant makes each reveal about eight times smaller for 1.7% more hash work; and the two-level option lands within one round of the flat one at both measured trace lengths.",
+      "doc": [
+        {
+          "file": "v20-evidence/s5a/S5A-VERIFIED.md",
+          "token": "May claim:"
+        }
+      ],
+      "id": "C-QVM2-10",
+      "spec": "Section 8.4; S5 design",
+      "status": "TESTED",
+      "test": [
+        {
+          "file": "v20-evidence/s5a/RESULTS-S5a.md",
+          "token": "**Total: 2,272 lazy checkpoint headers checked against the flat trace, 0 mismatches**"
+        },
+        {
+          "file": "v20-evidence/s5a/S5A-VERIFIED.md",
+          "token": "2,122 lazy headers"
+        }
+      ]
+    },
+    {
+      "claim": "(v20) A two-block integer transformer of width 64 over 16 tokens compiles to a 105,334-word QVM v2 image and runs 101,619 steps per input; three implementations written by different authors (the model author's integer reference, the compiler author's program on the specification's Python reference, and the native engine) give the same 8 logits on all 2,000 test inputs, with no trap and no fault.",
+      "doc": [
+        {
+          "file": "v20-evidence/s2/S2-VERIFIED.md",
+          "token": "101,619 steps per input"
+        }
+      ],
+      "id": "C-QVM2-08",
+      "spec": "Section 8.4",
+      "status": "TESTED",
+      "test": [
+        {
+          "file": "v20-evidence/s2/results/three-way-result-r2.json",
+          "token": "\"verdict\": \"PASS\""
+        },
+        {
+          "file": "v20-evidence/s2/results/three-way-result-r2.json",
+          "token": "\"engine_vs_A2\""
+        },
+        {
+          "file": "v20-evidence/s2/results/trained-accept.out",
+          "token": "program != int-outputs-test oracle: 0"
+        },
+        {
+          "file": "v20-evidence/s2/S2-VERIFIED.md",
+          "token": "**2,000 / 2,000**"
+        }
+      ]
+    },
+    {
+      "claim": "(v20; r22 figures) Through the hub and the dispute contract of Section 8.2, a receipt that lies at the last write of that 101,619-step trace is tainted and its attester's liability discharged in 17 rounds, 40 transactions and 8,093,112 gas, no transaction above 781,347; a lie at a softmax reciprocal at step 50,920 loses in 16 rounds, 38 transactions and 7,778,630 gas; an honest receipt survives a lying challenger in both (r19: 8,091,490, 781,215 and 7,777,117; r18: 8,074,606, 771,412 and 7,761,459; r17: 8,077,021, 771,412 and 7,763,874).",
+      "doc": [
+        {
+          "file": "v20-evidence/s3b/RESULTS-S3b.md",
+          "token": "The trace is 14.24× longer"
+        }
+      ],
+      "id": "C-QVM2-09",
+      "spec": "T3-4 to T3-7, Section 8.4",
+      "status": "TESTED",
+      "test": [
+        {
+          "file": "contracts/bench/GAS-RECEIPT-QVM2-SMALL.txt",
+          "token": "rounds 17"
+        },
+        {
+          "file": "contracts/bench/GAS-RECEIPT-QVM2-SMALL.txt",
+          "token": "gas, all transactions 8093112"
+        },
+        {
+          "file": "contracts/bench/GAS-RECEIPT-QVM2-SMALL.txt",
+          "token": "largest single transaction 781347"
+        },
+        {
+          "file": "contracts/bench/GAS-RECEIPT-QVM2-SMALL-MID.txt",
+          "token": "gas, all transactions 7778630"
+        },
+        {
+          "file": "contracts/test/Qvm2Small.t.sol",
+          "token": "contract Qvm2SmallT3Test is Qvm2T3Test"
+        }
+      ]
+    },
+    {
+      "claim": "(v23; r22 figures) A lie at the last write of the 7,135-step trace costs 6,608,436 gas in 13 rounds with no transaction above 774,641, and of the 2,099,813-step trace 10,003,300 gas in 22 rounds with none above 789,367: 51% more gas and 1.9% more on the largest transaction over 294 times the trace length (r16: 6,643,623 with 841,339 and 10,026,508 with 856,065, the longer one outside the suite). The largest dispute transaction measured is 789,379, in the large trace's mid-trace case.",
+      "id": "C-QVM2-11",
+      "spec": "T3-4 to T3-7, Section 8.4",
+      "status": "TESTED",
+      "test": [
+        {
+          "file": "contracts/bench/Qvm2Gas.t.sol",
+          "token": "Qvm2GasBench"
+        },
+        {
+          "file": "contracts/bench/GAS-RECEIPT-QVM2.txt",
+          "token": "gas, all transactions 6608436"
+        },
+        {
+          "file": "contracts/bench/GAS-RECEIPT-QVM2.txt",
+          "token": "largest single transaction 774641"
+        },
+        {
+          "file": "contracts/bench/Qvm2LargeGas.t.sol",
+          "token": "contract Qvm2LargeGasBench is Qvm2GasBench"
+        },
+        {
+          "file": "contracts/bench/GAS-RECEIPT-QVM2-LARGE.txt",
+          "token": "rounds 22"
+        },
+        {
+          "file": "contracts/bench/GAS-RECEIPT-QVM2-LARGE.txt",
+          "token": "gas, all transactions 10003300"
+        },
+        {
+          "file": "contracts/bench/GAS-RECEIPT-QVM2-LARGE.txt",
+          "token": "largest single transaction 789367"
+        },
+        {
+          "file": "contracts/bench/GAS-RECEIPT-QVM2-LARGE.txt",
+          "token": "largest single transaction 789379"
+        },
+        {
+          "file": "contracts/bench/GAS-TRACE-PAIR.txt",
+          "token": "From 7135 steps to 2099813, 294 times longer, the dispute costs 51% more"
+        },
+        {
+          "file": "contracts/bench/gas_pair.py",
+          "token": "assert longer == 294"
+        }
+      ]
+    },
+    {
+      "claim": "The blind suites kill 462 of 884 mutated source rows and leave 422 alive; the run is complete under Forge 1.5.1 with solc 0.8.26.",
+      "id": "C-R23-01",
+      "receipt": [
+        {
+          "file": "mutation/RECEIPT-indep-v22series.json",
+          "sha256": "ceb3e1a8be24978ac4d1c797e43b2751991064433dffc8b804ad0cc57a21401f",
+          "token": "\"KILLED\": 462"
+        }
+      ],
+      "spec": "paper Section 7.2",
+      "status": "MEASURED"
+    },
+    {
+      "claim": "The conformance variant of the same suites kills 456 rows, leaves 6 whose kill rests on an unnamed error or event, and leaves 422 unkilled.",
+      "id": "C-R23-02",
+      "receipt": [
+        {
+          "file": "mutation/COVERAGE-JOIN.json",
+          "sha256": "6ab1585ba5f535a6be5a08b93917ec16de13213dde216ed7fca404b7972eaa6e",
+          "token": "\"KILLED\": 456"
+        }
+      ],
+      "spec": "paper Section 7.2",
+      "status": "MEASURED"
+    },
+    {
+      "claim": "In the r26 release (cif-v23r26-release-20261128-public.tar.gz), every one of the 113 rules of its SPEC-RULES.md is anchored to the line of that release's sources that enforces it, or records why no single line does: 103 anchored and 10 without, of which 71 rules have a killed mutant at their line; that release's mutation/check_anchors.py checks all 103 anchor quotes against its tree. This tree's mutation/RULE-INDEX.json is the copy the r24b and r25 releases shipped, whose 19 WatcherRegistry anchors predate a patch those releases already carried (r26 corrected them). The contracts have changed since r26, so the index's line numbers do not refer to this tree's contracts, and the rules added since (REG-5a in r45; REG-5b and REG-10c in r69) are not indexed.",
+      "id": "C-R23-03",
+      "receipt": [
+        {
+          "file": "mutation/RULE-INDEX.json",
+          "sha256": "55896bd42de66f89eb8d1bc1d5e0dc96a40024634b479ab876fd009a28445d42",
+          "token": "\"rules_defined\": 113"
+        }
+      ],
+      "spec": "paper Sections 7.2 and 10",
+      "status": "MEASURED"
+    },
+    {
+      "claim": "(r68) Equivocation evidence binds a request only under anchor sets that meet a necessary condition for having settled it: each receipt's anchor sequence must be at least the head when the request was made less its maxAnchorLag and, once the request has settled, at most the head its settlement's anchor check read. The condition is not sufficient: neither a set's validity window nor the request's deadline is checked, so a set accepted after an open request's deadline passed unanswered still voids it, crediting what refund would. A pair from a retired roster, or from a set accepted after settlement however far back its window reaches, leaves the request as it was and emits EquivocationNotBinding, but still slashes every address that signed both receipts under the unchanged beneficiary rule; a pair from two rosters that could both have settled the request binds, and HUB-E1 then voids an open request or taints a settled one, except a settled tier-3 request whose two quorums share no signer, which it leaves to its game (v21 D15a). An expired request refuses evidence whether it binds or not, and against a voided request the rule only selects the event.",
+      "id": "C-R68-01",
+      "source": [
+        {
+          "file": "contracts/src/InferenceHub.sol",
+          "token": "if (sequence < q.anchorFloor) return false;"
+        },
+        {
+          "file": "contracts/src/InferenceHub.sol",
+          "token": "return was != Status.Settled || sequence <= q.settledHead;"
+        }
+      ],
+      "spec": "HUB-E1, HUB-E3",
+      "status": "ENFORCED",
+      "test": [
+        {
+          "file": "contracts/test/Hub.t.sol",
+          "token": "test_equivocation_by_a_retired_roster_binds_nothing"
+        },
+        {
+          "file": "contracts/test/Hub.t.sol",
+          "token": "test_equivocation_by_a_later_roster_cannot_taint_a_settled_request"
+        },
+        {
+          "file": "contracts/test/Hub.t.sol",
+          "token": "test_equivocation_under_a_set_accepted_while_open_still_binds"
+        },
+        {
+          "file": "contracts/test/Hub.t.sol",
+          "token": "test_equivocation_floor_is_the_head_at_request_less_the_lag"
+        },
+        {
+          "file": "contracts/test/Hub.t.sol",
+          "token": "test_non_binding_evidence_still_slashes_a_staked_double_signer"
+        },
+        {
+          "file": "contracts/test/Hub.t.sol",
+          "token": "test_settled_head_is_the_head_at_settlement_not_at_request"
+        },
+        {
+          "file": "contracts/test/Hub.t.sol",
+          "token": "test_equivocation_on_expired_request_reverts_even_when_not_binding"
+        },
+        {
+          "file": "contracts/test/Hub.t.sol",
+          "token": "test_binding_evidence_on_a_voided_request_pays_the_finder_once_per_offence"
+        },
+        {
+          "file": "contracts/test/Hub.t.sol",
+          "token": "test_non_binding_evidence_on_a_voided_request_emits_not_binding"
+        },
+        {
+          "file": "contracts/test/Hub.t.sol",
+          "token": "test_set_accepted_after_the_deadline_binds_an_open_request"
+        }
+      ]
+    },
+    {
+      "claim": "(r68, bounded in r69) Equivocation evidence against the registry freezes it only while timely: the publishers of the roster that signed it are still the head's, or they stopped governing less than EVIDENCE_WINDOW (30 days) ago, counted from the latest hand-over away from them (tenureEnd, written by either entrypoint). Later evidence emits LateAnchorEquivocation, still slashes the keys that signed both sets and leaves the registry live. In r68 any roster that ever authorised an accepted set could freeze the registry at any later time (R68-O1).",
+      "doc": [
+        {
+          "file": "SPEC.md",
+          "token": "R68-O1 (closed in r69, with four residuals)"
+        },
+        {
+          "file": "SPEC-RULES.md",
+          "token": "REG-10c (r69) Timeliness"
+        }
+      ],
+      "id": "C-R68-02",
+      "source": [
+        {
+          "file": "contracts/src/AnchorSetRegistry.sol",
+          "token": "return block.timestamp < uint256(_tenureEnd[pd]) + EVIDENCE_WINDOW;"
+        },
+        {
+          "file": "contracts/src/AnchorSetRegistry.sol",
+          "token": "if (!_timely(pred.publishersDigest)) {"
+        }
+      ],
+      "spec": "REG-10c; SPEC 5.1, 12",
+      "status": "ENFORCED",
+      "test": [
+        {
+          "file": "contracts/test/Registry.t.sol",
+          "token": "function test_r69_a_retired_roster_freezes_only_inside_the_window()"
+        },
+        {
+          "file": "contracts/test/Registry.t.sol",
+          "token": "function test_r69_the_governing_roster_freezes_whatever_the_age_of_the_set()"
+        },
+        {
+          "file": "contracts/test/Registry.t.sol",
+          "token": "function test_r69_a_roster_that_governs_again_is_measured_from_its_latest_tenure()"
+        },
+        {
+          "file": "contracts/test/Registry.t.sol",
+          "token": "function test_r69_a_forwarder_hand_over_starts_the_window()"
+        }
+      ]
+    },
+    {
+      "claim": "(r69) Four residuals of the bounded registry freeze: the genesis set is exempt from the bond floor, so a genesis roster that never staked freezes the registry for free inside its window; a lock restores nothing, so members whose last set expired before a late hand-over, and who asked to unbond in between, freeze it for free inside the window, the lock only delaying their payout; the window bounds the freeze, not settlement, so a receipt executed under a set before its validUntil can settle up to the set's maxReceiptAge later (HUB-S4; REG-2 bounds maxReceiptAge only from below), after the window of the roster that authorised the set has closed, when evidence about that set only slashes; and at a zero floor MAX_SET_WINDOW is off, so such a set can itself stay valid after that window has closed. A conflicting quorum disjoint from the accepted set's signers slashes nobody, inside the window as before.",
+      "doc": [
+        {
+          "file": "SPEC.md",
+          "token": "Four residuals remain. Two are pinned"
+        }
+      ],
+      "id": "C-R69-01",
+      "source": [
+        {
+          "file": "contracts/src/AnchorSetRegistry.sol",
+          "token": "uint64 until = uint64(block.timestamp) + EVIDENCE_WINDOW;"
+        },
+        {
+          "file": "contracts/src/AnchorSetRegistry.sol",
+          "token": "if (floor == 0) return;"
+        },
+        {
+          "file": "contracts/src/InferenceHub.sol",
+          "token": "if (block.timestamp - r.executedAt > rec.maxReceiptAge) revert BadReceipt(CIF_REC_TOO_OLD);"
+        }
+      ],
+      "spec": "SPEC 12",
+      "status": "OPEN",
+      "test": [
+        {
+          "file": "contracts/test/Registry.t.sol",
+          "token": "function test_r69_an_unstaked_genesis_roster_freezes_for_free_inside_its_window_documented_limit()"
+        },
+        {
+          "file": "contracts/test/Registry.t.sol",
+          "token": "function test_r69_members_that_unbonded_before_a_late_hand_over_freeze_for_free_documented_limit()"
+        },
+        {
+          "file": "contracts/test/Registry.t.sol",
+          "token": "function test_r69_a_zero_floor_set_can_outlive_its_rosters_window_documented_limit()"
+        },
+        {
+          "file": "contracts/test/Hub.t.sol",
+          "token": "function test_settle_window_and_age_boundaries()"
+        }
+      ]
+    },
+    {
+      "claim": "(r69) Under a nonzero bond floor, accepting a set with other publishers, by either entrypoint, locks every member of the outgoing roster until EVIDENCE_WINDOW after the hand-over, so none can unbond below the floor while that roster's evidence can freeze the registry, however long before its last set expired; a zero floor locks nobody. A hand-over that keeps the members and changes only the configuration is a hand-over. The window equals MAX_SET_WINDOW, so it covers every set the outgoing roster authorised. The lock keeps the floor from being withdrawn, not from another slasher, and deters double signing only.",
+      "doc": [
+        {
+          "file": "SPEC-RULES.md",
+          "token": "REG-5b (r69) Hand-over lock"
+        }
+      ],
+      "id": "C-R69-02",
+      "source": [
+        {
+          "file": "contracts/src/AnchorSetRegistry.sol",
+          "token": "_lockOutgoing(_rosters[out]);"
+        },
+        {
+          "file": "contracts/src/AttesterBond.sol",
+          "token": "return (reservedOf[who] == 0 && block.timestamp >= lockedUntil[who]) ? 0 : liveFreeFloor;"
+        }
+      ],
+      "spec": "REG-5b",
+      "status": "ENFORCED",
+      "test": [
+        {
+          "file": "contracts/test/Registry.t.sol",
+          "token": "function test_r69_a_hand_over_locks_the_outgoing_roster_through_its_window()"
+        },
+        {
+          "file": "contracts/test/Registry.t.sol",
+          "token": "function test_r69_a_forwarder_hand_over_locks_the_outgoing_roster()"
+        },
+        {
+          "file": "contracts/test/Registry.t.sol",
+          "token": "function test_r69_a_zero_floor_hand_over_locks_nobody()"
+        },
+        {
+          "file": "contracts/test/Registry.t.sol",
+          "token": "function test_r69_a_configuration_only_hand_over_ends_the_tenure_and_locks_for_the_window()"
+        },
+        {
+          "file": "contracts/test/Registry.t.sol",
+          "token": "function test_r69_the_window_covers_the_longest_set_the_outgoing_roster_authorised()"
+        }
+      ]
+    },
+    {
+      "claim": "(r69) The anchor registry records each proved offence in the bond as the hub does (V20-O4): a publisher that signed two sets for one sequence is slashed once, at the first filing that finds free stake; refiling the evidence, or filing another conflicting body for that sequence, takes nothing from it, whatever it has deposited since, while double signing at another sequence is a new offence. The registry's offence keys carry their own domain tag, apart from the hub's request ids. As at the hub, one offence pays once, at its first nonzero filing, whoever files it (the r50 trade-off).",
+      "doc": [
+        {
+          "file": "SPEC-RULES.md",
+          "token": "(r69) Each slash first claims the"
+        },
+        {
+          "file": "SPEC.md",
+          "token": "Since r69 the registry records each proved"
+        }
+      ],
+      "id": "C-R69-03",
+      "source": [
+        {
+          "file": "contracts/src/AnchorSetRegistry.sol",
+          "token": "uint256 free = bond.claimOffence(offence, who);"
+        },
+        {
+          "file": "contracts/src/AnchorSetRegistry.sol",
+          "token": "bytes32 offence = keccak256(abi.encode(D_ANCHOR_OFFENCE, block.chainid, address(this), sequence));"
+        }
+      ],
+      "spec": "REG-10b; SPEC 12",
+      "status": "ENFORCED",
+      "test": [
+        {
+          "file": "contracts/test/Registry.t.sol",
+          "token": "function test_r69_an_anchor_offence_is_slashed_once()"
+        }
+      ]
+    },
+    {
+      "claim": "(r70) The ERC-8004 adapter reports the hub's verdict on a claimed answer in a fixed order. An unknown request has none, and an open request has none until its deadline has passed (the call reverts); a voided request reads 0 `cif-voided`, an open request after its deadline or an expired one 0 `cif-expired`, and a tainted one 0 `cif-tainted`; tier 3 then reads its horizon (C-R70-02); a sealed answer that still stands has none; another answer than the certified one reads 0 `cif-mismatch`, and the certified one 100, `cif-settled` until the hub's `isFinal` holds and `cif-final` after. Every tag ends with the requested tier, and the response hash is the receipt digest, zero when nothing settled.",
+      "doc": [
+        {
+          "file": "SPEC-RULES.md",
+          "token": "- ADP-3 (r70) Verdict."
+        }
+      ],
+      "id": "C-R70-01",
+      "source": [
+        {
+          "file": "contracts/src/adapters/Erc8004CifValidator.sol",
+          "token": "if (s == InferenceHub.Status.None) revert UnknownRequest(id);"
+        },
+        {
+          "file": "contracts/src/adapters/Erc8004CifValidator.sol",
+          "token": "if (s == InferenceHub.Status.Voided) return (0, _tag(\"voided\", tier), 0);"
+        },
+        {
+          "file": "contracts/src/adapters/Erc8004CifValidator.sol",
+          "token": "if (s == InferenceHub.Status.Open && block.timestamp <= q.p.deadline) revert Undecided(id);"
+        },
+        {
+          "file": "contracts/src/adapters/Erc8004CifValidator.sol",
+          "token": "if (q.tainted) return (0, _tag(\"tainted\", tier), q.receiptDigest);"
+        },
+        {
+          "file": "contracts/src/adapters/Erc8004CifValidator.sol",
+          "token": "if (!q.p.revealOutput) revert OutputSealed(id);"
+        },
+        {
+          "file": "contracts/src/adapters/Erc8004CifValidator.sol",
+          "token": "return (0, _tag(\"mismatch\", tier), q.receiptDigest);"
+        },
+        {
+          "file": "contracts/src/adapters/Erc8004CifValidator.sol",
+          "token": "return (100, _tag(hub.isFinal(id) ? \"final\" : \"settled\", tier), q.receiptDigest);"
+        }
+      ],
+      "spec": "ADP-3; SPEC 11.2",
+      "status": "ENFORCED",
+      "test": [
+        {
+          "file": "contracts/test/Erc8004.t.sol",
+          "token": "function test_a_certified_answer_reads_settled_then_final_and_a_repeat_post_writes_nothing()"
+        },
+        {
+          "file": "contracts/test/Erc8004.t.sol",
+          "token": "function test_another_answer_reads_mismatch_for_any_agent()"
+        },
+        {
+          "file": "contracts/test/Erc8004.t.sol",
+          "token": "function test_a_sealed_answer_has_no_verdict()"
+        },
+        {
+          "file": "contracts/test/Erc8004.t.sol",
+          "token": "function test_an_open_request_is_undecided_through_its_deadline_and_then_reads_expired()"
+        },
+        {
+          "file": "contracts/test/Erc8004.t.sol",
+          "token": "function test_an_unknown_request_has_no_verdict()"
+        },
+        {
+          "file": "contracts/test/Erc8004.t.sol",
+          "token": "function test_a_request_voided_by_equivocation_evidence_reads_voided()"
+        },
+        {
+          "file": "contracts/test/Erc8004.t.sol",
+          "token": "function test_a_sealed_answer_reads_tainted_once_tainted()"
+        },
+        {
+          "file": "contracts/test/Erc8004.t.sol",
+          "token": "function test_the_tag_names_the_requested_tier()"
+        }
+      ]
+    },
+    {
+      "claim": "(r70) At tier 3 a receipt that has reached its horizon T* without becoming final reads 0 `cif-indeterminate-t3` at once, before anyone calls `close`, since from T* nothing can make it final. Taint is read first, so a tainted tier-3 receipt reads `cif-tainted` even after `close` ended it INDETERMINATE, and a sealed tier-3 answer that is not final reads 0 from its horizon instead of having no verdict (a sealed answer that is final has none). Inside its window a revealed tier-3 answer reads `cif-settled`, and `cif-final` once final.",
+      "doc": [
+        {
+          "file": "SPEC.md",
+          "token": "A tier-3 request at or past its horizon T* that is not final reads 0"
+        }
+      ],
+      "id": "C-R70-02",
+      "source": [
+        {
+          "file": "contracts/src/adapters/Erc8004CifValidator.sol",
+          "token": "q.p.tier == CifTypes.TIER_T3 && block.timestamp >= ICifReceiptHorizon(address(hub.disputes())).tStarOf(id)"
+        },
+        {
+          "file": "contracts/src/adapters/Erc8004CifValidator.sol",
+          "token": "return (0, _tag(\"indeterminate\", tier), q.receiptDigest);"
+        }
+      ],
+      "spec": "ADP-3 (5); SPEC 11.2",
+      "status": "TESTED",
+      "test": [
+        {
+          "file": "contracts/test/Erc8004.t.sol",
+          "token": "function test_tier3_reads_settled_in_its_window_and_final_after_it()"
+        },
+        {
+          "file": "contracts/test/Erc8004.t.sol",
+          "token": "function test_tier3_a_receipt_its_game_disproves_reads_tainted()"
+        },
+        {
+          "file": "contracts/test/Erc8004.t.sol",
+          "token": "function test_tier3_a_receipt_closed_indeterminate_reads_zero()"
+        },
+        {
+          "file": "contracts/test/Erc8004.t.sol",
+          "token": "function test_tier3_from_its_horizon_a_receipt_that_cannot_be_final_reads_zero_before_close()"
+        },
+        {
+          "file": "contracts/test/Erc8004.t.sol",
+          "token": "function test_tier3_a_sealed_receipt_that_cannot_be_final_reads_zero_from_its_horizon()"
+        },
+        {
+          "file": "contracts/test/Erc8004.t.sol",
+          "token": "function test_tier3_a_tainted_receipt_closed_indeterminate_still_reads_tainted()"
+        }
+      ]
+    },
+    {
+      "claim": "(r70) A first 100 credits an agent with a request, so the adapter posts it only when the request's requester is the agent's owner or its agent wallet in the ERC-8004 identity registry. An ERC-721 approval or operator does not count, and the ERC's reference identity registry makes an address other than the owner's the wallet only with that address's own signature. A 0 may be posted to any entry that names the request, so equivocation evidence or a dispute reaches every such entry.",
+      "doc": [
+        {
+          "file": "SPEC-RULES.md",
+          "token": "- ADP-4 (r70) Post."
+        }
+      ],
+      "id": "C-R70-03",
+      "source": [
+        {
+          "file": "contracts/src/adapters/Erc8004CifValidator.sol",
+          "token": "if (requester != ids.ownerOf(agentId) && requester != ids.getAgentWallet(agentId)) {"
+        },
+        {
+          "file": "contracts/src/adapters/Erc8004CifValidator.sol",
+          "token": "if (response != 0 && was != 100) _requireAgentsRequest(agentId, q.requester);"
+        }
+      ],
+      "spec": "ADP-4 (3); SPEC 11.2",
+      "status": "ENFORCED",
+      "test": [
+        {
+          "file": "contracts/test/Erc8004.t.sol",
+          "token": "function test_a_first_positive_verdict_needs_the_agents_own_request()"
+        },
+        {
+          "file": "contracts/test/Erc8004.t.sol",
+          "token": "function test_a_new_owner_is_credited_with_its_own_requests()"
+        },
+        {
+          "file": "contracts/test/Erc8004.t.sol",
+          "token": "function test_another_answer_reads_mismatch_for_any_agent()"
+        },
+        {
+          "file": "contracts/test/Erc8004Ref.t.sol",
+          "token": "function test_ref_an_approved_address_may_file_and_gains_nothing()"
+        },
+        {
+          "file": "contracts/test/Erc8004Ref.t.sol",
+          "token": "function test_ref_a_wallet_needs_its_own_signature()"
+        }
+      ]
+    },
+    {
+      "claim": "(r70) The adapter answers only entries that name it, and refuses an entry naming another validator before it takes the verdict, so the refusal tells its caller nothing about the request. The request hash binds the chain, the hub, the request, the claimed answer and a salt the filer picks, but neither the agent nor the filer: a hash somebody else filed first gains its filer nothing, and the agent files again under another salt.",
+      "doc": [
+        {
+          "file": "SPEC-RULES.md",
+          "token": "- ADP-2 (r70) Request hash."
+        }
+      ],
+      "id": "C-R70-04",
+      "source": [
+        {
+          "file": "contracts/src/adapters/Erc8004CifValidator.sol",
+          "token": "if (validator != address(this)) revert NotThisValidator(validator);"
+        },
+        {
+          "file": "contracts/src/adapters/Erc8004CifValidator.sol",
+          "token": "return keccak256(abi.encode(D_ERC8004_REQUEST, block.chainid, address(hub), cifRequestId, outputHash, salt));"
+        }
+      ],
+      "spec": "ADP-2, ADP-4 (1); SPEC 11.2",
+      "status": "ENFORCED",
+      "test": [
+        {
+          "file": "contracts/test/Erc8004.t.sol",
+          "token": "function test_only_an_entry_naming_this_adapter_is_answered()"
+        },
+        {
+          "file": "contracts/test/Erc8004.t.sol",
+          "token": "function test_an_entry_naming_another_validator_is_refused_before_the_hub_is_read()"
+        },
+        {
+          "file": "contracts/test/Erc8004.t.sol",
+          "token": "function test_the_request_hash_binds_every_input()"
+        },
+        {
+          "file": "contracts/test/Erc8004.t.sol",
+          "token": "function test_a_squatted_hash_gains_nothing_and_another_salt_recovers()"
+        }
+      ]
+    },
+    {
+      "claim": "(r70) An entry that holds 100 keeps following the hub whoever later holds the agent: it becomes `cif-final` after a transfer, and equivocation evidence after finality brings it down to 0 `cif-tainted`, while an entry another agent files for the same request gains nothing unless the request's requester also owns that agent or is its wallet. A repeat `post` of an unchanged verdict writes nothing and returns false, so an entry's `lastUpdate` is the time its verdict last changed.",
+      "id": "C-R70-05",
+      "source": [
+        {
+          "file": "contracts/src/adapters/Erc8004CifValidator.sol",
+          "token": "if (response == was && receiptDigest == wasDigest && keccak256(bytes(tag)) == keccak256(bytes(wasTag))) {"
+        }
+      ],
+      "spec": "ADP-4; SPEC 11.2",
+      "status": "TESTED",
+      "test": [
+        {
+          "file": "contracts/test/Erc8004.t.sol",
+          "token": "function test_an_entry_holding_100_stays_current_after_the_agent_changes_hands()"
+        },
+        {
+          "file": "contracts/test/Erc8004.t.sol",
+          "token": "function test_evidence_after_finality_brings_a_final_entry_down()"
+        },
+        {
+          "file": "contracts/test/Erc8004.t.sol",
+          "token": "function test_a_certified_answer_reads_settled_then_final_and_a_repeat_post_writes_nothing()"
+        }
+      ]
+    },
+    {
+      "claim": "(r70) The adapter refuses, at construction, a hub or a registry address that holds no code: both are fixed for good, so an adapter built on such an address would answer nothing.",
+      "doc": [
+        {
+          "file": "SPEC-RULES.md",
+          "token": "- ADP-1 (r70) Construction."
+        }
+      ],
+      "id": "C-R70-06",
+      "source": [
+        {
+          "file": "contracts/src/adapters/Erc8004CifValidator.sol",
+          "token": "if (address(hub_).code.length == 0) revert NotAContract(address(hub_));"
+        },
+        {
+          "file": "contracts/src/adapters/Erc8004CifValidator.sol",
+          "token": "if (address(registry_).code.length == 0) revert NotAContract(address(registry_));"
+        }
+      ],
+      "spec": "ADP-1",
+      "status": "ENFORCED",
+      "test": [
+        {
+          "file": "contracts/test/Erc8004.t.sol",
+          "token": "function test_the_adapter_refuses_a_hub_or_registry_without_code()"
+        }
+      ]
+    },
+    {
+      "claim": "(r70) An unsigned EAR-shaped view of a receipt is a design, not code. It would be an EAR claims-set, not an EAT, since the quorum signs the CRE report and not an EAR encoding; it would conform to the EAR draft only with the per-attester trustworthiness vectors of the archived appraisal record that `appraisalDigest` binds; and its status would be affirming for a settled, untainted receipt, contraindicated for a tainted one and incomplete for a tier-3 receipt that is not final at its horizon.",
+      "doc": [
+        {
+          "file": "SPEC.md",
+          "token": "An unsigned EAR-shaped view of a receipt is a design, not code"
+        }
+      ],
+      "id": "C-R70-07",
+      "spec": "SPEC 11.3",
+      "status": "DESIGN"
+    },
+    {
+      "claim": "(r70) A registry entry is a copy, not the source. It is as current as its last `post`, which anyone may call and nobody is paid to call; the ERC's reference registries are upgradeable by their owner, while the hub has no owner; and the registry's summary averages entries, of which one request may have many under different salts. A contract that moves value on an answer therefore reads the hub, and a rate over requests counts distinct request ids in the adapter's `Posted` events.",
+      "doc": [
+        {
+          "file": "SPEC.md",
+          "token": "* **A copy, not the source.**"
+        }
+      ],
+      "id": "C-R70-08",
+      "spec": "SPEC 11.2",
+      "status": "OPEN"
+    },
+    {
+      "claim": "(r70) Each of the adapter's 44 registered mutants is killed by its own named test, both over the test-only registries and over the ERC-8004 reference registries, and the one registered equivalence (the dedupe that ignores the receipt digest, which the response and tag already determine) survives. The receipt records the sha256 of the adapter and test files it ran, the bytes this tree ships.",
+      "id": "C-R70-09",
+      "receipt": [
+        {
+          "file": "mutation/RECEIPT-r70-erc8004.json",
+          "sha256": "12be78fd1d744a20dadeecbbced8f53d7d590dfd7efca1d604471c612665b184",
+          "token": "\"named_test_failed\": 44"
+        }
+      ],
+      "spec": "ADP-1 to ADP-4; SPEC 11.2",
+      "status": "MEASURED"
+    },
+    {
+      "claim": "T4's statement is parametric in specId: the output is the first final state of the machine specified by specId, run on the query committed by queryCommitment under the image committed by modelRoot; the journal binds chain, settlement, request, specification, model, query, parameter digest, output digest and step count, and the guest's identity is bound by the receipt claim and the pinned codehash, not by a journal word.",
+      "doc": [
+        {
+          "file": "SPEC.md",
+          "token": "run to its first final state, and that state's status is the specification's success status"
+        }
+      ],
+      "id": "C-T4-01",
+      "status": "DESIGN"
+    }
+  ]
+}

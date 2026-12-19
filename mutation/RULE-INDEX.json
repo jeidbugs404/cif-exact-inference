@@ -1,0 +1,1699 @@
+{
+ "anchored": 103,
+ "gaps": {
+  "HUB-E1": "no blind mutant mutates this line",
+  "HUB-E3": "every mutant at this line survived the blind suites",
+  "HUB-M3": "no blind mutant mutates this line",
+  "HUB-R3": "no blind mutant mutates this line",
+  "HUB-R6": "no blind mutant mutates this line",
+  "HUB-S1": "no blind mutant mutates this line",
+  "HUB-S12": "no blind mutant mutates this line",
+  "HUB-S2": "no blind mutant mutates this line",
+  "HUB-S6": "every mutant at this line survived the blind suites",
+  "HUB-S7": "every mutant at this line survived the blind suites",
+  "HUB-S8": "every mutant at this line survived the blind suites",
+  "HUB-S9": "every mutant at this line survived the blind suites",
+  "HUB-X2": "no blind mutant mutates this line",
+  "HUB-X5": "every mutant at this line survived the blind suites",
+  "RE-12": "no blind mutant mutates this line",
+  "REG-10b": "every mutant at this line survived the blind suites",
+  "REG-6": "every mutant at this line survived the blind suites",
+  "SIG-2": "every mutant at this line survived the blind suites",
+  "SIG-4": "no blind mutant mutates this line",
+  "SP-1": "every mutant at this line survived the blind suites",
+  "SP-2": "no blind mutant mutates this line",
+  "SP-3": "every mutant at this line survived the blind suites",
+  "T3-12": "every mutant at this line survived the blind suites",
+  "T3-16": "no blind mutant mutates this line",
+  "T3-17": "every mutant at this line survived the blind suites",
+  "T3-19": "every mutant at this line survived the blind suites",
+  "T3-24": "no blind mutant mutates this line",
+  "T3-3": "every mutant at this line survived the blind suites",
+  "T3-7": "every mutant at this line survived the blind suites",
+  "T3-8": "every mutant at this line survived the blind suites",
+  "T3-9": "no blind mutant mutates this line",
+  "ZS-5": "no blind mutant mutates this line"
+ },
+ "rows": {
+  "HUB-D1": {
+   "anchor": {
+    "file": "contracts/src/InferenceHub.sol",
+    "line": 459
+   },
+   "gap": null,
+   "killed_mutants": [
+    "H46"
+   ],
+   "killing_tests": [
+    "IndepHUB_HUB4.test_HUB_D1_gasBurningConsumerLeavesResultReadable"
+   ],
+   "mutants": [
+    "H46"
+   ]
+  },
+  "HUB-D2": {
+   "anchor": {
+    "file": "contracts/src/InferenceHub.sol",
+    "line": 451
+   },
+   "gap": null,
+   "killed_mutants": [
+    "H44"
+   ],
+   "killing_tests": [
+    "IndepTest.test_HUB_D2_gas_starvation_reverts"
+   ],
+   "mutants": [
+    "H44"
+   ]
+  },
+  "HUB-D3": {
+   "anchor": {
+    "file": "contracts/src/InferenceHub.sol",
+    "line": 485
+   },
+   "gap": null,
+   "killed_mutants": [
+    "H49"
+   ],
+   "killing_tests": [
+    "IndepT3_T3C.test_T3_11_onFinal_finalisesAtValid_paysFeeAndPayoutOnce"
+   ],
+   "mutants": [
+    "H49"
+   ]
+  },
+  "HUB-D4": {
+   "anchor": {
+    "file": "contracts/src/InferenceHub.sol",
+    "line": 660
+   },
+   "gap": null,
+   "killed_mutants": [
+    "H50"
+   ],
+   "killing_tests": [
+    "IndepHUB_HUB4.test_HUB_D4_isFinalFalseOnceTainted"
+   ],
+   "mutants": [
+    "H50",
+    "S4.hub.isfinal_settled",
+    "V125"
+   ]
+  },
+  "HUB-E1": {
+   "anchor": {
+    "file": "contracts/src/InferenceHub.sol",
+    "line": 538
+   },
+   "gap": "no blind mutant mutates this line",
+   "killed_mutants": [],
+   "killing_tests": [],
+   "mutants": []
+  },
+  "HUB-E2": {
+   "anchor": {
+    "file": "contracts/src/InferenceHub.sol",
+    "line": 522
+   },
+   "gap": null,
+   "killed_mutants": [
+    "H51"
+   ],
+   "killing_tests": [
+    "IndepHUB_HUB4.test_HUB_E2_nonConflictingEvidenceReverts"
+   ],
+   "mutants": [
+    "H51"
+   ]
+  },
+  "HUB-E3": {
+   "anchor": {
+    "file": "contracts/src/InferenceHub.sol",
+    "line": 583
+   },
+   "gap": "every mutant at this line survived the blind suites",
+   "killed_mutants": [],
+   "killing_tests": [],
+   "mutants": [
+    "D15a.common_early",
+    "D15a.common_unset"
+   ]
+  },
+  "HUB-M1": {
+   "anchor": {
+    "file": "contracts/src/InferenceHub.sol",
+    "line": 424
+   },
+   "gap": null,
+   "killed_mutants": [
+    "H40"
+   ],
+   "killing_tests": [
+    "IndepHUB_HUB3.test_HUB_M1_chargeFeePayoutRefundArithmetic"
+   ],
+   "mutants": [
+    "H40"
+   ]
+  },
+  "HUB-M2": {
+   "anchor": {
+    "file": "contracts/src/InferenceHub.sol",
+    "line": 440
+   },
+   "gap": null,
+   "killed_mutants": [
+    "H37"
+   ],
+   "killing_tests": [
+    "IndepHUB_HUB3.test_HUB_M2_payoutSplitRemainderToLowestIndex"
+   ],
+   "mutants": [
+    "H37"
+   ]
+  },
+  "HUB-M3": {
+   "anchor": {
+    "file": "contracts/src/InferenceHub.sol",
+    "line": 621
+   },
+   "gap": "no blind mutant mutates this line",
+   "killed_mutants": [],
+   "killing_tests": [],
+   "mutants": []
+  },
+  "HUB-M4": {
+   "anchor": {
+    "file": "contracts/src/InferenceHub.sol",
+    "line": 471
+   },
+   "gap": null,
+   "killed_mutants": [
+    "H41",
+    "H43"
+   ],
+   "killing_tests": [
+    "IndepTest.test_HUB_S12_settle_once_and_past_deadline"
+   ],
+   "mutants": [
+    "H41",
+    "H43"
+   ]
+  },
+  "HUB-M5": {
+   "anchor": null,
+   "gap": null,
+   "killed_mutants": [],
+   "killing_tests": [],
+   "mutants": []
+  },
+  "HUB-R1": {
+   "anchor": {
+    "file": "contracts/src/InferenceHub.sol",
+    "line": 191
+   },
+   "gap": null,
+   "killed_mutants": [
+    "H59"
+   ],
+   "killing_tests": [
+    "IndepHUB_HUB1.test_HUB_R1_requestRevertsWhenRegistryNotLive"
+   ],
+   "mutants": [
+    "H59"
+   ]
+  },
+  "HUB-R2": {
+   "anchor": {
+    "file": "contracts/src/InferenceHub.sol",
+    "line": 219
+   },
+   "gap": null,
+   "killed_mutants": [
+    "H71",
+    "V11"
+   ],
+   "killing_tests": [
+    "IndepHUB_HUB1.test_HUB_R2_tierOutsideOneToThreeReverts",
+    "IndepHUB_HUB1_T3.test_HUB_R2_tierThreeKTwoRevertsKOneAccepted",
+    "IndepT3_T3B.setUp"
+   ],
+   "mutants": [
+    "H71",
+    "V11"
+   ]
+  },
+  "HUB-R3": {
+   "anchor": {
+    "file": "contracts/src/InferenceHub.sol",
+    "line": 221
+   },
+   "gap": "no blind mutant mutates this line",
+   "killed_mutants": [],
+   "killing_tests": [],
+   "mutants": []
+  },
+  "HUB-R4": {
+   "anchor": {
+    "file": "contracts/src/InferenceHub.sol",
+    "line": 223
+   },
+   "gap": null,
+   "killed_mutants": [
+    "H61"
+   ],
+   "killing_tests": [
+    "IndepTest.test_HUB_R4_deadline_finality_callback_gases"
+   ],
+   "mutants": [
+    "H61"
+   ]
+  },
+  "HUB-R5": {
+   "anchor": {
+    "file": "contracts/src/InferenceHub.sol",
+    "line": 214
+   },
+   "gap": null,
+   "killed_mutants": [
+    "H60"
+   ],
+   "killing_tests": [
+    "IndepHUB_HUB1_Token.test_HUB_R5_tokenMovingLessReverts"
+   ],
+   "mutants": [
+    "H60"
+   ]
+  },
+  "HUB-R6": {
+   "anchor": {
+    "file": "contracts/src/InferenceHub.sol",
+    "line": 205
+   },
+   "gap": "no blind mutant mutates this line",
+   "killed_mutants": [],
+   "killing_tests": [],
+   "mutants": []
+  },
+  "HUB-S1": {
+   "anchor": {
+    "file": "contracts/src/InferenceHub.sol",
+    "line": 289
+   },
+   "gap": "no blind mutant mutates this line",
+   "killed_mutants": [],
+   "killing_tests": [],
+   "mutants": []
+  },
+  "HUB-S10": {
+   "anchor": {
+    "file": "contracts/src/InferenceHub.sol",
+    "line": 409
+   },
+   "gap": null,
+   "killed_mutants": [
+    "H34",
+    "H35"
+   ],
+   "killing_tests": [
+    "IndepTest.test_HUB_S10_output_binding_and_cap"
+   ],
+   "mutants": [
+    "H34",
+    "H35"
+   ]
+  },
+  "HUB-S11": {
+   "anchor": {
+    "file": "contracts/src/InferenceHub.sol",
+    "line": 260
+   },
+   "gap": null,
+   "killed_mutants": [
+    "H67"
+   ],
+   "killing_tests": [
+    "IndepHUB_HUB3.test_HUB_S11_directModeWrongDonReverts"
+   ],
+   "mutants": [
+    "H67"
+   ]
+  },
+  "HUB-S12": {
+   "anchor": {
+    "file": "contracts/src/InferenceHub.sol",
+    "line": 293
+   },
+   "gap": "no blind mutant mutates this line",
+   "killed_mutants": [],
+   "killing_tests": [],
+   "mutants": []
+  },
+  "HUB-S2": {
+   "anchor": {
+    "file": "contracts/src/InferenceHub.sol",
+    "line": 292
+   },
+   "gap": "no blind mutant mutates this line",
+   "killed_mutants": [],
+   "killing_tests": [],
+   "mutants": []
+  },
+  "HUB-S3": {
+   "anchor": {
+    "file": "contracts/src/InferenceHub.sol",
+    "line": 336
+   },
+   "gap": null,
+   "killed_mutants": [
+    "H05"
+   ],
+   "killing_tests": [
+    "IndepHUB_HUB2.test_HUB_S3_rejectsWrongAnchorDigest"
+   ],
+   "mutants": [
+    "H05"
+   ]
+  },
+  "HUB-S4": {
+   "anchor": {
+    "file": "contracts/src/InferenceHub.sol",
+    "line": 340
+   },
+   "gap": null,
+   "killed_mutants": [
+    "H07"
+   ],
+   "killing_tests": [
+    "IndepTest.test_HUB_S4_executed_at_window"
+   ],
+   "mutants": [
+    "H06",
+    "H07"
+   ]
+  },
+  "HUB-S5": {
+   "anchor": {
+    "file": "contracts/src/InferenceHub.sol",
+    "line": 352
+   },
+   "gap": null,
+   "killed_mutants": [
+    "H14"
+   ],
+   "killing_tests": [
+    "IndepTest.test_HUB_S5_workflow_role_sha_and_proof"
+   ],
+   "mutants": [
+    "H14"
+   ]
+  },
+  "HUB-S6": {
+   "anchor": {
+    "file": "contracts/src/InferenceHub.sol",
+    "line": 362
+   },
+   "gap": "every mutant at this line survived the blind suites",
+   "killed_mutants": [],
+   "killing_tests": [],
+   "mutants": [
+    "H19",
+    "H20"
+   ]
+  },
+  "HUB-S7": {
+   "anchor": {
+    "file": "contracts/src/InferenceHub.sol",
+    "line": 365
+   },
+   "gap": "every mutant at this line survived the blind suites",
+   "killed_mutants": [],
+   "killing_tests": [],
+   "mutants": [
+    "H15",
+    "H22"
+   ]
+  },
+  "HUB-S8": {
+   "anchor": {
+    "file": "contracts/src/InferenceHub.sol",
+    "line": 381
+   },
+   "gap": "every mutant at this line survived the blind suites",
+   "killed_mutants": [],
+   "killing_tests": [],
+   "mutants": [
+    "H23",
+    "H24"
+   ]
+  },
+  "HUB-S9": {
+   "anchor": {
+    "file": "contracts/src/InferenceHub.sol",
+    "line": 403
+   },
+   "gap": "every mutant at this line survived the blind suites",
+   "killed_mutants": [],
+   "killing_tests": [],
+   "mutants": [
+    "H30"
+   ]
+  },
+  "HUB-X1": {
+   "anchor": {
+    "file": "contracts/src/AttesterBond.sol",
+    "line": 154
+   },
+   "gap": null,
+   "killed_mutants": [
+    "B10",
+    "S4.row4.slash_reserved"
+   ],
+   "killing_tests": [
+    "IndepHUB_HUB4.test_HUB_E3_pendingStakeOutOfReach",
+    "IndepHUB_HUB5.test_HUB_X1_slashableOfIsFreePart"
+   ],
+   "mutants": [
+    "B10",
+    "S4.row4.slash_reserved"
+   ]
+  },
+  "HUB-X2": {
+   "anchor": {
+    "file": "contracts/src/AttesterBond.sol",
+    "line": 133
+   },
+   "gap": "no blind mutant mutates this line",
+   "killed_mutants": [],
+   "killing_tests": [],
+   "mutants": []
+  },
+  "HUB-X3": {
+   "anchor": {
+    "file": "contracts/src/AttesterBond.sol",
+    "line": 314
+   },
+   "gap": null,
+   "killed_mutants": [
+    "B12"
+   ],
+   "killing_tests": [
+    "IndepHUB_HUB5.test_HUB_X3_zeroBeneficiaryAndZeroFree"
+   ],
+   "mutants": [
+    "B12"
+   ]
+  },
+  "HUB-X4": {
+   "anchor": {
+    "file": "contracts/src/AttesterBond.sol",
+    "line": 267
+   },
+   "gap": null,
+   "killed_mutants": [
+    "B06"
+   ],
+   "killing_tests": [
+    "IndepHUB_HUB5.test_HUB_X4_requestUnbondChecksAndCancel"
+   ],
+   "mutants": [
+    "B06"
+   ]
+  },
+  "HUB-X5": {
+   "anchor": {
+    "file": "contracts/src/InferenceHub.sol",
+    "line": 590
+   },
+   "gap": "every mutant at this line survived the blind suites",
+   "killed_mutants": [],
+   "killing_tests": [],
+   "mutants": [
+    "S4.hub.burn_floor"
+   ]
+  },
+  "HUB-X6": {
+   "anchor": {
+    "file": "contracts/src/AttesterBond.sol",
+    "line": 232
+   },
+   "gap": null,
+   "killed_mutants": [
+    "V24"
+   ],
+   "killing_tests": [
+    "IndepHUB_HUB5.test_HUB_X6_holdsCountAndBlockOnlyWithdraw"
+   ],
+   "mutants": [
+    "V24"
+   ]
+  },
+  "HUB-X7": {
+   "anchor": {
+    "file": "contracts/src/AttesterBond.sol",
+    "line": 243
+   },
+   "gap": null,
+   "killed_mutants": [
+    "V147"
+   ],
+   "killing_tests": [
+    "IndepHUB_HUB5.test_HUB_X7_lockOnlyExtendsAndBlocksWithdraw"
+   ],
+   "mutants": [
+    "V147",
+    "V148"
+   ]
+  },
+  "HUB-X8": {
+   "anchor": {
+    "file": "contracts/src/AttesterBond.sol",
+    "line": 141
+   },
+   "gap": null,
+   "killed_mutants": [
+    "S4.bond.setreserver_after_freeze",
+    "S4.bond.setreserver_twice"
+   ],
+   "killing_tests": [
+    "IndepHUB_HUB5.test_HUB_X8_setReserverDeployerOnlyOnce"
+   ],
+   "mutants": [
+    "S4.bond.setreserver_after_freeze",
+    "S4.bond.setreserver_twice"
+   ]
+  },
+  "HUB-X9": {
+   "anchor": {
+    "file": "contracts/src/AttesterBond.sol",
+    "line": 254
+   },
+   "gap": null,
+   "killed_mutants": [
+    "S4.d11.deposit_cap_strict",
+    "S4.d11.deposit_no_cap"
+   ],
+   "killing_tests": [
+    "IndepHUB_HUB5.test_HUB_X9_depositCapBoundary"
+   ],
+   "mutants": [
+    "S4.d11.deposit_cap_strict",
+    "S4.d11.deposit_no_cap"
+   ]
+  },
+  "P1": {
+   "anchor": null,
+   "gap": null,
+   "killed_mutants": [],
+   "killing_tests": [],
+   "mutants": []
+  },
+  "P2": {
+   "anchor": null,
+   "gap": null,
+   "killed_mutants": [],
+   "killing_tests": [],
+   "mutants": []
+  },
+  "P3": {
+   "anchor": null,
+   "gap": null,
+   "killed_mutants": [],
+   "killing_tests": [],
+   "mutants": []
+  },
+  "P4": {
+   "anchor": null,
+   "gap": null,
+   "killed_mutants": [],
+   "killing_tests": [],
+   "mutants": []
+  },
+  "RE-1": {
+   "anchor": {
+    "file": "contracts/src/DisputeBisection.sol",
+    "line": 220
+   },
+   "gap": null,
+   "killed_mutants": [
+    "V30"
+   ],
+   "killing_tests": [
+    "IndepT3_T3A.test_T3_1_construct_buildsGameSeatTermsAndStateCap"
+   ],
+   "mutants": [
+    "V30",
+    "V31"
+   ]
+  },
+  "RE-10": {
+   "anchor": {
+    "file": "contracts/src/DisputeBisection.sol",
+    "line": 516
+   },
+   "gap": null,
+   "killed_mutants": [
+    "D16.DB.lateness_not_spent",
+    "D38"
+   ],
+   "killing_tests": [
+    "IndepGameRE_R56b.test_RE5_convergedForfeitDeadlineUsesLargerRemainingReserve",
+    "IndepT3_T3E.test_RE_2_answerAtHardDeadlineSecondIncluded"
+   ],
+   "mutants": [
+    "D16.DB.lateness_not_spent",
+    "D38"
+   ]
+  },
+  "RE-11": {
+   "anchor": {
+    "file": "contracts/src/DisputeBisection.sol",
+    "line": 486
+   },
+   "gap": null,
+   "killed_mutants": [
+    "S4.rd.horizon_no_decide_turn",
+    "S4.rd.horizon_one_turn"
+   ],
+   "killing_tests": [
+    "IndepGameRER1011Test.test_RE11_deadlineOfAndMaxDuration"
+   ],
+   "mutants": [
+    "S4.rd.horizon_no_decide_turn",
+    "S4.rd.horizon_one_turn"
+   ]
+  },
+  "RE-12": {
+   "anchor": {
+    "file": "contracts/src/DisputeBisection.sol",
+    "line": 466
+   },
+   "gap": "no blind mutant mutates this line",
+   "killed_mutants": [],
+   "killing_tests": [],
+   "mutants": []
+  },
+  "RE-2": {
+   "anchor": {
+    "file": "contracts/src/DisputeBisection.sol",
+    "line": 318
+   },
+   "gap": null,
+   "killed_mutants": [
+    "D20",
+    "D49"
+   ],
+   "killing_tests": [
+    "IndepGameRE_R2b.test_RE2_answer_startMismatch_reverts",
+    "IndepGameRE_R2b.test_RE2_answer_tamperedLastProof_reverts"
+   ],
+   "mutants": [
+    "D20",
+    "D49"
+   ]
+  },
+  "RE-3": {
+   "anchor": {
+    "file": "contracts/src/DisputeBisection.sol",
+    "line": 350
+   },
+   "gap": null,
+   "killed_mutants": [
+    "D17",
+    "D50"
+   ],
+   "killing_tests": [
+    "IndepGameRER3Test.test_RE3_turnOrderAndConvergedRefusal"
+   ],
+   "mutants": [
+    "D17",
+    "D50"
+   ]
+  },
+  "RE-4": {
+   "anchor": {
+    "file": "contracts/src/DisputeBisection.sol",
+    "line": 408
+   },
+   "gap": null,
+   "killed_mutants": [
+    "D02",
+    "D04"
+   ],
+   "killing_tests": [
+    "IndepGameRER4Test.test_RE4_twoValidStepsRevertUndecidableAndChangeNothing"
+   ],
+   "mutants": [
+    "D02",
+    "D04"
+   ]
+  },
+  "RE-5": {
+   "anchor": {
+    "file": "contracts/src/DisputeBisection.sol",
+    "line": 429
+   },
+   "gap": null,
+   "killed_mutants": [
+    "D10",
+    "D39"
+   ],
+   "killing_tests": [
+    "IndepGameRE_R56b.test_RE5_convergedForfeitAtHardDeadlineSecondReverts"
+   ],
+   "mutants": [
+    "D10",
+    "D39"
+   ]
+  },
+  "RE-6": {
+   "anchor": {
+    "file": "contracts/src/DisputeBisection.sol",
+    "line": 222
+   },
+   "gap": null,
+   "killed_mutants": [
+    "D15"
+   ],
+   "killing_tests": [
+    "IndepGameRE_R56b.test_RE6_decidedClaimCannotBeReopenedOrAnswered"
+   ],
+   "mutants": [
+    "D15"
+   ]
+  },
+  "RE-7": {
+   "anchor": null,
+   "gap": null,
+   "killed_mutants": [],
+   "killing_tests": [],
+   "mutants": []
+  },
+  "RE-8": {
+   "anchor": {
+    "file": "contracts/src/DisputeBisection.sol",
+    "line": 544
+   },
+   "gap": null,
+   "killed_mutants": [
+    "D12"
+   ],
+   "killing_tests": [
+    "IndepGameRER89Test.test_RE8_pullThatMovesNothingRevertsTokenMisbehaved"
+   ],
+   "mutants": [
+    "D12",
+    "D64"
+   ]
+  },
+  "RE-9": {
+   "anchor": {
+    "file": "contracts/src/DisputeBisection.sol",
+    "line": 529
+   },
+   "gap": null,
+   "killed_mutants": [
+    "D95",
+    "D96"
+   ],
+   "killing_tests": [
+    "IndepGameRER89Test.test_RE9_stateLongerThanCapRevertsStateTooLarge",
+    "T3FDeferred.test_T3_22_deferredClaimHasZeroRootDefender"
+   ],
+   "mutants": [
+    "D95",
+    "D96"
+   ]
+  },
+  "REG-1": {
+   "anchor": {
+    "file": "contracts/src/AnchorSetRegistry.sol",
+    "line": 91
+   },
+   "gap": null,
+   "killed_mutants": [
+    "R43"
+   ],
+   "killing_tests": [
+    "IndepTest.test_REG1_registry_needs_an_entrypoint"
+   ],
+   "mutants": [
+    "R43",
+    "S4.d10.burn_ctor_over",
+    "S4.d10.burn_ctor_strict",
+    "S4.d10.burn_ctor_zero"
+   ]
+  },
+  "REG-10": {
+   "anchor": {
+    "file": "contracts/src/AnchorSetRegistry.sol",
+    "line": 164
+   },
+   "gap": null,
+   "killed_mutants": [
+    "R30"
+   ],
+   "killing_tests": [
+    "IndepTest.test_REG10_equivocation_freezes_and_genesis_uncchallengeable"
+   ],
+   "mutants": [
+    "R30"
+   ]
+  },
+  "REG-10a": {
+   "anchor": {
+    "file": "contracts/src/AnchorSetRegistry.sol",
+    "line": 170
+   },
+   "gap": null,
+   "killed_mutants": [
+    "R33"
+   ],
+   "killing_tests": [
+    "IndepTest.test_REG10_equivocation_freezes_and_genesis_uncchallengeable"
+   ],
+   "mutants": [
+    "R33"
+   ]
+  },
+  "REG-10b": {
+   "anchor": {
+    "file": "contracts/src/AnchorSetRegistry.sol",
+    "line": 249
+   },
+   "gap": "every mutant at this line survived the blind suites",
+   "killed_mutants": [],
+   "killing_tests": [],
+   "mutants": [
+    "N02"
+   ]
+  },
+  "REG-11": {
+   "anchor": {
+    "file": "contracts/src/AnchorSetRegistry.sol",
+    "line": 199
+   },
+   "gap": null,
+   "killed_mutants": [
+    "R35"
+   ],
+   "killing_tests": [
+    "IndepTest.test_REG10_equivocation_freezes_and_genesis_uncchallengeable"
+   ],
+   "mutants": [
+    "R35",
+    "R36"
+   ]
+  },
+  "REG-12": {
+   "anchor": {
+    "file": "contracts/src/AnchorSetRegistry.sol",
+    "line": 219
+   },
+   "gap": null,
+   "killed_mutants": [
+    "R01"
+   ],
+   "killing_tests": [
+    "IndepTest.test_REG5_sequence_supersedes_window"
+   ],
+   "mutants": [
+    "R01"
+   ]
+  },
+  "REG-2": {
+   "anchor": {
+    "file": "contracts/src/AnchorSetRegistry.sol",
+    "line": 266
+   },
+   "gap": null,
+   "killed_mutants": [
+    "R11"
+   ],
+   "killing_tests": [
+    "IndepTest.test_REG2_body_shape_checks"
+   ],
+   "mutants": [
+    "R11"
+   ]
+  },
+  "REG-3": {
+   "anchor": {
+    "file": "contracts/src/AnchorSetRegistry.sol",
+    "line": 98
+   },
+   "gap": null,
+   "killed_mutants": [
+    "R41"
+   ],
+   "killing_tests": [
+    "IndepTest.test_REG3_genesis_window_and_supersedes"
+   ],
+   "mutants": [
+    "R41"
+   ]
+  },
+  "REG-4": {
+   "anchor": {
+    "file": "contracts/src/AnchorSetRegistry.sol",
+    "line": 211
+   },
+   "gap": null,
+   "killed_mutants": [
+    "R37"
+   ],
+   "killing_tests": [
+    "IndepTest.test_REG4_wrong_kind_or_deployment_reverts_and_leaves_state"
+   ],
+   "mutants": [
+    "R37"
+   ]
+  },
+  "REG-5": {
+   "anchor": {
+    "file": "contracts/src/AnchorSetRegistry.sol",
+    "line": 219
+   },
+   "gap": null,
+   "killed_mutants": [
+    "R01"
+   ],
+   "killing_tests": [
+    "IndepTest.test_REG5_sequence_supersedes_window"
+   ],
+   "mutants": [
+    "R01"
+   ]
+  },
+  "REG-6": {
+   "anchor": {
+    "file": "contracts/src/AnchorSetRegistry.sol",
+    "line": 122
+   },
+   "gap": "every mutant at this line survived the blind suites",
+   "killed_mutants": [],
+   "killing_tests": [],
+   "mutants": [
+    "R18"
+   ]
+  },
+  "REG-7": {
+   "anchor": {
+    "file": "contracts/src/AnchorSetRegistry.sol",
+    "line": 124
+   },
+   "gap": null,
+   "killed_mutants": [
+    "R15"
+   ],
+   "killing_tests": [
+    "IndepTest.test_REG7_next_payload_mismatch_reverts"
+   ],
+   "mutants": [
+    "R15"
+   ]
+  },
+  "REG-8": {
+   "anchor": null,
+   "gap": null,
+   "killed_mutants": [],
+   "killing_tests": [],
+   "mutants": []
+  },
+  "REG-9": {
+   "anchor": {
+    "file": "contracts/src/AnchorSetRegistry.sol",
+    "line": 136
+   },
+   "gap": null,
+   "killed_mutants": [
+    "R25"
+   ],
+   "killing_tests": [
+    "IndepTest.test_REG9_forwarder_mode_gates"
+   ],
+   "mutants": [
+    "R25"
+   ]
+  },
+  "SIG-1": {
+   "anchor": {
+    "file": "contracts/src/ReportLib.sol",
+    "line": 91
+   },
+   "gap": null,
+   "killed_mutants": [
+    "L02"
+   ],
+   "killing_tests": [
+    "IndepTest.test_SIG1_sig_64_bytes_reverts"
+   ],
+   "mutants": [
+    "L02"
+   ]
+  },
+  "SIG-2": {
+   "anchor": {
+    "file": "contracts/src/ReportLib.sol",
+    "line": 96
+   },
+   "gap": "every mutant at this line survived the blind suites",
+   "killed_mutants": [],
+   "killing_tests": [],
+   "mutants": [
+    "L05"
+   ]
+  },
+  "SIG-3": {
+   "anchor": {
+    "file": "contracts/src/ReportLib.sol",
+    "line": 106
+   },
+   "gap": null,
+   "killed_mutants": [
+    "L03"
+   ],
+   "killing_tests": [
+    "IndepTest.test_SIG3_duplicate_signer_with_high_s_variant_reverts"
+   ],
+   "mutants": [
+    "L03"
+   ]
+  },
+  "SIG-4": {
+   "anchor": {
+    "file": "contracts/src/ReportLib.sol",
+    "line": 44
+   },
+   "gap": "no blind mutant mutates this line",
+   "killed_mutants": [],
+   "killing_tests": [],
+   "mutants": []
+  },
+  "SIG-5": {
+   "anchor": null,
+   "gap": null,
+   "killed_mutants": [],
+   "killing_tests": [],
+   "mutants": []
+  },
+  "SP-1": {
+   "anchor": {
+    "file": "contracts/src/WatcherRegistry.sol",
+    "line": 757
+   },
+   "gap": "every mutant at this line survived the blind suites",
+   "killed_mutants": [],
+   "killing_tests": [],
+   "mutants": [
+    "V22.WR.close_no_balance_check",
+    "V22.WR.close_wrong_seat_id",
+    "V22.WR.not_discharged"
+   ]
+  },
+  "SP-2": {
+   "anchor": {
+    "file": "contracts/src/WatcherRegistry.sol",
+    "line": 754
+   },
+   "gap": "no blind mutant mutates this line",
+   "killed_mutants": [],
+   "killing_tests": [],
+   "mutants": []
+  },
+  "SP-3": {
+   "anchor": {
+    "file": "contracts/src/WatcherRegistry.sol",
+    "line": 760
+   },
+   "gap": "every mutant at this line survived the blind suites",
+   "killed_mutants": [],
+   "killing_tests": [],
+   "mutants": [
+    "V22.WR.undivided"
+   ]
+  },
+  "SP-4": {
+   "anchor": {
+    "file": "contracts/src/WatcherRegistry.sol",
+    "line": 686
+   },
+   "gap": null,
+   "killed_mutants": [
+    "D14.W.commitment_unchecked"
+   ],
+   "killing_tests": [
+    "IndepWR_WR3.test_T3_18_claimSeat_refuses_unopened_and_misbehaved"
+   ],
+   "mutants": [
+    "D14.W.commitment_unchecked"
+   ]
+  },
+  "SP-5": {
+   "anchor": {
+    "file": "contracts/src/WatcherRegistry.sol",
+    "line": 749
+   },
+   "gap": null,
+   "killed_mutants": [
+    "D14.WR.close_watch_keeps"
+   ],
+   "killing_tests": [
+    "IndepWR_WR2.test_T3_17_draw_refusesAfterCloseWatch"
+   ],
+   "mutants": [
+    "D14.WR.close_watch_keeps"
+   ]
+  },
+  "SP-6": {
+   "anchor": {
+    "file": "contracts/src/WatcherRegistry.sol",
+    "line": 740
+   },
+   "gap": null,
+   "killed_mutants": [
+    "D14.WR.close_watch_early"
+   ],
+   "killing_tests": [
+    "IndepWR_WR3.test_T3_19_closeWatch_boundary_and_unknown_watch"
+   ],
+   "mutants": [
+    "D14.WR.close_watch_early"
+   ]
+  },
+  "T3-1": {
+   "anchor": {
+    "file": "contracts/src/ReceiptDispute.sol",
+    "line": 280
+   },
+   "gap": null,
+   "killed_mutants": [
+    "V40"
+   ],
+   "killing_tests": [
+    "IndepT3_T3A.test_T3_1_notWired_unlessHubNamesThisContract"
+   ],
+   "mutants": [
+    "V40"
+   ]
+  },
+  "T3-10": {
+   "anchor": {
+    "file": "contracts/src/ReceiptDispute.sol",
+    "line": 800
+   },
+   "gap": null,
+   "killed_mutants": [
+    "S4.rd.claimid_no_challenger",
+    "V128",
+    "V129",
+    "V58"
+   ],
+   "killing_tests": [
+    "IndepT3_T3A.test_T3_10_claimIdOf_bindsConstantHubRequestRootAndCaller"
+   ],
+   "mutants": [
+    "S4.rd.claimid_no_challenger",
+    "V128",
+    "V129",
+    "V58"
+   ]
+  },
+  "T3-11": {
+   "anchor": {
+    "file": "contracts/src/ReceiptDispute.sol",
+    "line": 726
+   },
+   "gap": null,
+   "killed_mutants": [
+    "S4.rd.canfinalize_any_status",
+    "S4.row5.zero_claims_valid"
+   ],
+   "killing_tests": [
+    "IndepT3DHorizon.test_T3_13_close_with_a_live_claim_is_indeterminate",
+    "IndepT3_T3C.test_T3_11_statusCodes_andUnknownReceiptViews"
+   ],
+   "mutants": [
+    "S4.rd.canfinalize_any_status",
+    "S4.row5.zero_claims_valid"
+   ]
+  },
+  "T3-12": {
+   "anchor": {
+    "file": "contracts/src/ReceiptDispute.sol",
+    "line": 751
+   },
+   "gap": "every mutant at this line survived the blind suites",
+   "killed_mutants": [],
+   "killing_tests": [],
+   "mutants": [
+    "S4.rd.credit_fee_sum"
+   ]
+  },
+  "T3-13": {
+   "anchor": {
+    "file": "contracts/src/ReceiptDispute.sol",
+    "line": 709
+   },
+   "gap": null,
+   "killed_mutants": [
+    "S4.rd.close_accepts_indeterminate",
+    "S4.rd.close_accepts_valid",
+    "S4.rd.close_unknown"
+   ],
+   "killing_tests": [
+    "IndepT3DHorizon.test_T3_13_close_refuses_a_second_call_with_WrongStatus",
+    "IndepT3DHorizon.test_T3_13_close_refuses_unknown_id_with_WrongStatus",
+    "IndepT3DHorizon.test_T3_13_close_with_a_live_claim_is_indeterminate"
+   ],
+   "mutants": [
+    "S4.rd.close_accepts_indeterminate",
+    "S4.rd.close_accepts_invalid",
+    "S4.rd.close_accepts_valid",
+    "S4.rd.close_unknown"
+   ]
+  },
+  "T3-14": {
+   "anchor": {
+    "file": "contracts/src/ReceiptDispute.sol",
+    "line": 893
+   },
+   "gap": null,
+   "killed_mutants": [
+    "S4.d9.discharge_to_requester",
+    "S4.d9.discharge_to_requester_direct"
+   ],
+   "killing_tests": [
+    "IndepT3_T3B.test_T3_5_defend_refusesUnknownChallengeAndAlreadySettled",
+    "IndepT3_T3B.test_T3_7_settle_challengerWinOnTime"
+   ],
+   "mutants": [
+    "S4.d9.discharge_to_requester",
+    "S4.d9.discharge_to_requester_direct"
+   ]
+  },
+  "T3-15": {
+   "anchor": null,
+   "gap": null,
+   "killed_mutants": [],
+   "killing_tests": [],
+   "mutants": []
+  },
+  "T3-16": {
+   "anchor": {
+    "file": "contracts/src/WatcherRegistry.sol",
+    "line": 297
+   },
+   "gap": "no blind mutant mutates this line",
+   "killed_mutants": [],
+   "killing_tests": [],
+   "mutants": []
+  },
+  "T3-17": {
+   "anchor": {
+    "file": "contracts/src/WatcherRegistry.sol",
+    "line": 623
+   },
+   "gap": "every mutant at this line survived the blind suites",
+   "killed_mutants": [],
+   "killing_tests": [],
+   "mutants": [
+    "D14.W.no_attempt_index"
+   ]
+  },
+  "T3-18": {
+   "anchor": {
+    "file": "contracts/src/WatcherRegistry.sol",
+    "line": 650
+   },
+   "gap": null,
+   "killed_mutants": [
+    "D14.W.commit_any_sender"
+   ],
+   "killing_tests": [
+    "IndepWR_WR3.test_T3_18_commit_refuses_off_seat"
+   ],
+   "mutants": [
+    "D14.W.commit_any_sender"
+   ]
+  },
+  "T3-19": {
+   "anchor": {
+    "file": "contracts/src/WatcherRegistry.sol",
+    "line": 764
+   },
+   "gap": "every mutant at this line survived the blind suites",
+   "killed_mutants": [],
+   "killing_tests": [],
+   "mutants": [
+    "V22.WR.remainder_dropped"
+   ]
+  },
+  "T3-2": {
+   "anchor": {
+    "file": "contracts/src/InferenceHub.sol",
+    "line": 200
+   },
+   "gap": null,
+   "killed_mutants": [
+    "V01"
+   ],
+   "killing_tests": [
+    "IndepTest.test_HUB_R2_tier_and_k_bounds"
+   ],
+   "mutants": [
+    "V01"
+   ]
+  },
+  "T3-20": {
+   "anchor": {
+    "file": "contracts/src/ReceiptDispute.sol",
+    "line": 403
+   },
+   "gap": null,
+   "killed_mutants": [
+    "V22.M1.floor",
+    "V22.M1.guard_off",
+    "V22.M1.unbounded"
+   ],
+   "killing_tests": [
+    "IndepT3_T3A.test_T3_3_settle_writesLiveBookAndTrace",
+    "IndepT3_T3B.setUp",
+    "IndepT3_T3C.test_T3_11_canFinalize_falseForTaintedRequest",
+    "IndepT3_T3E.test_T3_20_readsStepsPerUnitOnce"
+   ],
+   "mutants": [
+    "V22.M1.floor",
+    "V22.M1.guard_off",
+    "V22.M1.unbounded"
+   ]
+  },
+  "T3-21": {
+   "anchor": {
+    "file": "contracts/src/ReceiptDispute.sol",
+    "line": 510
+   },
+   "gap": null,
+   "killed_mutants": [
+    "V22.M2.prefix_bound"
+   ],
+   "killing_tests": [
+    "IndepT3_T3E.test_T3_21_badPrefixBoundsRefused"
+   ],
+   "mutants": [
+    "V22.M2.prefix_bound"
+   ]
+  },
+  "T3-22": {
+   "anchor": {
+    "file": "contracts/src/ReceiptDispute.sol",
+    "line": 410
+   },
+   "gap": null,
+   "killed_mutants": [
+    "T3D.RD.deferred_root_ok",
+    "T3D.RD.eager_zero_root_ok",
+    "T3D.RD.root_rule_off",
+    "T3D.RD.root_rule_ungated"
+   ],
+   "killing_tests": [
+    "T3FDeferred.test_T3_22_deferredLeafWithNonzeroRootRefused",
+    "T3FDeferred.test_T3_22_eagerLeafWithZeroRootRefused",
+    "T3FEager.test_T3_22_zeroDeferredIdMakesCheckInert"
+   ],
+   "mutants": [
+    "T3D.RD.deferred_root_ok",
+    "T3D.RD.eager_zero_root_ok",
+    "T3D.RD.root_rule_off",
+    "T3D.RD.root_rule_ungated",
+    "V102"
+   ]
+  },
+  "T3-23": {
+   "anchor": {
+    "file": "contracts/src/ReceiptDispute.sol",
+    "line": 577
+   },
+   "gap": null,
+   "killed_mutants": [
+    "T3D.RD.outsider_binds"
+   ],
+   "killing_tests": [
+    "T3FDeferred.test_T3_23_onlyAttesterBindsDeferredRoot"
+   ],
+   "mutants": [
+    "T3D.RD.outsider_binds"
+   ]
+  },
+  "T3-24": {
+   "anchor": {
+    "file": "contracts/src/WatcherRegistry.sol",
+    "line": 578
+   },
+   "gap": "no blind mutant mutates this line",
+   "killed_mutants": [],
+   "killing_tests": [],
+   "mutants": []
+  },
+  "T3-25": {
+   "anchor": {
+    "file": "contracts/src/WatcherRegistry.sol",
+    "line": 514
+   },
+   "gap": null,
+   "killed_mutants": [
+    "V22.S4.gas_floor"
+   ],
+   "killing_tests": [
+    "IndepWR_WR4Test.test_T3_25_open_insufficientRequestGas"
+   ],
+   "mutants": [
+    "V22.S4.gas_floor"
+   ]
+  },
+  "T3-26": {
+   "anchor": {
+    "file": "contracts/src/WatcherRegistry.sol",
+    "line": 300
+   },
+   "gap": null,
+   "killed_mutants": [
+    "V22.S5.cmin_zero",
+    "V22.WR.zero_minimum_allowed"
+   ],
+   "killing_tests": [
+    "IndepWR_WR1.test_T3_16_constructorGuards"
+   ],
+   "mutants": [
+    "V22.S5.cmin_zero",
+    "V22.WR.zero_minimum_allowed"
+   ]
+  },
+  "T3-3": {
+   "anchor": {
+    "file": "contracts/src/ReceiptDispute.sol",
+    "line": 413
+   },
+   "gap": "every mutant at this line survived the blind suites",
+   "killed_mutants": [],
+   "killing_tests": [],
+   "mutants": [
+    "V103"
+   ]
+  },
+  "T3-4": {
+   "anchor": {
+    "file": "contracts/src/ReceiptDispute.sol",
+    "line": 866
+   },
+   "gap": null,
+   "killed_mutants": [
+    "V54"
+   ],
+   "killing_tests": [
+    "IndepT3_T3B.test_T3_4_challenge_refusesWrongReceiptAndWrongTrace"
+   ],
+   "mutants": [
+    "V54"
+   ]
+  },
+  "T3-5": {
+   "anchor": {
+    "file": "contracts/src/ReceiptDispute.sol",
+    "line": 562
+   },
+   "gap": null,
+   "killed_mutants": [
+    "V22.M2.defend_skip",
+    "V68"
+   ],
+   "killing_tests": [
+    "IndepT3_T3B.test_T3_5_defend_refusesOutputNotCommitted",
+    "T3FDeferred.test_T3_23_outputNotCommittedAppliesToBindAndDefend"
+   ],
+   "mutants": [
+    "V22.M2.defend_skip",
+    "V68"
+   ]
+  },
+  "T3-6": {
+   "anchor": {
+    "file": "contracts/src/DisputeBisection.sol",
+    "line": 353
+   },
+   "gap": null,
+   "killed_mutants": [
+    "D18"
+   ],
+   "killing_tests": [
+    "IndepT3_T3B.test_T3_6_revealDefender_provesAgainstTheFixedRoot"
+   ],
+   "mutants": [
+    "D18"
+   ]
+  },
+  "T3-7": {
+   "anchor": {
+    "file": "contracts/src/ReceiptDispute.sol",
+    "line": 623
+   },
+   "gap": "every mutant at this line survived the blind suites",
+   "killed_mutants": [],
+   "killing_tests": [],
+   "mutants": [
+    "V120"
+   ]
+  },
+  "T3-8": {
+   "anchor": {
+    "file": "contracts/src/InferenceHub.sol",
+    "line": 491
+   },
+   "gap": "every mutant at this line survived the blind suites",
+   "killed_mutants": [],
+   "killing_tests": [],
+   "mutants": [
+    "V06",
+    "V07"
+   ]
+  },
+  "T3-9": {
+   "anchor": {
+    "file": "contracts/src/ReceiptDispute.sol",
+    "line": 782
+   },
+   "gap": "no blind mutant mutates this line",
+   "killed_mutants": [],
+   "killing_tests": [],
+   "mutants": []
+  },
+  "ZS-1": {
+   "anchor": {
+    "file": "contracts/src/WatcherRegistry.sol",
+    "line": 384
+   },
+   "gap": null,
+   "killed_mutants": [
+    "V22.WR.no_first_bond_minimum"
+   ],
+   "killing_tests": [
+    "IndepWR_WR1.test_T3_16_depositRefusals"
+   ],
+   "mutants": [
+    "V22.WR.no_first_bond_minimum"
+   ]
+  },
+  "ZS-2": {
+   "anchor": {
+    "file": "contracts/src/WatcherRegistry.sol",
+    "line": 403
+   },
+   "gap": null,
+   "killed_mutants": [
+    "V22.WR.no_unbond_floor"
+   ],
+   "killing_tests": [
+    "IndepWR_WR1.test_T3_16_unbondFloorBoundary"
+   ],
+   "mutants": [
+    "V22.WR.no_unbond_floor"
+   ]
+  },
+  "ZS-3": {
+   "anchor": {
+    "file": "contracts/src/WatcherRegistry.sol",
+    "line": 434
+   },
+   "gap": null,
+   "killed_mutants": [
+    "V22.WR.withdraw_keeps_slot"
+   ],
+   "killing_tests": [
+    "IndepWR_WR1.test_T3_16_previousHolderWeightStaysReadable"
+   ],
+   "mutants": [
+    "V22.WR.withdraw_keeps_slot"
+   ]
+  },
+  "ZS-4": {
+   "anchor": {
+    "file": "contracts/src/WatcherRegistry.sol",
+    "line": 966
+   },
+   "gap": null,
+   "killed_mutants": [
+    "V22.WR.pick_live_holder"
+   ],
+   "killing_tests": [
+    "IndepWR_WR2.test_ZS4_drawSeatsSettleBlockHolderNotNewcomer"
+   ],
+   "mutants": [
+    "V22.WR.pick_live_holder"
+   ]
+  },
+  "ZS-5": {
+   "anchor": {
+    "file": "contracts/src/WatcherRegistry.sol",
+    "line": 923
+   },
+   "gap": "no blind mutant mutates this line",
+   "killed_mutants": [],
+   "killing_tests": [],
+   "mutants": []
+  },
+  "ZS-6": {
+   "anchor": {
+    "file": "contracts/src/WatcherRegistry.sol",
+    "line": 945
+   },
+   "gap": null,
+   "killed_mutants": [
+    "D14.W.sum_excludes_own_block",
+    "T3D.WR.block_narrowed"
+   ],
+   "killing_tests": [
+    "IndepWR_WR1.test_T3_16_previousHolderWeightStaysReadable",
+    "IndepWR_WR1.test_ZS6_historiesAtBlocksOf2To64"
+   ],
+   "mutants": [
+    "D14.W.sum_excludes_own_block",
+    "T3D.WR.block_narrowed"
+   ]
+  },
+  "ZS-7": {
+   "anchor": null,
+   "gap": null,
+   "killed_mutants": [],
+   "killing_tests": [],
+   "mutants": []
+  }
+ },
+ "rules_defined": 113,
+ "schema": "cif-r23/rule-index",
+ "summary": {
+  "all_mutants_survived": 17,
+  "no_mutant_at_line": 15,
+  "no_single_line": 10
+ },
+ "with_killing_tests": 71
+}

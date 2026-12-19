@@ -1,0 +1,9 @@
+# Pre-r40 vs r40 on the same fixture: bench/ReceiptDisputeGas.t.sol (ReceiptDisputeGasBench),
+# one tier-2 settle with the same receipt body, differing only in the hub's check and the names it requires.
+# command: FOUNDRY_TEST=bench forge test --offline --isolate -vv --match-contract ReceiptDisputeGasBench
+# pre-r40: InferenceHub.sol sha256 719752bd1517cb81f78f893bfe6b1b48339b5cdfaabfb4c192469a1844fa926f
+#          (the r43 edition's bytes, f + 1 floor, two attesters named in the bitmap)
+settle, tier 2 receipt (f + 1 floor, two attesters named) 473656
+# r40: InferenceHub.sol sha256 8e99b4fce4a7e12507d6 (full sha in GAS-RECEIPT-T3.txt's r40 header),
+#      floor (n + f) / 2 + 1 with n = 4, f = 1 (three named), every named attester signed
+settle, tier 2 receipt (floor (n + f) / 2 + 1, every named attester signed) 485826

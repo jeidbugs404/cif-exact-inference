@@ -1,0 +1,1 @@
+erc-8004/erc-8004-contracts at b9e466c250744a7e06b13dff9d3c2844ed64f825, contracts/*.sol, fetched 2026-12-05 through the GitHub contents API; each file's git blob id matched the API's sha.

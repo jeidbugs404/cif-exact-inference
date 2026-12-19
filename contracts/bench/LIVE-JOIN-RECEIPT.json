@@ -1,0 +1,607 @@
+{
+  "bench": "live join / handover / tier-3 liveness on a real devnet",
+  "generated_at": "2026-12-02T01:09:03+00:00",
+  "chain": {
+    "chain_id": 31337,
+    "rpc": "http://127.0.0.1:18545",
+    "anvil": "anvil --port 18545 --silent --chain-id 31337 --mnemonic test test test test test test test test test test test junk --gas-limit 60000000",
+    "anvil_cwd": "temp dir (anvil 1.5.1 has no --data-dir)"
+  },
+  "versions": {
+    "forge": "forge Version: 1.5.1-stable",
+    "anvil": "anvil Version: 1.5.1-stable",
+    "cast": "cast Version: 1.5.1-stable"
+  },
+  "commands": {
+    "anvil": "anvil --port 18545 --silent --chain-id 31337 --mnemonic test test test test test test test test test test test junk --gas-limit 60000000",
+    "deploy": "forge create (7 per-contract broadcasts via bench/live_join.py)",
+    "join": "cast send 0xCf7Ed3AccA5a467e9e704C703E8D87F634fB0Fc9 'deposit(uint256)' 1000 --rpc-url http://127.0.0.1:18545 --private-key <key i> --json",
+    "handover": "cast send 0xCf7Ed3AccA5a467e9e704C703E8D87F634fB0Fc9 'requestUnbond(uint256)' 1000; cast rpc evm_increaseTime 604801; cast rpc evm_mine; cast send 0xCf7Ed3AccA5a467e9e704C703E8D87F634fB0Fc9 'withdraw()'",
+    "open": "cast send 0xa513E6E4b8f2a923D98304ec87F64353C4D5C853 <request((bytes32,uint8,uint8,uint8,bytes32,bytes32,bytes32,bytes32,uint32,uint128,uint64,uint64,bool,uint32,address)) encoded ['0xd99b155eeaa6ab1206635dbf4456acdb9359e90c3a8c413cbdaa28e5731fb294', '3', '1', '0', '0x5732f54d5dea1a2a3a062418edd04a427c227af9363e9ee5462b9b0eb4eb84f7', '0xabf854f3faf5601d179e72d6c4e31a1977cc2e44d945cc6a03089373b73ba216', '0x35c171566b555e2bcb13dca6657bd8b3e93cfdd0d38abd8e8033856b74afa189', '0x8e5fb4e18a479ca77a901116034e3e2d7979fb3835aa63c059fe562f1dc95fe1', '1000', '10', '1796864944', '7200', 'true', '0', '0x0000000000000000000000000000000000000000']> --private-key <key 0>",
+    "draw": "cast send 0xCf7Ed3AccA5a467e9e704C703E8D87F634fB0Fc9 'draw(bytes32,bytes)' 0x91b6457a34ab71069c358efbd259d61ee8fa6d9b4b74279f624b15260810bccb 0x"
+  },
+  "deploy": {
+    "addresses": {
+      "ASSET": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+      "BOND": "0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512",
+      "REGISTRY": "0x9fE46736679d2D9a65F0992F2272dE9f3c7fa6e0",
+      "WATCHERS": "0xCf7Ed3AccA5a467e9e704C703E8D87F634fB0Fc9",
+      "SPEC": "0xDc64a140Aa3E981100a9becA4E685f962f0cF6C9",
+      "HUB": "0xa513E6E4b8f2a923D98304ec87F64353C4D5C853",
+      "DISPUTE": "0x2279B7A0a67DB372996a5FaB50D91eAA73d2eBe6"
+    },
+    "runtime_class": "0x5732f54d5dea1a2a3a062418edd04a427c227af9363e9ee5462b9b0eb4eb84f7",
+    "block": 12,
+    "wall_ms": 4431,
+    "log": [
+      "asset -> 0x5FbDB2315678afecb367f032d93F642f64180aa3 (3.6 ms)",
+      "bond -> 0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512 (0.1 ms)",
+      "registry -> 0x9fE46736679d2D9a65F0992F2272dE9f3c7fa6e0 (0.1 ms)",
+      "watchers -> 0xCf7Ed3AccA5a467e9e704C703E8D87F634fB0Fc9 (0.1 ms)",
+      "spec -> 0xDc64a140Aa3E981100a9becA4E685f962f0cF6C9 (0.1 ms)",
+      "hub -> 0xa513E6E4b8f2a923D98304ec87F64353C4D5C853 (0.1 ms)",
+      "dispute -> 0x2279B7A0a67DB372996a5FaB50D91eAA73d2eBe6 (0.3 ms)"
+    ]
+  },
+  "transactions": [
+    {
+      "who": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+      "what": "TestToken.mint",
+      "ok": true,
+      "ms": 17,
+      "cmd": "cast send 0x5FbDB2315678afecb367f032d93F642f64180aa3 mint(address,uint256) 0x70997970C51812dc3A010C7d01b50e0d17dc79C8 1000 --rpc-url http://127.0.0.1:18545 --private-key <key> --json",
+      "key_index": 1,
+      "gasUsed": 44223,
+      "block": 13,
+      "tx": "0xebd9e12ebab6d819d1483c7950acab4bbaae0efd618c4d323d1cac326949e80c"
+    },
+    {
+      "who": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+      "what": "TestToken.approve(WatcherRegistry,max)",
+      "ok": true,
+      "ms": 17,
+      "cmd": "cast send 0x5FbDB2315678afecb367f032d93F642f64180aa3 approve(address,uint256) 0xCf7Ed3AccA5a467e9e704C703E8D87F634fB0Fc9 0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff --rpc-url http://127.0.0.1:18545 --private-key <key> --json",
+      "key_index": 1,
+      "gasUsed": 44575,
+      "block": 14,
+      "tx": "0x763dfd20c2ef0a7573ab5bdc0f2f848951dd398e52faf5e7e4dec21ae2734a7c"
+    },
+    {
+      "who": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+      "what": "WatcherRegistry.deposit",
+      "ok": true,
+      "ms": 24,
+      "cmd": "cast send 0xCf7Ed3AccA5a467e9e704C703E8D87F634fB0Fc9 deposit(uint256) 1000 --rpc-url http://127.0.0.1:18545 --private-key <key> --json",
+      "key_index": 1,
+      "gasUsed": 1443491,
+      "block": 15,
+      "tx": "0xc87fed42f0b085e1c9ab994fa1fc5a10a5ca25565e98581d092fe8b22ff5919c"
+    },
+    {
+      "who": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+      "what": "TestToken.mint",
+      "ok": true,
+      "ms": 14,
+      "cmd": "cast send 0x5FbDB2315678afecb367f032d93F642f64180aa3 mint(address,uint256) 0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC 1000 --rpc-url http://127.0.0.1:18545 --private-key <key> --json",
+      "key_index": 2,
+      "gasUsed": 44211,
+      "block": 16,
+      "tx": "0x6c9dd339bc8a4d0974cb5294b2c64d9bcb08d04745e85f97970e21628ffc04e9"
+    },
+    {
+      "who": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+      "what": "TestToken.approve(WatcherRegistry,max)",
+      "ok": true,
+      "ms": 14,
+      "cmd": "cast send 0x5FbDB2315678afecb367f032d93F642f64180aa3 approve(address,uint256) 0xCf7Ed3AccA5a467e9e704C703E8D87F634fB0Fc9 0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff --rpc-url http://127.0.0.1:18545 --private-key <key> --json",
+      "key_index": 2,
+      "gasUsed": 44575,
+      "block": 17,
+      "tx": "0xbd71e5a44e1567a242d8d4b758e35c4d5ce34707509650fa77c127e940ed0e8c"
+    },
+    {
+      "who": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+      "what": "WatcherRegistry.deposit",
+      "ok": true,
+      "ms": 20,
+      "cmd": "cast send 0xCf7Ed3AccA5a467e9e704C703E8D87F634fB0Fc9 deposit(uint256) 1000 --rpc-url http://127.0.0.1:18545 --private-key <key> --json",
+      "key_index": 2,
+      "gasUsed": 1179318,
+      "block": 18,
+      "tx": "0xa4940c9e8ed8b4938e67f66e2009521d4eeb9cb6b15110f862ec809d75372206"
+    },
+    {
+      "who": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+      "what": "TestToken.mint",
+      "ok": true,
+      "ms": 17,
+      "cmd": "cast send 0x5FbDB2315678afecb367f032d93F642f64180aa3 mint(address,uint256) 0x90F79bf6EB2c4f870365E785982E1f101E93b906 1000 --rpc-url http://127.0.0.1:18545 --private-key <key> --json",
+      "key_index": 3,
+      "gasUsed": 44223,
+      "block": 19,
+      "tx": "0x3a33da4344feecb87f0dbc13e60473da24706565dfec36d423612f2a229fad06"
+    },
+    {
+      "who": "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+      "what": "TestToken.approve(WatcherRegistry,max)",
+      "ok": true,
+      "ms": 14,
+      "cmd": "cast send 0x5FbDB2315678afecb367f032d93F642f64180aa3 approve(address,uint256) 0xCf7Ed3AccA5a467e9e704C703E8D87F634fB0Fc9 0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff --rpc-url http://127.0.0.1:18545 --private-key <key> --json",
+      "key_index": 3,
+      "gasUsed": 44575,
+      "block": 20,
+      "tx": "0x85ecaab9b745bc6bb5a61c8095a3fd643fd0baad7a63b000fdddc66e3fd7b938"
+    },
+    {
+      "who": "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+      "what": "WatcherRegistry.deposit",
+      "ok": true,
+      "ms": 19,
+      "cmd": "cast send 0xCf7Ed3AccA5a467e9e704C703E8D87F634fB0Fc9 deposit(uint256) 1000 --rpc-url http://127.0.0.1:18545 --private-key <key> --json",
+      "key_index": 3,
+      "gasUsed": 1201854,
+      "block": 21,
+      "tx": "0xf3eddccbfd777cfa5e574e85885639a8ca3c2c5ff093481ca40ac768c18abb9f"
+    },
+    {
+      "who": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+      "what": "TestToken.mint",
+      "ok": true,
+      "ms": 14,
+      "cmd": "cast send 0x5FbDB2315678afecb367f032d93F642f64180aa3 mint(address,uint256) 0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65 1000 --rpc-url http://127.0.0.1:18545 --private-key <key> --json",
+      "key_index": 4,
+      "gasUsed": 44223,
+      "block": 22,
+      "tx": "0xc6770560ce6c088fc88abe244c6d0688e9ad0711d8ee72773d3e1cb02edff4d0"
+    },
+    {
+      "who": "0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65",
+      "what": "TestToken.approve(WatcherRegistry,max)",
+      "ok": true,
+      "ms": 15,
+      "cmd": "cast send 0x5FbDB2315678afecb367f032d93F642f64180aa3 approve(address,uint256) 0xCf7Ed3AccA5a467e9e704C703E8D87F634fB0Fc9 0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff --rpc-url http://127.0.0.1:18545 --private-key <key> --json",
+      "key_index": 4,
+      "gasUsed": 44575,
+      "block": 23,
+      "tx": "0x1d7b1d6204e7f4a928e5d96a41fe4c55a3b3f2dfda316da89c7eac29538e6bb6"
+    },
+    {
+      "who": "0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65",
+      "what": "WatcherRegistry.deposit",
+      "ok": true,
+      "ms": 19,
+      "cmd": "cast send 0xCf7Ed3AccA5a467e9e704C703E8D87F634fB0Fc9 deposit(uint256) 1000 --rpc-url http://127.0.0.1:18545 --private-key <key> --json",
+      "key_index": 4,
+      "gasUsed": 1192111,
+      "block": 24,
+      "tx": "0x453fad37cb5ec25b9110e1cac255a36bf3d6962c3df10ab2582ed90e13f4b18d"
+    },
+    {
+      "who": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+      "what": "TestToken.mint",
+      "ok": true,
+      "ms": 19,
+      "cmd": "cast send 0x5FbDB2315678afecb367f032d93F642f64180aa3 mint(address,uint256) 0x9965507D1a55bcC2695C58ba16FB37d819B0A4dc 1000 --rpc-url http://127.0.0.1:18545 --private-key <key> --json",
+      "key_index": 5,
+      "gasUsed": 44223,
+      "block": 25,
+      "tx": "0xf43e30114ea66d7f84e60fa9512bea665c5e003d05011b3eaa8360937a6b561b"
+    },
+    {
+      "who": "0x9965507D1a55bcC2695C58ba16FB37d819B0A4dc",
+      "what": "TestToken.approve(WatcherRegistry,max)",
+      "ok": true,
+      "ms": 18,
+      "cmd": "cast send 0x5FbDB2315678afecb367f032d93F642f64180aa3 approve(address,uint256) 0xCf7Ed3AccA5a467e9e704C703E8D87F634fB0Fc9 0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff --rpc-url http://127.0.0.1:18545 --private-key <key> --json",
+      "key_index": 5,
+      "gasUsed": 44575,
+      "block": 26,
+      "tx": "0x1d342ff8e287ac3e6212eb0b8c3f3dacc444b5430c9eb707777a22237c0701a0"
+    },
+    {
+      "who": "0x9965507D1a55bcC2695C58ba16FB37d819B0A4dc",
+      "what": "WatcherRegistry.deposit",
+      "ok": true,
+      "ms": 22,
+      "cmd": "cast send 0xCf7Ed3AccA5a467e9e704C703E8D87F634fB0Fc9 deposit(uint256) 1000 --rpc-url http://127.0.0.1:18545 --private-key <key> --json",
+      "key_index": 5,
+      "gasUsed": 1244536,
+      "block": 27,
+      "tx": "0x03cd6235264083c67a65984ff104231c58a23d00025aa1dc9db463e2a479b095"
+    },
+    {
+      "who": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+      "what": "TestToken.mint",
+      "ok": true,
+      "ms": 17,
+      "cmd": "cast send 0x5FbDB2315678afecb367f032d93F642f64180aa3 mint(address,uint256) 0x976EA74026E726554dB657fA54763abd0C3a0aa9 1000 --rpc-url http://127.0.0.1:18545 --private-key <key> --json",
+      "key_index": 6,
+      "gasUsed": 44223,
+      "block": 28,
+      "tx": "0x686336c69af55b0e82d075649298cfad4ac5a31e59de22834d685d247c239dda"
+    },
+    {
+      "who": "0x976EA74026E726554dB657fA54763abd0C3a0aa9",
+      "what": "TestToken.approve(WatcherRegistry,max)",
+      "ok": true,
+      "ms": 17,
+      "cmd": "cast send 0x5FbDB2315678afecb367f032d93F642f64180aa3 approve(address,uint256) 0xCf7Ed3AccA5a467e9e704C703E8D87F634fB0Fc9 0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff --rpc-url http://127.0.0.1:18545 --private-key <key> --json",
+      "key_index": 6,
+      "gasUsed": 44575,
+      "block": 29,
+      "tx": "0xd0550d3fa03f6664b32bc325389357004d55c241d262601cc62e1aeb0878a5a8"
+    },
+    {
+      "who": "0x976EA74026E726554dB657fA54763abd0C3a0aa9",
+      "what": "WatcherRegistry.deposit",
+      "ok": true,
+      "ms": 22,
+      "cmd": "cast send 0xCf7Ed3AccA5a467e9e704C703E8D87F634fB0Fc9 deposit(uint256) 1000 --rpc-url http://127.0.0.1:18545 --private-key <key> --json",
+      "key_index": 6,
+      "gasUsed": 1220111,
+      "block": 30,
+      "tx": "0x59b50c94b44cba1c2a05499a2e9c59088c78cdab6561c1b1fb45b670d5a93f1f"
+    },
+    {
+      "who": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+      "what": "TestToken.mint",
+      "ok": true,
+      "ms": 16,
+      "cmd": "cast send 0x5FbDB2315678afecb367f032d93F642f64180aa3 mint(address,uint256) 0x14dC79964da2C08b23698B3D3cc7Ca32193d9955 1000 --rpc-url http://127.0.0.1:18545 --private-key <key> --json",
+      "key_index": 7,
+      "gasUsed": 44223,
+      "block": 31,
+      "tx": "0x3e3731bf6ad952388a4db173fffcc3d2f7ada7a571eb1f70efb204b0281d3deb"
+    },
+    {
+      "who": "0x14dC79964da2C08b23698B3D3cc7Ca32193d9955",
+      "what": "TestToken.approve(WatcherRegistry,max)",
+      "ok": true,
+      "ms": 15,
+      "cmd": "cast send 0x5FbDB2315678afecb367f032d93F642f64180aa3 approve(address,uint256) 0xCf7Ed3AccA5a467e9e704C703E8D87F634fB0Fc9 0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff --rpc-url http://127.0.0.1:18545 --private-key <key> --json",
+      "key_index": 7,
+      "gasUsed": 44575,
+      "block": 32,
+      "tx": "0xb6db42155218db4a08c72e7c6221de5412a080fc9e5be8222332b12cec375605"
+    },
+    {
+      "who": "0x14dC79964da2C08b23698B3D3cc7Ca32193d9955",
+      "what": "WatcherRegistry.deposit",
+      "ok": true,
+      "ms": 19,
+      "cmd": "cast send 0xCf7Ed3AccA5a467e9e704C703E8D87F634fB0Fc9 deposit(uint256) 1000 --rpc-url http://127.0.0.1:18545 --private-key <key> --json",
+      "key_index": 7,
+      "gasUsed": 1242647,
+      "block": 33,
+      "tx": "0x21507c909889e0ddea298f8017483a78bd59275e6a721ca0bc5a4d55378dcf73"
+    },
+    {
+      "who": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+      "what": "TestToken.mint",
+      "ok": true,
+      "ms": 16,
+      "cmd": "cast send 0x5FbDB2315678afecb367f032d93F642f64180aa3 mint(address,uint256) 0x23618e81E3f5cdF7f54C3d65f7FBc0aBf5B21E8f 1000 --rpc-url http://127.0.0.1:18545 --private-key <key> --json",
+      "key_index": 8,
+      "gasUsed": 44223,
+      "block": 34,
+      "tx": "0x24c36fcae551024ef81cab35283bcce84ec2b2b95b24c50ecf9c1fb383e7d663"
+    },
+    {
+      "who": "0x23618e81E3f5cdF7f54C3d65f7FBc0aBf5B21E8f",
+      "what": "TestToken.approve(WatcherRegistry,max)",
+      "ok": true,
+      "ms": 15,
+      "cmd": "cast send 0x5FbDB2315678afecb367f032d93F642f64180aa3 approve(address,uint256) 0xCf7Ed3AccA5a467e9e704C703E8D87F634fB0Fc9 0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff --rpc-url http://127.0.0.1:18545 --private-key <key> --json",
+      "key_index": 8,
+      "gasUsed": 44575,
+      "block": 35,
+      "tx": "0x53e80e21f0a6290e38dab3cedd3b1bd5aeb67c1ea6f9d9921628525b113e31c6"
+    },
+    {
+      "who": "0x23618e81E3f5cdF7f54C3d65f7FBc0aBf5B21E8f",
+      "what": "WatcherRegistry.deposit",
+      "ok": true,
+      "ms": 20,
+      "cmd": "cast send 0xCf7Ed3AccA5a467e9e704C703E8D87F634fB0Fc9 deposit(uint256) 1000 --rpc-url http://127.0.0.1:18545 --private-key <key> --json",
+      "key_index": 8,
+      "gasUsed": 1232904,
+      "block": 36,
+      "tx": "0xbae81814d3f79fefdf9f87b3cf563ca34e5500e985dbe26b527abf5c8c1dcc8b"
+    },
+    {
+      "who": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+      "what": "WatcherRegistry.requestUnbond",
+      "ok": true,
+      "ms": 20,
+      "cmd": "cast send 0xCf7Ed3AccA5a467e9e704C703E8D87F634fB0Fc9 requestUnbond(uint256) 1000 --rpc-url http://127.0.0.1:18545 --private-key <key> --json",
+      "key_index": 1,
+      "gasUsed": 1067707,
+      "block": 37,
+      "tx": "0xcf3e6d0b1be9c1c3c3ce3fe9e4cd81817736dd01c0de755e7822ced053e6d205"
+    },
+    {
+      "who": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+      "what": "WatcherRegistry.withdraw",
+      "ok": true,
+      "ms": 20,
+      "cmd": "cast send 0xCf7Ed3AccA5a467e9e704C703E8D87F634fB0Fc9 withdraw() --rpc-url http://127.0.0.1:18545 --private-key <key> --json",
+      "key_index": 1,
+      "gasUsed": 168632,
+      "block": 39,
+      "tx": "0x5f431882f907174a93e60ede432dd47b0ae4afe088d1a23e504a48a849a9a46d"
+    },
+    {
+      "who": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+      "what": "TestToken.mint",
+      "ok": true,
+      "ms": 18,
+      "cmd": "cast send 0x5FbDB2315678afecb367f032d93F642f64180aa3 mint(address,uint256) 0xa0Ee7A142d267C1f36714E4a8F75612F20a79720 1000 --rpc-url http://127.0.0.1:18545 --private-key <key> --json",
+      "key_index": 9,
+      "gasUsed": 44223,
+      "block": 40,
+      "tx": "0xaabd3628986993791cd10b81e6f435853b1e23837ec852d75bcbf5ecf9dcb2c3"
+    },
+    {
+      "who": "0xa0Ee7A142d267C1f36714E4a8F75612F20a79720",
+      "what": "TestToken.approve(WatcherRegistry,max)",
+      "ok": true,
+      "ms": 16,
+      "cmd": "cast send 0x5FbDB2315678afecb367f032d93F642f64180aa3 approve(address,uint256) 0xCf7Ed3AccA5a467e9e704C703E8D87F634fB0Fc9 0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff --rpc-url http://127.0.0.1:18545 --private-key <key> --json",
+      "key_index": 9,
+      "gasUsed": 44575,
+      "block": 41,
+      "tx": "0x4f10117315601d785bbe3ce8f5c0723b1bbf5e3af461527fd8b72876abe7efe9"
+    },
+    {
+      "who": "0xa0Ee7A142d267C1f36714E4a8F75612F20a79720",
+      "what": "WatcherRegistry.deposit",
+      "ok": true,
+      "ms": 23,
+      "cmd": "cast send 0xCf7Ed3AccA5a467e9e704C703E8D87F634fB0Fc9 deposit(uint256) 1000 --rpc-url http://127.0.0.1:18545 --private-key <key> --json",
+      "key_index": 9,
+      "gasUsed": 1200113,
+      "block": 42,
+      "tx": "0xf9c79c0094f50dda43d02970743dbc44d8d6ce0f0924ade9a422f2ea2dd41163"
+    },
+    {
+      "who": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+      "what": "TestToken.mint(requester escrow)",
+      "ok": true,
+      "ms": 15,
+      "cmd": "cast send 0x5FbDB2315678afecb367f032d93F642f64180aa3 mint(address,uint256) 0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266 10000 --rpc-url http://127.0.0.1:18545 --private-key <key> --json",
+      "gasUsed": 44223,
+      "block": 43,
+      "tx": "0xe3bd6ee3eba796174f7aea130285bb7b97586130e9809c96ed3d13198258ca2d"
+    },
+    {
+      "who": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+      "what": "TestToken.approve(hub,max)",
+      "ok": true,
+      "ms": 15,
+      "cmd": "cast send 0x5FbDB2315678afecb367f032d93F642f64180aa3 approve(address,uint256) 0xa513E6E4b8f2a923D98304ec87F64353C4D5C853 0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff --rpc-url http://127.0.0.1:18545 --private-key <key> --json",
+      "gasUsed": 44575,
+      "block": 44,
+      "tx": "0x0666e5b142d9f63c8707dc9cd29ce670f9cac06f64945983a1f156a60c2c0005"
+    },
+    {
+      "who": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+      "what": "InferenceHub.request(tier 3)",
+      "ok": true,
+      "ms": 18,
+      "cmd": "cast send 0xa513E6E4b8f2a923D98304ec87F64353C4D5C853 0x6b53c8f9d99b155eeaa6ab1206635dbf4456acdb9359e90c3a8c413cbdaa28e5731fb2940000000000000000000000000000000000000000000000000000000000000003000000000000000000000000000000000000000000000000000000000000000100000000000000000000000000000000000000000000000000000000000000005732f54d5dea1a2a3a062418edd04a427c227af9363e9ee5462b9b0eb4eb84f7abf854f3faf5601d179e72d6c4e31a1977cc2e44d945cc6a03089373b73ba21635c171566b555e2bcb13dca6657bd8b3e93cfdd0d38abd8e8033856b74afa1898e5fb4e18a479ca77a901116034e3e2d7979fb3835aa63c059fe562f1dc95fe100000000000000000000000000000000000000000000000000000000000003e8000000000000000000000000000000000000000000000000000000000000000a000000000000000000000000000000000000000000000000000000006b19fbb00000000000000000000000000000000000000000000000000000000000001c20000000000000000000000000000000000000000000000000000000000000000100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 --rpc-url http://127.0.0.1:18545 --private-key <key> --json",
+      "gasUsed": 362914,
+      "block": 45,
+      "tx": "0xfd237befde15633a712aa6ec5e98dabc128563e697e55dbff3aef00f1bee466a"
+    },
+    {
+      "who": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+      "what": "WatcherRegistry.draw",
+      "ok": false,
+      "ms": 48,
+      "cmd": "cast send 0xCf7Ed3AccA5a467e9e704C703E8D87F634fB0Fc9 draw(bytes32,bytes) 0x91b6457a34ab71069c358efbd259d61ee8fa6d9b4b74279f624b15260810bccb 0x --rpc-url http://127.0.0.1:18545 --private-key <key> --json",
+      "error": "Error: Failed to estimate gas: server returned an error response: error code 3: execution reverted: custom error 0x33e013a3: 91b6457a34ab71069c358efbd259d61ee8fa6d9b4b74279f624b15260810bccb, data: \"0x33e013a391b6457a34ab71069c358efbd259d61ee8fa6d9b4b74279f624b15260810bccb\": UnknownWatch(0x91b6457a34ab71069c358efbd259d61ee8fa6d9b4b74279f624b15260810bccb)"
+    },
+    {
+      "who": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+      "what": "WatcherRegistry.open (from an EOA)",
+      "ok": false,
+      "ms": 20,
+      "cmd": "cast send 0xCf7Ed3AccA5a467e9e704C703E8D87F634fB0Fc9 open(bytes32,uint64,uint64,uint64,uint64,uint256,uint32,uint8,address) 0x91b6457a34ab71069c358efbd259d61ee8fa6d9b4b74279f624b15260810bccb 42 44 3642 162 60 1 1 0x70997970C51812dc3A010C7d01b50e0d17dc79C8 --rpc-url http://127.0.0.1:18545 --private-key <key> --json",
+      "error": "Error: Failed to estimate gas: server returned an error response: error code 3: execution reverted: custom error 0xb4a46e64: 00000000000000000000000070997970c51812dc3a010c7d01b50e0d17dc79c8, data: \"0xb4a46e6400000000000000000000000070997970c51812dc3a010c7d01b50e0d17dc79c8\": NotDisputes(0x70997970C51812dc3A010C7d01b50e0d17dc79C8)"
+    }
+  ],
+  "joins": [
+    {
+      "key_index": 1,
+      "address": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+      "tx": "0xc87fed42f0b085e1c9ab994fa1fc5a10a5ca25565e98581d092fe8b22ff5919c",
+      "gasUsed": 1443491,
+      "block": 15,
+      "ms": 24,
+      "slot": 1,
+      "occupant": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+      "freeSlotCount": 0
+    },
+    {
+      "key_index": 2,
+      "address": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+      "tx": "0xa4940c9e8ed8b4938e67f66e2009521d4eeb9cb6b15110f862ec809d75372206",
+      "gasUsed": 1179318,
+      "block": 18,
+      "ms": 20,
+      "slot": 2,
+      "occupant": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+      "freeSlotCount": 0
+    },
+    {
+      "key_index": 3,
+      "address": "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+      "tx": "0xf3eddccbfd777cfa5e574e85885639a8ca3c2c5ff093481ca40ac768c18abb9f",
+      "gasUsed": 1201854,
+      "block": 21,
+      "ms": 19,
+      "slot": 3,
+      "occupant": "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+      "freeSlotCount": 0
+    },
+    {
+      "key_index": 4,
+      "address": "0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65",
+      "tx": "0x453fad37cb5ec25b9110e1cac255a36bf3d6962c3df10ab2582ed90e13f4b18d",
+      "gasUsed": 1192111,
+      "block": 24,
+      "ms": 19,
+      "slot": 4,
+      "occupant": "0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65",
+      "freeSlotCount": 0
+    },
+    {
+      "key_index": 5,
+      "address": "0x9965507D1a55bcC2695C58ba16FB37d819B0A4dc",
+      "tx": "0x03cd6235264083c67a65984ff104231c58a23d00025aa1dc9db463e2a479b095",
+      "gasUsed": 1244536,
+      "block": 27,
+      "ms": 22,
+      "slot": 5,
+      "occupant": "0x9965507D1a55bcC2695C58ba16FB37d819B0A4dc",
+      "freeSlotCount": 0
+    },
+    {
+      "key_index": 6,
+      "address": "0x976EA74026E726554dB657fA54763abd0C3a0aa9",
+      "tx": "0x59b50c94b44cba1c2a05499a2e9c59088c78cdab6561c1b1fb45b670d5a93f1f",
+      "gasUsed": 1220111,
+      "block": 30,
+      "ms": 22,
+      "slot": 6,
+      "occupant": "0x976EA74026E726554dB657fA54763abd0C3a0aa9",
+      "freeSlotCount": 0
+    },
+    {
+      "key_index": 7,
+      "address": "0x14dC79964da2C08b23698B3D3cc7Ca32193d9955",
+      "tx": "0x21507c909889e0ddea298f8017483a78bd59275e6a721ca0bc5a4d55378dcf73",
+      "gasUsed": 1242647,
+      "block": 33,
+      "ms": 19,
+      "slot": 7,
+      "occupant": "0x14dC79964da2C08b23698B3D3cc7Ca32193d9955",
+      "freeSlotCount": 0
+    },
+    {
+      "key_index": 8,
+      "address": "0x23618e81E3f5cdF7f54C3d65f7FBc0aBf5B21E8f",
+      "tx": "0xbae81814d3f79fefdf9f87b3cf563ca34e5500e985dbe26b527abf5c8c1dcc8b",
+      "gasUsed": 1232904,
+      "block": 36,
+      "ms": 20,
+      "slot": 8,
+      "occupant": "0x23618e81E3f5cdF7f54C3d65f7FBc0aBf5B21E8f",
+      "freeSlotCount": 0
+    },
+    {
+      "key_index": 9,
+      "address": "0xa0Ee7A142d267C1f36714E4a8F75612F20a79720",
+      "tx": "0xf9c79c0094f50dda43d02970743dbc44d8d6ce0f0924ade9a422f2ea2dd41163",
+      "gasUsed": 1200113,
+      "block": 42,
+      "ms": 23,
+      "slot": 1,
+      "occupant": "0xa0Ee7A142d267C1f36714E4a8F75612F20a79720",
+      "freeSlotCount": 0
+    }
+  ],
+  "free_slot_counts": {
+    "per_join": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "pre_handover": 0,
+    "after_withdraw": 1,
+    "after_new_join": 0
+  },
+  "handover": {
+    "key_index": 1,
+    "address": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+    "slot": 1,
+    "pending": 1000,
+    "readyAt": 1796778543,
+    "warp_seconds": 604801,
+    "evm_increaseTime": "604801",
+    "evm_mine": "\"0x0\"",
+    "occupant_after_withdraw": "0x0000000000000000000000000000000000000000",
+    "bondOf_after_withdraw": 0,
+    "new_key_index": 9,
+    "new_address": "0xa0Ee7A142d267C1f36714E4a8F75612F20a79720",
+    "new_slot": 1,
+    "occupant_after_new_join": "0xa0Ee7A142d267C1f36714E4a8F75612F20a79720",
+    "freeSlotCount_after_new_join": 0
+  },
+  "block_deltas": {
+    "join_blocks": [
+      15,
+      18,
+      21,
+      24,
+      27,
+      30,
+      33,
+      36,
+      42
+    ],
+    "consecutive": [
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      6
+    ]
+  },
+  "open_draw": {
+    "request_ok": true,
+    "requestId": "0x91b6457a34ab71069c358efbd259d61ee8fa6d9b4b74279f624b15260810bccb",
+    "request": {
+      "tx": "0xfd237befde15633a712aa6ec5e98dabc128563e697e55dbff3aef00f1bee466a",
+      "gasUsed": 362914,
+      "block": 45,
+      "ms": 18
+    },
+    "draw_ok": false,
+    "watch_open_ok": false
+  },
+  "blocked": [
+    {
+      "what": "WatcherRegistry.draw",
+      "revert": "Error: Failed to estimate gas: server returned an error response: error code 3: execution reverted: custom error 0x33e013a3: 91b6457a34ab71069c358efbd259d61ee8fa6d9b4b74279f624b15260810bccb, data: \"0x33e013a391b6457a34ab71069c358efbd259d61ee8fa6d9b4b74279f624b15260810bccb\": UnknownWatch(0x91b6457a34ab71069c358efbd259d61ee8fa6d9b4b74279f624b15260810bccb)",
+      "error": "UnknownWatch",
+      "revert_site": "src/WatcherRegistry.sol:246"
+    },
+    {
+      "what": "WatcherRegistry.open (onlyDisputes)",
+      "revert": "Error: Failed to estimate gas: server returned an error response: error code 3: execution reverted: custom error 0xb4a46e64: 00000000000000000000000070997970c51812dc3a010c7d01b50e0d17dc79c8, data: \"0xb4a46e6400000000000000000000000070997970c51812dc3a010c7d01b50e0d17dc79c8\": NotDisputes(0x70997970C51812dc3A010C7d01b50e0d17dc79C8)",
+      "error": "NotDisputes",
+      "revert_site": "src/WatcherRegistry.sol:236"
+    }
+  ],
+  "files_sha256": {
+    "bench/live_join.py": "70fd4cb6a1982880088d5125dbef24be35ecf9c3e2d179d1a1676427c8d9b795",
+    "src/WatcherRegistry.sol": "b076afb723f0bba833c2019a3a074be9f9ab3b36783a31e5282dd75e401154a8",
+    "src/InferenceHub.sol": "3ea0f072a0f56cf8349d5f314beb80a54b4c9cb289135dbdfb65d6fe6988bbe3",
+    "src/ReceiptDispute.sol": "10105e1bb982e422a04da8587401821cb2108d4049b4d41791f5d77fc7eb1612",
+    "src/AttesterBond.sol": "dc8c029953d9223e0da3d7bf5dc75d7cc8f0bedcb2a420ea6a6d0c4f0856992d",
+    "test/Base.sol": "454d10be6e9f3946b199651522a9100154b3248c2065ee905c4a8eba4f23c0ea",
+    "test/T3.t.sol": "db7f7e99d051b0800a3388d58638c88fb69a4397f9cad13bb27685b8d3b087f5"
+  },
+  "elapsed_ms": 6019,
+  "VERDICT": "PROVED on a live anvil chain (chain id 31337, deploy block 12, last block 42): 8 fresh keys joined the real WatcherRegistry by permissionless deposit (mint+approve+deposit; deposit gas 1179318 wei min at block 18, 1443491 max at block 15); a full handover (key1 requestUnbond(1000), readyAt 1796778543, evm_increaseTime +604801 s + evm_mine, withdraw) freed slot 1 (occupant 0x70997970C51812dc3A010C7d01b50e0d17dc79C8 -> 0x0, bondOf=0, freeSlotCount 0 -> 1) and a 9th fresh key's deposit reused that same slot (slotAt(key9)=1, occupantAt(1)=key9, freeSlotCount back to 0); InferenceHub.request(tier 3) succeeded in block 45 (requestId 0x91b6457a34ab71069c358efbd259d61ee8fa6d9b4b74279f624b15260810bccb); WatcherRegistry.draw reverted UnknownWatch at src/WatcherRegistry.sol:246. NOT proved: no receipt was settled (no CRE forwarder/signer quorum), so ReceiptDispute never opened a watch, no watcher seat was drawn, no tier-3 claim opened or played, no finality, no slashing, and nothing about a multi-node devnet; wall ms are cast subprocess round trips including process startup, not block times."
+}

@@ -1,0 +1,36 @@
+{
+ "inputs": 2000,
+ "sha256": {
+  "model-int.json": "fd6deb6a82f594a68ed659e8b7ec9ce5638322160a4cfd83d7ec84b0ba871e35",
+  "test-set.json": "05006a896d48f408679561f3795a43cfb998d386e3a45afa70a0ea2d6a11c213",
+  "A int-outputs-test.json": "665838f53c253cef89efc979ae686865d5822d8d4ea02b3d0f9ae535df2e831d",
+  "B outputs-test.json": "e448dc6f24df16c170a3b32968e9977312668c40feecde7d33b128e799e0dd16"
+ },
+ "sha256_code": {
+  "tiny/qvm/compile_tiny.py": "8d83b8d622b9cfd48d43c53060f02c5e85ec0c111675bce13224e8e9b54d4cad",
+  "tiny/rangerec/check_range_record.py": "613e0923b354011b689fe58888e908b3dda6ae24f451f7836f29cd1220c22a9f"
+ },
+ "agree": {
+  "A=B.run": 2000,
+  "A=B.oracle": 2000,
+  "B.run=B.oracle": 2000
+ },
+ "first_differences": {
+  "A=B.run": [],
+  "A=B.oracle": [],
+  "B.run=B.oracle": []
+ },
+ "traps": {
+  "A": 0,
+  "B.run": 0,
+  "B.oracle": 0
+ },
+ "accuracy": {
+  "A": 2000,
+  "B.run": 2000,
+  "B.oracle": 2000
+ },
+ "image_words": 7582,
+ "range_reader_messages": [],
+ "b_outputs_file": "qvm/outputs-test.json"
+}

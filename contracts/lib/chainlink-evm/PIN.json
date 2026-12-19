@@ -1,0 +1,20 @@
+{
+ "commit": "b6427ea1f4847d640abdf24dbd6c6f01d7799d59",
+ "source": "raw.githubusercontent.com/smartcontractkit/chainlink-evm",
+ "files": {
+  "contracts/cre/src/v1/KeystoneForwarder.sol": "edae1208bfe3f3f311382e05470e8954067324ff7bfdcee7772f2e8d20e0542c",
+  "contracts/cre/src/v1/interfaces/IReceiver.sol": "2ad67e825e7c682f7a01d0c890385b4ab5a5e58083c0aa89798744746664cf35",
+  "contracts/cre/src/v1/interfaces/IRouter.sol": "869b20c5518fc3c7345ea22143c69949b72d5fdf3cf477684f842e8b35f32ba4",
+  "contracts/src/v0.8/shared/access/OwnerIsCreator.sol": "b8359aeff7701b6a7457e81f1c24e6f6a2dffcf7c399c85f9146cf3dd174e75c",
+  "contracts/src/v0.8/shared/interfaces/ITypeAndVersion.sol": "0ce58a47faac1ffa3891ac84f86dcc7d0c524e885f52d6984e2fc5c406b467f1",
+  "contracts/src/v0.8/shared/access/ConfirmedOwner.sol": "0ee82c5fd2b3bd8914f51ea5e04cc10e2c9ba5ad25800bfe071f3e236f57f0da",
+  "contracts/src/v0.8/shared/access/ConfirmedOwnerWithProposal.sol": "b5f02ce053e1c9566a9caed8c87eb915168f030864b7ea398e2fae1565ae324e",
+  "contracts/src/v0.8/shared/interfaces/IOwnable.sol": "8393df1c8bbc27e94957c9d088f59d281f4091ad1b414de29b62b1e38028135d"
+ },
+ "external_imports": [
+  "@chainlink/contracts/src/v0.8/shared/access/OwnerIsCreator.sol",
+  "@chainlink/contracts/src/v0.8/shared/interfaces/ITypeAndVersion.sol",
+  "@openzeppelin/contracts@4.8.3/utils/introspection/ERC165Checker.sol",
+  "@openzeppelin/contracts@5.0.2/utils/introspection/IERC165.sol"
+ ]
+}

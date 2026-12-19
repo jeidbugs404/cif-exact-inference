@@ -1,0 +1,11 @@
+trained acceptance: 2000 sequences
+compile_small.py ded1ee1469f39915edcbf3e60a903ef357964b759c98f3009eed8e10bd3b8d09
+model-int.json 6984779313c51d99d849684d3d7a7078645f1380cfa491d20e40401497c0709e
+int-outputs-test.json 9949f5367507cdd8a03c6ad29f8b4c7b13d3753014e44f29ceda68fbdc37485b
+steps 101619 image words 105334
+sequences 2000
+program != int-outputs-test oracle: 0 first: []
+program != spec_oracle: 0
+spec_oracle != int-outputs-test oracle: 0
+distinct step counts: [101619]
+VERDICT: PASS

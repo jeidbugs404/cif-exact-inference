@@ -1,0 +1,307 @@
+{
+  "generated_utc": "2026-12-16T20:33:11Z",
+  "source_tree": "r73-next-edition-20261212/work",
+  "note": "Every release file that also exists in the frozen W tree is byte-identical except for the entries below. Each entry was verified against the stated transformation; README.md was replaced rather than transformed. Files with no W counterpart are listed separately. Test-generated out/, cache/ and target/ directories are excluded.",
+  "entries": [
+    {
+      "file": "VERIFICATION.md",
+      "original_sha256": "4f08b72f6b1ce874061e0b446a2f09d4721b55e16112732d32df8b28f549fac1",
+      "released_sha256": "1208e5b9ab8057644353a177eb5baf909959b27babf7055e7e98fe6812f948be",
+      "original_bytes": 392569,
+      "released_bytes": 392681,
+      "change": "Replaced lab hostnames and the lane-specific reviewer name with generic accelerator/reviewer descriptions; review evidence and findings unchanged.",
+      "transformation_verified": true
+    },
+    {
+      "file": "contracts/TEST-RECEIPT-r16.json",
+      "original_sha256": "6818869865cc6d6f5eac92aa67519b3006348d11fd9eba78c864149dd3f6fc6e",
+      "released_sha256": "9e899fc6ead51bdda953d1389d988c1b9e8bce9a5d8d34f0ebae8c8de1a5ff6a",
+      "original_bytes": 6732,
+      "released_bytes": 6707,
+      "change": "Replaced the absolute forge binary path with `forge`; recorded binary sha256 and test results unchanged.",
+      "transformation_verified": true
+    },
+    {
+      "file": "contracts/TEST-RECEIPT-r17.json",
+      "original_sha256": "285f07da3327c032e2de83725066db30baeaf2f5deba32d0e0d86fbe210ad520",
+      "released_sha256": "43e2a56d163148396b34ffe16c46e7f05bcdbfcafddb9cfdb921d08c985665e0",
+      "original_bytes": 7775,
+      "released_bytes": 7750,
+      "change": "Replaced the absolute forge binary path with `forge`; recorded binary sha256 and test results unchanged.",
+      "transformation_verified": true
+    },
+    {
+      "file": "contracts/TEST-RECEIPT-r18.json",
+      "original_sha256": "add427bd51d18a33f034968742d190bf34e7bcead84898a9ea71684e7b42620a",
+      "released_sha256": "af6529a2e7914fc09cd0563e7353dac71d84d0fee6c4b67f8a1156d3a5f70c2c",
+      "original_bytes": 8378,
+      "released_bytes": 8353,
+      "change": "Replaced the absolute forge binary path with `forge`; recorded binary sha256 and test results unchanged.",
+      "transformation_verified": true
+    },
+    {
+      "file": "contracts/TEST-RECEIPT-r19.json",
+      "original_sha256": "952cf8001e183d523346b8f649808713d40bae3d5c55a0073fc5fa8fff3337e7",
+      "released_sha256": "2eea659817c1ca9aa4b5cd888e0b6b977c7b0753d9d8862e779e71305a3d6bc7",
+      "original_bytes": 9971,
+      "released_bytes": 9946,
+      "change": "Replaced the absolute forge binary path with `forge`; recorded binary sha256 and test results unchanged.",
+      "transformation_verified": true
+    },
+    {
+      "file": "contracts/TEST-RECEIPT.json",
+      "original_sha256": "5a2a710a3ffd6e31a6ccde7f7ceba38fe606b9ad2387e0ec552ed246ad7e4998",
+      "released_sha256": "feefece499e65b32cd1b1d9aa730e2207ad0f2143266818d09a8c836127a74c5",
+      "original_bytes": 16583,
+      "released_bytes": 16558,
+      "change": "Replaced the absolute forge binary path with `forge`; recorded binary sha256 and test results unchanged.",
+      "transformation_verified": true
+    },
+    {
+      "file": "contracts/record_tests.py",
+      "original_sha256": "31b748bb495d7fffb85d8547d879a7bf8b90bd555d2e1c05c1fcbf0a39491e19",
+      "released_sha256": "b24aac51a235184598f28e7fcc72798b6e1815f044c28857055b49e0b2f651cc",
+      "original_bytes": 2808,
+      "released_bytes": 2783,
+      "change": "Replaced the absolute default forge binary path with `forge`.",
+      "transformation_verified": true
+    },
+    {
+      "file": "mutation/RECEIPT-indep-v22series.json",
+      "original_sha256": "ceb3e1a8be24978ac4d1c797e43b2751991064433dffc8b804ad0cc57a21401f",
+      "released_sha256": "917d2ab3bee1caad6ed2878cb0a56687d626085e06a6991acfe79584f0687069",
+      "original_bytes": 206588,
+      "released_bytes": 206554,
+      "change": "Replaced the host-specific tree path with `v22/indep6`; claim pin retained and recorded in EVIDENCE-MANIFEST.json.",
+      "transformation_verified": true
+    },
+    {
+      "file": "qvm/gen_arith_corners.py",
+      "original_sha256": "5aa640753dee49765d77d68031a66b0ed6ceca3001a7f89e5be0ff949fbf8896",
+      "released_sha256": "ff4f20003e55b7759fca00d2acb72aa9d88693de9e7025e080ac21ae8bb84a7d",
+      "original_bytes": 4443,
+      "released_bytes": 4474,
+      "change": "Added SPDX-License-Identifier: MIT header.",
+      "transformation_verified": true
+    },
+    {
+      "file": "qvm/gen_qvm_digit.py",
+      "original_sha256": "37b82a0d74a075e2f0fd93ea9cb2e80da3c1d281cca2079415b32877f6d3fc06",
+      "released_sha256": "8b3a54bccc30169fe8290fc0902dbb08f65e89dc0642a938be75421622670b57",
+      "original_bytes": 4090,
+      "released_bytes": 4121,
+      "change": "Added SPDX-License-Identifier: MIT header.",
+      "transformation_verified": true
+    },
+    {
+      "file": "qvm/gen_qvm_vectors.py",
+      "original_sha256": "27d807d24b7c03babd5f83a05155edcbe56abe364f55e6b9a2e383cfcf2ece0e",
+      "released_sha256": "f157925cac0fefa6e837efd92af3910b541ab2ca7b55af75ade64b6872bfaeb7",
+      "original_bytes": 24069,
+      "released_bytes": 24100,
+      "change": "Added SPDX-License-Identifier: MIT header.",
+      "transformation_verified": true
+    },
+    {
+      "file": "qvm/qvm.py",
+      "original_sha256": "172a51debf7ae88e9a1a7f0807275d3075b9a0993417667580a028fdbb7863fe",
+      "released_sha256": "004ba441e0f020df57acfae204c165a1610b424738bbcfb26b65505e3264a76d",
+      "original_bytes": 24213,
+      "released_bytes": 24244,
+      "change": "Added SPDX-License-Identifier: MIT header.",
+      "transformation_verified": true
+    },
+    {
+      "file": "qvm/qvm_mlp.py",
+      "original_sha256": "5900a718cea469c6d428173287f53311734da9f02f2e075f0d7cd993d0d1f129",
+      "released_sha256": "94a295fb2e016e0fd4215d9f473a084a7a42a7de5c2f2fab32d32f2c25c720fb",
+      "original_bytes": 15335,
+      "released_bytes": 15366,
+      "change": "Added SPDX-License-Identifier: MIT header.",
+      "transformation_verified": true
+    },
+    {
+      "file": "qvm/test_qvm.py",
+      "original_sha256": "41fd7bbaa76fd7ad41651f06327305d1546051a32dd5c443fb9e45f8ab1f84d8",
+      "released_sha256": "30b8e9f9e5a432f1f52faaf3c0a090e3d4bc4dd3cb0968881f5729c42521d387",
+      "original_bytes": 17646,
+      "released_bytes": 17677,
+      "change": "Added SPDX-License-Identifier: MIT header.",
+      "transformation_verified": true
+    },
+    {
+      "file": "qvm/train_optdigits.py",
+      "original_sha256": "5a9dd1076f248f81ebdfe6774f67ac101a118ffa688893911e6aa9030a3336e9",
+      "released_sha256": "976b8b90c39f9fe289c4ed788242a444b1142abcc080b8c4e491749c3df70cf0",
+      "original_bytes": 11754,
+      "released_bytes": 11758,
+      "change": "Added the SPDX header and made the training helper resolve data/vectors relative to the repository root.",
+      "transformation_verified": true
+    },
+    {
+      "file": "qvm1-rust/crate/Cargo.toml",
+      "original_sha256": "d3e644dff4e6032b117816453b6afb1db4fa047a738668c756e7b1d19194716f",
+      "released_sha256": "bf4867f1f15792e8844217c5441f7163bfcc346891c1da0b2cb98fd7db97c59d",
+      "original_bytes": 266,
+      "released_bytes": 282,
+      "change": "Added license = \"MIT\" to the crate manifest.",
+      "transformation_verified": true
+    },
+    {
+      "file": "qvm1-rust/crate/src/lib.rs",
+      "original_sha256": "a0aa19c34a28d6c860add53d6ba57469a6a0e575584fb1e4b91628b4b0febbaa",
+      "released_sha256": "9f13af32620fc98aabbce01b164b9881ec44728cf9b02ed86b85323743c01d40",
+      "original_bytes": 27017,
+      "released_bytes": 27049,
+      "change": "Added SPDX-License-Identifier: MIT header.",
+      "transformation_verified": true
+    },
+    {
+      "file": "qvm1-rust/crate/tests/vectors.rs",
+      "original_sha256": "66e7c51681a150335cf07a256f039553e69466ce628c5e64b6e2e26c0315286f",
+      "released_sha256": "65e84d19013fa691ca67cd8543890fea95364ecba0a4ebff4a7e6b7eafa30d3c",
+      "original_bytes": 15037,
+      "released_bytes": 15069,
+      "change": "Added SPDX-License-Identifier: MIT header.",
+      "transformation_verified": true
+    },
+    {
+      "file": "qvm2/INT-OPS-RESULTS.md",
+      "original_sha256": "19a294a0ba6a6800d668213c13bae02c9b6b018c1e5c377dbf46309e750aab8f",
+      "released_sha256": "b386dcc4abfb54f8671e8431b856e4429f7408fbc32358931c22d7bdeb1e3962",
+      "original_bytes": 18536,
+      "released_bytes": 18532,
+      "change": "Replaced an internal working directory with a portable description.",
+      "transformation_verified": true
+    },
+    {
+      "file": "qvm2/NOTES.md",
+      "original_sha256": "d5d81d56497cad7ef3029bf19fda87bffacfd0e33aeca7ccf4b87125aa16e2a5",
+      "released_sha256": "c2769f2f42add85b9ae8b2bc5537abbeb5b1c59123dd85a60fd28f14ab7d10d7",
+      "original_bytes": 10215,
+      "released_bytes": 10219,
+      "change": "Replaced the lab hostname with a generic CPU-host description; measurement text unchanged.",
+      "transformation_verified": true
+    },
+    {
+      "file": "qvm2/gen_qvm2_vectors.py",
+      "original_sha256": "1c13c3a882a87cd9961705c02aa72e37112d7594951dacf1d3d46227e0df45a4",
+      "released_sha256": "9b7d88d115a08a69dd224748d28bc05ca560a6e7c8ed3ef21179aadad6e0de2e",
+      "original_bytes": 28183,
+      "released_bytes": 28214,
+      "change": "Added SPDX-License-Identifier: MIT header.",
+      "transformation_verified": true
+    },
+    {
+      "file": "qvm2/qvm2.py",
+      "original_sha256": "2929189d539367f524752581df6842ecd5d998f238a649da05c458499d5b3999",
+      "released_sha256": "092dce3bb2cc32bad51ed8883363fa41f3c480225ab934a656eac712732684c3",
+      "original_bytes": 17118,
+      "released_bytes": 17149,
+      "change": "Added SPDX-License-Identifier: MIT header.",
+      "transformation_verified": true
+    },
+    {
+      "file": "qvm2/test_qvm2.py",
+      "original_sha256": "e80f7edecbe13d729d550916ba28c01dadfa49904ba44c3f7f15d5d8e33dd341",
+      "released_sha256": "cb331a8b3c48e387d3026f941c6f1e542f32b144630615fe996e99993e3ed4fe",
+      "original_bytes": 18543,
+      "released_bytes": 18574,
+      "change": "Added SPDX-License-Identifier: MIT header.",
+      "transformation_verified": true
+    },
+    {
+      "file": "ref/cif15.py",
+      "original_sha256": "208f429f900f4f34a531b573f691e6bef4a5a1f7769cb8632091ec0bad2aeee6",
+      "released_sha256": "7a292f87194e4cd8a1f50ecaef077dbe9cc12eae756a143036f922778a686fba",
+      "original_bytes": 19127,
+      "released_bytes": 19158,
+      "change": "Added SPDX-License-Identifier: MIT header.",
+      "transformation_verified": true
+    },
+    {
+      "file": "ref/gen_vectors.py",
+      "original_sha256": "b881bea083517899fb01bb049528812aaa93326200afb43031650c96ad4be934",
+      "released_sha256": "fae91b9c5f8b52c2d366ef94530cf264c24fd8072d9f14c6e4868496be2117cf",
+      "original_bytes": 8681,
+      "released_bytes": 8712,
+      "change": "Added SPDX-License-Identifier: MIT header.",
+      "transformation_verified": true
+    },
+    {
+      "file": "v20-evidence/s3b/RESULTS-S3b.md",
+      "original_sha256": "452b17d1fc007bbf5ed88bfe75aedc4852eeb475c3dd36d25615e9c57185f527",
+      "released_sha256": "181f409975bb49e35379a0fe5b8473cbd07cbf895f5c14251b33b7e375b8f532",
+      "original_bytes": 5805,
+      "released_bytes": 5809,
+      "change": "Replaced the lab hostname with a generic CPU-host description; measurement text unchanged.",
+      "transformation_verified": true
+    },
+    {
+      "file": "v20-evidence/s5a/RESULTS-S5a.md",
+      "original_sha256": "455b88f5077625bea83f5e378e48763361b0c6cb83026dcc54aa0c92fce2e535",
+      "released_sha256": "0fd724532bbcd50b09ab519f283ce63473b0a8734eac5d05e4056c9a7e5d76a4",
+      "original_bytes": 375349,
+      "released_bytes": 375322,
+      "change": "Replaced an internal build path with a placeholder; measurement text unchanged.",
+      "transformation_verified": true
+    }
+  ],
+  "replaced_files": [
+    {
+      "file": "README.md",
+      "original_sha256": "61219107788304f72f14de4f4cea1ff865e441cba0ee0257a0d5f9a616f29083",
+      "released_sha256": "1cfab23bda4d0515ed9fd8a4b6d242f888a374eb99c4d1fa8c70d48db68ecfa3",
+      "original_bytes": 20981,
+      "released_bytes": 4517,
+      "change": "Replaced the internal working README with the public release README; added separate role-scoped independent Python and Rust/Forge countersigns for the existing demo counts."
+    }
+  ],
+  "new_release_files": [
+    {
+      "file": ".gitignore",
+      "sha256": "8f07ab6cc87de3d92aa95827bb7bb71b3460b0b770f0e18b9172be4547f4c6f8",
+      "bytes": 115
+    },
+    {
+      "file": "CLAIMS.json",
+      "sha256": "ace2e0a20ca92095d213681294b03994857191d946a4bcf89e503166adae8baf",
+      "bytes": 186974
+    },
+    {
+      "file": "EVIDENCE-MANIFEST.json",
+      "sha256": "125cd00500bb3f531777c46799d9053d283a5b9f3cf664f0744b5a7b1811aebb",
+      "bytes": 260778
+    },
+    {
+      "file": "LICENSE",
+      "sha256": "29c74680c8393124c4f77a2bd743cc1e2d77f415e7cf67432c079c0f17691c2d",
+      "bytes": 1073
+    },
+    {
+      "file": "NOTICE",
+      "sha256": "97fbd27aa7fb01a911d0f361bfecfdea41c887fed2e135fef69709134928a821",
+      "bytes": 227
+    },
+    {
+      "file": "THIRD-PARTY-NOTICES.md",
+      "sha256": "2ad6b7ec2be878fb13a3fd63676e067e0a10e10d60b6c69a336b69b022acb3c4",
+      "bytes": 15629
+    },
+    {
+      "file": "paper/cif-v22-paper-r69.md",
+      "sha256": "8fd7afb9a054dbc9faef34a83b8cfdf6f963c03cb21ec5045d44174cd546c861",
+      "bytes": 271130
+    },
+    {
+      "file": "paper/cif-v22-paper-r69.pdf",
+      "sha256": "aff3a01926aff7bb77255e89943fa6227f62f8c4e7b0c6a61ff242bef174f64f",
+      "bytes": 373921
+    },
+    {
+      "file": "qvm1-rust/crate/Cargo.lock",
+      "sha256": "6ec626a825917c9c27e1ba0f4265f32f1d3ffbe9fae23220c2aefb8d19fd260f",
+      "bytes": 148
+    }
+  ]
+}

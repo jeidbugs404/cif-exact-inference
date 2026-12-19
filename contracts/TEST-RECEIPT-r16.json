@@ -1,0 +1,190 @@
+{
+  "command": "forge test --offline --json",
+  "forge": "forge Version: 1.5.1-stable",
+  "forge_binary": "forge",
+  "forge_binary_sha256": "53fdff34c3ed4d825a00a93f24b387a5891c634000d5611efbed24f77c14b0cc",
+  "recorded_at": "2026-11-07T02:17:46Z",
+  "suites": {
+    "BondTest": {
+      "file": "test/Bond.t.sol",
+      "tests": 13,
+      "passed": 13,
+      "failed": 0
+    },
+    "ConsumerTest": {
+      "file": "test/Consumer.t.sol",
+      "tests": 8,
+      "passed": 8,
+      "failed": 0
+    },
+    "DisputeTest": {
+      "file": "test/Dispute.t.sol",
+      "tests": 40,
+      "passed": 40,
+      "failed": 0
+    },
+    "HubTest": {
+      "file": "test/Hub.t.sol",
+      "tests": 52,
+      "passed": 52,
+      "failed": 0
+    },
+    "InvariantTest": {
+      "file": "test/Invariant.t.sol",
+      "tests": 3,
+      "passed": 3,
+      "failed": 0
+    },
+    "MerkleTest": {
+      "file": "test/Merkle.t.sol",
+      "tests": 5,
+      "passed": 5,
+      "failed": 0
+    },
+    "QvmTest": {
+      "file": "test/Qvm.t.sol",
+      "tests": 17,
+      "passed": 17,
+      "failed": 0
+    },
+    "Qvm2TraceSpecTest": {
+      "file": "test/Qvm2.t.sol",
+      "tests": 32,
+      "passed": 32,
+      "failed": 0
+    },
+    "Qvm2SmallMidT3Test": {
+      "file": "test/Qvm2Small.t.sol",
+      "tests": 3,
+      "passed": 3,
+      "failed": 0
+    },
+    "Qvm2SmallT3Test": {
+      "file": "test/Qvm2Small.t.sol",
+      "tests": 3,
+      "passed": 3,
+      "failed": 0
+    },
+    "Qvm2MidT3Test": {
+      "file": "test/Qvm2T3.t.sol",
+      "tests": 3,
+      "passed": 3,
+      "failed": 0
+    },
+    "Qvm2T3Test": {
+      "file": "test/Qvm2T3.t.sol",
+      "tests": 3,
+      "passed": 3,
+      "failed": 0
+    },
+    "Qvm2VectorsTest": {
+      "file": "test/Qvm2Vectors.t.sol",
+      "tests": 7,
+      "passed": 7,
+      "failed": 0
+    },
+    "QvmDigitT3Test": {
+      "file": "test/QvmT3.t.sol",
+      "tests": 4,
+      "passed": 4,
+      "failed": 0
+    },
+    "QvmT3Test": {
+      "file": "test/QvmT3.t.sol",
+      "tests": 4,
+      "passed": 4,
+      "failed": 0
+    },
+    "QvmVectorsTest": {
+      "file": "test/QvmVectors.t.sol",
+      "tests": 7,
+      "passed": 7,
+      "failed": 0
+    },
+    "RegistryTest": {
+      "file": "test/Registry.t.sol",
+      "tests": 54,
+      "passed": 54,
+      "failed": 0
+    },
+    "SlashTest": {
+      "file": "test/Slash.t.sol",
+      "tests": 9,
+      "passed": 9,
+      "failed": 0
+    },
+    "SmokeTest": {
+      "file": "test/Smoke.t.sol",
+      "tests": 3,
+      "passed": 3,
+      "failed": 0
+    },
+    "T3ShareRateTest": {
+      "file": "test/T3.t.sol",
+      "tests": 1,
+      "passed": 1,
+      "failed": 0
+    },
+    "T3Test": {
+      "file": "test/T3.t.sol",
+      "tests": 41,
+      "passed": 41,
+      "failed": 0
+    },
+    "T3TokenTest": {
+      "file": "test/T3.t.sol",
+      "tests": 10,
+      "passed": 10,
+      "failed": 0
+    },
+    "VectorsTest": {
+      "file": "test/Vectors.t.sol",
+      "tests": 11,
+      "passed": 11,
+      "failed": 0
+    }
+  },
+  "suite_count": 23,
+  "tests_total": 333,
+  "tests_passed": 333,
+  "sources_sha256": {
+    "src/AnchorSetRegistry.sol": "3f13e1424c2467dffffe73c3adb7847c9872dbc2912085524c746f0ea1e8815d",
+    "src/AttesterBond.sol": "4ab4c4ba1e91a43ab3bb5c973d47644003584bb798225380061c0b6cae9de0ea",
+    "src/CifTypes.sol": "36a3faa1225732fc658ce5b15f3029d044c625b7b58841c119c8165ee85d0e33",
+    "src/DisputeBisection.sol": "fbe118c3c96a10b02610c194efc084ba05d8b3ab704ee0132b5c87ecd94c4098",
+    "src/IAnchorRegistry.sol": "31e47a40015ec54a34705f472c5e3970080c827eaef2db2f3e880ead19f7a5b8",
+    "src/IInferenceConsumer.sol": "9e996907ec3f358fd62cccd911cf78fdc914e15750a5907e69cd09bafc9e6d9a",
+    "src/IReceiptDisputes.sol": "f78ae06eb4f2696a887b80bd418512b61a3990f2b2b3388df140f4e3c5e140d4",
+    "src/IStepVerifier.sol": "3ca5f708a2665e457df993a5cd2619a122c2904ee6ee803921a3c31be0d199ff",
+    "src/ITraceSpec.sol": "a0e56eab6f96683cb139bc84eab299a9a0a539f7bff40305ff1205c12df3a70b",
+    "src/InferenceHub.sol": "e5b9e6ab5fe3d3b1402fbfdc30123095cefc89801ac07e33c88aef541d90a487",
+    "src/Merkle.sol": "3f8ea294e92755bc0073edbcc7af61c57d4ea032d0c2955715d303cdc102c94d",
+    "src/Qvm2TraceSpec.sol": "a9c2e1d42183c45630574197de1a9c647a4a83652b7bd69590506b43bd48bace",
+    "src/QvmTraceSpec.sol": "019a22afba3ddf3500f14d0ffde60c2705ea607216f2bfcb1c017e920ec8f31d",
+    "src/ReceiptDispute.sol": "681f3e0b41858d2b75bac4b7caf7443b83d61cfa84791798b255b60c0306f315",
+    "src/ReportLib.sol": "3c3ddd390927d7a2d4f9ce7aa3f4ad9ced5293b28c9a56b28dfccc3c4efce86e",
+    "src/examples/TreasuryGuard.sol": "bf01f6cc463728d25978beab0a7c538b1f2f8ab9836bcfb2dad03d5794b3ae64",
+    "test/Base.sol": "19aeb8d61005a74e1b06e46f723aee6488d6be9e7109ac3eb6bd4419c05937be",
+    "test/Bond.t.sol": "c18ce3282a8d641047b17f3237876452fb2c5423e4981ff68e7093e42f8f84a6",
+    "test/Consumer.t.sol": "2cf0ef0e672355c7ae468fe8a20fb039b3a32b0634612c018a4ccd9e4dc8f4a6",
+    "test/Dispute.t.sol": "433f47524f98cd5a87d043a2751b69c61d986a9cf3d1cbf16ef044c559ab94cc",
+    "test/Hub.t.sol": "59cd485d937ceaabbd2c9f0300472815c4e7fea8e715196e8007bab7073b6052",
+    "test/Invariant.t.sol": "7dba6229bc5754f18069ce39eb9c4e540ef95a0d82de497a7a6e0b3011288fc5",
+    "test/Merkle.t.sol": "4cdae3349cfb2275d535cb9811c64283b8f02356f612673ec86609aac1a66f7f",
+    "test/Qvm.t.sol": "483963ce8d9484b905c0dd6a37da50bae348e2af6571c4547b25642c07419d71",
+    "test/Qvm2.t.sol": "3c45a8be7b778b27184db7117684f118e5def63cb01619603499a3edf90b792a",
+    "test/Qvm2Small.t.sol": "ed165f98efd84dc266f075677a8ba9e98fbcc38fe91dd4d5338f50ee9195aafd",
+    "test/Qvm2T3.t.sol": "146eb2496a0ccd578d3f62f68594e0a5ac5785a97992d87b278674a003522c0d",
+    "test/Qvm2Vectors.t.sol": "03584761b2710597111bdd524cf6e3d3c59556680344871e6efc631c3d3f6a65",
+    "test/QvmT3.t.sol": "f78212f2d0063095c23340ca67cd57fb49ed85b6af65df4bf2a9a0dd957dc7f1",
+    "test/QvmVectors.t.sol": "dad3516fbb0df87d2ee57d076d1991db813b34d43b00d00a46357c6f96e7b32c",
+    "test/Registry.t.sol": "a067dadaa84257686419a4c5da0731e773833f74898fd35a5fa98ac5427d62ef",
+    "test/Slash.t.sol": "c44d599cc2565bcd39686eef587306fcc0a2b08d690612c46a8a10ad06b572f8",
+    "test/Smoke.t.sol": "32cca765a11d207110386864541d4d9c389eb2a3c9a7a611fd6ae171a0bed406",
+    "test/T3.t.sol": "59d50df945ac0df570d7f2aa78b87b7faaac94ef843583923d7f300e61e2ad79",
+    "test/ToyTraceSpec.sol": "08fc422e4ff56729c7e3d174ed64762e946e56845be1d3a787ab1888d26d6c05",
+    "test/ToyVM.sol": "b5e10c6fc5279fe8d749cb1fca8c6fc8d8e97b017549f2b0c6e30e4b2f85e3ac",
+    "test/TraceKit.sol": "d41afeb2463ea07660e0a270831e6223fd6f4fc61206ec552335108899d84f9a",
+    "test/Vectors.t.sol": "d84a59386f118395f9f8569489a9fbc2cc69030b8af0e7f89888c80edcc4f3df"
+  }
+}

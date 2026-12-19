@@ -1,0 +1,48 @@
+# Dispute gas by trace length (bench/DisputeGas.t.sol)
+# command: FOUNDRY_TEST=bench forge test --offline --isolate -vv --match-contract ^DisputeGasBench$
+# forge: forge Version: 1.5.1-stable
+# recorded: 2026-11-17T09:45:19Z
+# sha256 c4f9163659e81ad7f65d322003b0507d94c4132f2f607f614fe5640a739ef5f6  src/DisputeBisection.sol
+# sha256 3f8ea294e92755bc0073edbcc7af61c57d4ea032d0c2955715d303cdc102c94d  src/Merkle.sol
+# sha256 4b26c5eb6f72a16051f39728c348de4826cc1d4af1c12ec8cb90af4b43f0a0cb  bench/DisputeGas.t.sol
+# sha256 b5e10c6fc5279fe8d749cb1fca8c6fc8d8e97b017549f2b0c6e30e4b2f85e3ac  test/ToyVM.sol
+Ran 1 test for bench/DisputeGas.t.sol:DisputeGasBench
+[PASS] test_bench_dispute_gas_by_trace_length() (gas: 91832857)
+Logs:
+  steps 8
+    proof depth 4
+    rounds 3
+    transactions 9
+    gas, all transactions 839592
+    of which calldata 35108
+    largest single transaction 326957
+  steps 1024
+    proof depth 11
+    rounds 10
+    transactions 23
+    gas, all transactions 1719416
+    of which calldata 164112
+    largest single transaction 338320
+  steps 1048576
+    proof depth 21
+    rounds 20
+    transactions 43
+    gas, all transactions 3275516
+    of which calldata 522876
+    largest single transaction 354613
+  steps 1073741824
+    proof depth 31
+    rounds 30
+    transactions 63
+    gas, all transactions 5133190
+    of which calldata 1085216
+    largest single transaction 370896
+  steps 4294967295
+    proof depth 32
+    rounds 32
+    transactions 67
+    gas, all transactions 5531718
+    of which calldata 1188608
+    largest single transaction 372574
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 261.48ms (260.55ms CPU time)
+Ran 1 test suite in 262.50ms (261.48ms CPU time): 1 tests passed, 0 failed, 0 skipped (1 total tests)

@@ -1,0 +1,3432 @@
+{
+ "answers": {
+  "decode:0": {
+   "fields": {
+    "L": 1,
+    "a": 0,
+    "b": 0,
+    "c": 0,
+    "op": 1,
+    "p": 0
+   },
+   "valid": true
+  },
+  "decode:1": {
+   "fields": {
+    "L": 32,
+    "a": 123,
+    "b": 0,
+    "c": 0,
+    "op": 1,
+    "p": 0
+   },
+   "valid": true
+  },
+  "decode:10": {
+   "valid": false
+  },
+  "decode:100": {
+   "valid": false
+  },
+  "decode:101": {
+   "valid": false
+  },
+  "decode:102": {
+   "valid": false
+  },
+  "decode:103": {
+   "fields": {
+    "a": 11259375,
+    "b": 0,
+    "c": 11259375,
+    "op": 23,
+    "p": 0
+   },
+   "valid": true
+  },
+  "decode:104": {
+   "valid": false
+  },
+  "decode:105": {
+   "valid": false
+  },
+  "decode:106": {
+   "valid": false
+  },
+  "decode:107": {
+   "valid": false
+  },
+  "decode:108": {
+   "valid": false
+  },
+  "decode:109": {
+   "valid": false
+  },
+  "decode:11": {
+   "valid": false
+  },
+  "decode:110": {
+   "fields": {
+    "a": 11259375,
+    "b": 0,
+    "c": 11259375,
+    "op": 24,
+    "p": 0
+   },
+   "valid": true
+  },
+  "decode:111": {
+   "valid": false
+  },
+  "decode:112": {
+   "valid": false
+  },
+  "decode:113": {
+   "valid": false
+  },
+  "decode:114": {
+   "valid": false
+  },
+  "decode:115": {
+   "valid": false
+  },
+  "decode:116": {
+   "valid": false
+  },
+  "decode:117": {
+   "fields": {
+    "a": 11259375,
+    "b": 0,
+    "c": 11259375,
+    "op": 25,
+    "p": 0
+   },
+   "valid": true
+  },
+  "decode:118": {
+   "valid": false
+  },
+  "decode:119": {
+   "valid": false
+  },
+  "decode:12": {
+   "valid": false
+  },
+  "decode:120": {
+   "valid": false
+  },
+  "decode:121": {
+   "valid": false
+  },
+  "decode:122": {
+   "valid": false
+  },
+  "decode:123": {
+   "valid": false
+  },
+  "decode:124": {
+   "fields": {
+    "a": 11259375,
+    "b": 0,
+    "c": 11259375,
+    "op": 26,
+    "p": 0
+   },
+   "valid": true
+  },
+  "decode:125": {
+   "valid": false
+  },
+  "decode:126": {
+   "valid": false
+  },
+  "decode:127": {
+   "valid": false
+  },
+  "decode:128": {
+   "valid": false
+  },
+  "decode:129": {
+   "valid": false
+  },
+  "decode:13": {
+   "valid": false
+  },
+  "decode:130": {
+   "valid": false
+  },
+  "decode:131": {
+   "fields": {
+    "a": 11259375,
+    "b": 0,
+    "c": 11259375,
+    "k": 63,
+    "op": 27,
+    "p": 0
+   },
+   "valid": true
+  },
+  "decode:132": {
+   "valid": false
+  },
+  "decode:133": {
+   "valid": false
+  },
+  "decode:134": {
+   "valid": false
+  },
+  "decode:135": {
+   "valid": false
+  },
+  "decode:136": {
+   "valid": false
+  },
+  "decode:137": {
+   "valid": false
+  },
+  "decode:138": {
+   "fields": {
+    "a": 11259375,
+    "b": 11259375,
+    "c": 11259375,
+    "op": 28,
+    "p": 11259375
+   },
+   "valid": true
+  },
+  "decode:139": {
+   "valid": false
+  },
+  "decode:14": {
+   "valid": false
+  },
+  "decode:140": {
+   "valid": false
+  },
+  "decode:141": {
+   "valid": false
+  },
+  "decode:142": {
+   "valid": false
+  },
+  "decode:143": {
+   "valid": false
+  },
+  "decode:144": {
+   "valid": false
+  },
+  "decode:145": {
+   "fields": {
+    "L": 32,
+    "a": 11259375,
+    "b": 0,
+    "c": 0,
+    "op": 1,
+    "p": 0
+   },
+   "valid": true
+  },
+  "decode:146": {
+   "valid": false
+  },
+  "decode:147": {
+   "fields": {
+    "M": 1073741824,
+    "a": 1,
+    "b": 0,
+    "blk": 0,
+    "c": 2,
+    "hi": -128,
+    "lo": -128,
+    "op": 4,
+    "p": 0,
+    "sh": -1,
+    "zp": 0
+   },
+   "valid": true
+  },
+  "decode:148": {
+   "valid": false
+  },
+  "decode:149": {
+   "fields": {
+    "a": 1,
+    "b": 0,
+    "c": 2,
+    "op": 16,
+    "p": 0,
+    "st": 0,
+    "v": 0
+   },
+   "valid": true
+  },
+  "decode:15": {
+   "valid": false
+  },
+  "decode:150": {
+   "fields": {
+    "a": 1,
+    "b": 0,
+    "c": 2,
+    "op": 17,
+    "p": 0,
+    "st": 0,
+    "v": 0
+   },
+   "valid": true
+  },
+  "decode:151": {
+   "fields": {
+    "a": 1,
+    "b": 0,
+    "c": 2,
+    "op": 16,
+    "p": 0,
+    "st": 28,
+    "v": 0
+   },
+   "valid": true
+  },
+  "decode:152": {
+   "fields": {
+    "a": 1,
+    "b": 0,
+    "c": 2,
+    "op": 17,
+    "p": 0,
+    "st": 28,
+    "v": 0
+   },
+   "valid": true
+  },
+  "decode:153": {
+   "valid": false
+  },
+  "decode:154": {
+   "valid": false
+  },
+  "decode:155": {
+   "valid": false
+  },
+  "decode:156": {
+   "valid": false
+  },
+  "decode:157": {
+   "fields": {
+    "a": 1,
+    "b": 0,
+    "c": 2,
+    "op": 16,
+    "p": 0,
+    "st": 4,
+    "v": 1
+   },
+   "valid": true
+  },
+  "decode:158": {
+   "fields": {
+    "a": 1,
+    "b": 0,
+    "c": 2,
+    "op": 17,
+    "p": 0,
+    "st": 4,
+    "v": 1
+   },
+   "valid": true
+  },
+  "decode:159": {
+   "valid": false
+  },
+  "decode:16": {
+   "valid": false
+  },
+  "decode:160": {
+   "valid": false
+  },
+  "decode:161": {
+   "valid": false
+  },
+  "decode:162": {
+   "valid": false
+  },
+  "decode:163": {
+   "fields": {
+    "a": 1,
+    "b": 0,
+    "c": 2,
+    "k": 0,
+    "op": 20,
+    "p": 0
+   },
+   "valid": true
+  },
+  "decode:164": {
+   "fields": {
+    "a": 1,
+    "b": 0,
+    "c": 2,
+    "k": 0,
+    "op": 27,
+    "p": 0
+   },
+   "valid": true
+  },
+  "decode:165": {
+   "fields": {
+    "a": 1,
+    "b": 0,
+    "c": 2,
+    "k": 63,
+    "op": 20,
+    "p": 0
+   },
+   "valid": true
+  },
+  "decode:166": {
+   "fields": {
+    "a": 1,
+    "b": 0,
+    "c": 2,
+    "k": 63,
+    "op": 27,
+    "p": 0
+   },
+   "valid": true
+  },
+  "decode:167": {
+   "valid": false
+  },
+  "decode:168": {
+   "valid": false
+  },
+  "decode:169": {
+   "valid": false
+  },
+  "decode:17": {
+   "valid": false
+  },
+  "decode:170": {
+   "valid": false
+  },
+  "decode:171": {
+   "valid": false
+  },
+  "decode:172": {
+   "valid": false
+  },
+  "decode:173": {
+   "valid": false
+  },
+  "decode:174": {
+   "valid": false
+  },
+  "decode:175": {
+   "valid": false
+  },
+  "decode:176": {
+   "valid": false
+  },
+  "decode:18": {
+   "valid": false
+  },
+  "decode:19": {
+   "valid": false
+  },
+  "decode:2": {
+   "fields": {
+    "a": 0,
+    "b": 0,
+    "c": 0,
+    "op": 2,
+    "p": 0
+   },
+   "valid": true
+  },
+  "decode:20": {
+   "valid": false
+  },
+  "decode:21": {
+   "valid": false
+  },
+  "decode:22": {
+   "valid": false
+  },
+  "decode:23": {
+   "valid": false
+  },
+  "decode:24": {
+   "valid": false
+  },
+  "decode:25": {
+   "valid": false
+  },
+  "decode:26": {
+   "valid": false
+  },
+  "decode:27": {
+   "valid": false
+  },
+  "decode:28": {
+   "valid": false
+  },
+  "decode:29": {
+   "valid": false
+  },
+  "decode:3": {
+   "fields": {
+    "a": 5,
+    "b": 0,
+    "c": 7,
+    "op": 2,
+    "p": 0
+   },
+   "valid": true
+  },
+  "decode:30": {
+   "valid": false
+  },
+  "decode:31": {
+   "valid": false
+  },
+  "decode:32": {
+   "valid": false
+  },
+  "decode:33": {
+   "fields": {
+    "a": 11259375,
+    "b": 0,
+    "c": 11259375,
+    "op": 2,
+    "p": 0
+   },
+   "valid": true
+  },
+  "decode:34": {
+   "valid": false
+  },
+  "decode:35": {
+   "valid": false
+  },
+  "decode:36": {
+   "valid": false
+  },
+  "decode:37": {
+   "valid": false
+  },
+  "decode:38": {
+   "valid": false
+  },
+  "decode:39": {
+   "valid": false
+  },
+  "decode:4": {
+   "fields": {
+    "a": 1,
+    "b": 2,
+    "c": 3,
+    "lane": 7,
+    "op": 3,
+    "p": 0,
+    "woff": 32767,
+    "xoff": -32768
+   },
+   "valid": true
+  },
+  "decode:40": {
+   "fields": {
+    "a": 11259375,
+    "b": 11259375,
+    "c": 11259375,
+    "lane": 7,
+    "op": 3,
+    "p": 0,
+    "woff": 32767,
+    "xoff": -32768
+   },
+   "valid": true
+  },
+  "decode:41": {
+   "valid": false
+  },
+  "decode:42": {
+   "valid": false
+  },
+  "decode:43": {
+   "valid": false
+  },
+  "decode:44": {
+   "valid": false
+  },
+  "decode:45": {
+   "valid": false
+  },
+  "decode:46": {
+   "valid": false
+  },
+  "decode:47": {
+   "fields": {
+    "M": 1073741824,
+    "a": 11259375,
+    "b": 0,
+    "blk": 3,
+    "c": 11259375,
+    "hi": 127,
+    "lo": -128,
+    "op": 4,
+    "p": 0,
+    "sh": -31,
+    "zp": 5
+   },
+   "valid": true
+  },
+  "decode:48": {
+   "valid": false
+  },
+  "decode:49": {
+   "valid": false
+  },
+  "decode:5": {
+   "fields": {
+    "a": 0,
+    "b": 0,
+    "c": 0,
+    "lane": 0,
+    "op": 3,
+    "p": 0,
+    "woff": -1,
+    "xoff": 0
+   },
+   "valid": true
+  },
+  "decode:50": {
+   "valid": false
+  },
+  "decode:51": {
+   "valid": false
+  },
+  "decode:52": {
+   "valid": false
+  },
+  "decode:53": {
+   "valid": false
+  },
+  "decode:54": {
+   "fields": {
+    "a": 11259375,
+    "b": 0,
+    "c": 11259375,
+    "op": 16,
+    "p": 0,
+    "st": 4,
+    "v": 1
+   },
+   "valid": true
+  },
+  "decode:55": {
+   "valid": false
+  },
+  "decode:56": {
+   "valid": false
+  },
+  "decode:57": {
+   "valid": false
+  },
+  "decode:58": {
+   "valid": false
+  },
+  "decode:59": {
+   "valid": false
+  },
+  "decode:6": {
+   "fields": {
+    "M": -2147483648,
+    "a": 0,
+    "b": 0,
+    "blk": 3,
+    "c": 0,
+    "hi": 127,
+    "lo": -128,
+    "op": 4,
+    "p": 0,
+    "sh": -31,
+    "zp": -32768
+   },
+   "valid": true
+  },
+  "decode:60": {
+   "valid": false
+  },
+  "decode:61": {
+   "fields": {
+    "a": 11259375,
+    "b": 0,
+    "c": 11259375,
+    "op": 17,
+    "p": 0,
+    "st": 4,
+    "v": 1
+   },
+   "valid": true
+  },
+  "decode:62": {
+   "valid": false
+  },
+  "decode:63": {
+   "valid": false
+  },
+  "decode:64": {
+   "valid": false
+  },
+  "decode:65": {
+   "valid": false
+  },
+  "decode:66": {
+   "valid": false
+  },
+  "decode:67": {
+   "valid": false
+  },
+  "decode:68": {
+   "fields": {
+    "a": 11259375,
+    "b": 11259375,
+    "c": 11259375,
+    "op": 18,
+    "p": 0
+   },
+   "valid": true
+  },
+  "decode:69": {
+   "valid": false
+  },
+  "decode:7": {
+   "fields": {
+    "M": 2147483647,
+    "a": 7,
+    "b": 0,
+    "blk": 0,
+    "c": 9,
+    "hi": 5,
+    "lo": 5,
+    "op": 4,
+    "p": 0,
+    "sh": 30,
+    "zp": 32767
+   },
+   "valid": true
+  },
+  "decode:70": {
+   "valid": false
+  },
+  "decode:71": {
+   "valid": false
+  },
+  "decode:72": {
+   "valid": false
+  },
+  "decode:73": {
+   "valid": false
+  },
+  "decode:74": {
+   "valid": false
+  },
+  "decode:75": {
+   "fields": {
+    "a": 11259375,
+    "b": 11259375,
+    "c": 11259375,
+    "op": 19,
+    "p": 0
+   },
+   "valid": true
+  },
+  "decode:76": {
+   "valid": false
+  },
+  "decode:77": {
+   "valid": false
+  },
+  "decode:78": {
+   "valid": false
+  },
+  "decode:79": {
+   "valid": false
+  },
+  "decode:8": {
+   "valid": false
+  },
+  "decode:80": {
+   "valid": false
+  },
+  "decode:81": {
+   "valid": false
+  },
+  "decode:82": {
+   "fields": {
+    "a": 11259375,
+    "b": 0,
+    "c": 11259375,
+    "k": 63,
+    "op": 20,
+    "p": 0
+   },
+   "valid": true
+  },
+  "decode:83": {
+   "valid": false
+  },
+  "decode:84": {
+   "valid": false
+  },
+  "decode:85": {
+   "valid": false
+  },
+  "decode:86": {
+   "valid": false
+  },
+  "decode:87": {
+   "valid": false
+  },
+  "decode:88": {
+   "valid": false
+  },
+  "decode:89": {
+   "fields": {
+    "a": 11259375,
+    "b": 11259375,
+    "c": 11259375,
+    "op": 21,
+    "p": 0
+   },
+   "valid": true
+  },
+  "decode:9": {
+   "valid": false
+  },
+  "decode:90": {
+   "valid": false
+  },
+  "decode:91": {
+   "valid": false
+  },
+  "decode:92": {
+   "valid": false
+  },
+  "decode:93": {
+   "valid": false
+  },
+  "decode:94": {
+   "valid": false
+  },
+  "decode:95": {
+   "valid": false
+  },
+  "decode:96": {
+   "fields": {
+    "a": 11259375,
+    "b": 11259375,
+    "c": 11259375,
+    "op": 22,
+    "p": 11259375
+   },
+   "valid": true
+  },
+  "decode:97": {
+   "valid": false
+  },
+  "decode:98": {
+   "valid": false
+  },
+  "decode:99": {
+   "valid": false
+  },
+  "exec:0": {
+   "result_word": "0xffffffffffffffad000000000000000bffffffffffffffc8ffffffffffffffe5",
+   "trap": false
+  },
+  "exec:1": {
+   "result_word": "0x807fff07331d8a7463ddbb12cd196a041994ba6cc1da6570a8fd4c92ea80d528",
+   "trap": false
+  },
+  "exec:10": {
+   "trap": true
+  },
+  "exec:100": {
+   "trap": true
+  },
+  "exec:101": {
+   "trap": true
+  },
+  "exec:102": {
+   "trap": true
+  },
+  "exec:103": {
+   "result_word": "0xfffffffffffe0000000000000000000600000000000000020000000000000080",
+   "trap": false
+  },
+  "exec:104": {
+   "trap": true
+  },
+  "exec:105": {
+   "trap": true
+  },
+  "exec:106": {
+   "trap": true
+  },
+  "exec:107": {
+   "trap": true
+  },
+  "exec:108": {
+   "trap": true
+  },
+  "exec:109": {
+   "trap": true
+  },
+  "exec:11": {
+   "trap": true
+  },
+  "exec:110": {
+   "trap": true
+  },
+  "exec:111": {
+   "trap": true
+  },
+  "exec:112": {
+   "trap": true
+  },
+  "exec:113": {
+   "result_word": "0x3fffffffffffffffffffffa42d13cb1b0000000000000001000000007fffffff",
+   "trap": false
+  },
+  "exec:114": {
+   "trap": true
+  },
+  "exec:115": {
+   "result_word": "0x4000000000000000e3471684731cf8a500000000000000ff0000000000000003",
+   "trap": false
+  },
+  "exec:116": {
+   "trap": true
+  },
+  "exec:117": {
+   "result_word": "0xffffffffffffffff800000000000000140000000000000000000000000000005",
+   "trap": false
+  },
+  "exec:118": {
+   "trap": true
+  },
+  "exec:119": {
+   "result_word": "0x0000000000000003000000b3ad3138fb00000000000000050000000080000000",
+   "trap": false
+  },
+  "exec:12": {
+   "result_word": "0x00000000000000270000000000000075000000000000002fffffffffffffffb7",
+   "trap": false
+  },
+  "exec:120": {
+   "trap": true
+  },
+  "exec:121": {
+   "result_word": "0x000000000000007f0000000000000080d36d75843bc9baf3538bf114cfba52f0",
+   "trap": false
+  },
+  "exec:122": {
+   "trap": true
+  },
+  "exec:123": {
+   "result_word": "0xffffff6492013a0e000000ff131e8dcd9cd31a0de4f33aa40000000000000080",
+   "trap": false
+  },
+  "exec:124": {
+   "result_word": "0xffffffffffffffff000000000000000300000000b504f3330000000000000005",
+   "trap": false
+  },
+  "exec:125": {
+   "result_word": "0x162a1a22ec7460acfbaaeb116e8ef348000000a7ab82e700000000007fffffff",
+   "trap": false
+  },
+  "exec:126": {
+   "trap": true
+  },
+  "exec:127": {
+   "result_word": "0x00000000000000ff00000000000000036528b521c428bd917ffffffffffffffe",
+   "trap": false
+  },
+  "exec:128": {
+   "result_word": "0x3b69f206c5b3f717b68f5b1b16d56e0340b062afe18a54d9000000e657577d77",
+   "trap": false
+  },
+  "exec:129": {
+   "result_word": "0x00000000b504f333ffffffffffffffff00000000800000000000000000000003",
+   "trap": false
+  },
+  "exec:13": {
+   "result_word": "0xd7d8f015453f7c29bd856543807fff070523182c6dce04449cc8fe7dee99fc55",
+   "trap": false
+  },
+  "exec:130": {
+   "trap": true
+  },
+  "exec:131": {
+   "result_word": "0xffffffffffffffff0000000000000003ffffff40e450179affffffda0acf15e7",
+   "trap": false
+  },
+  "exec:132": {
+   "trap": true
+  },
+  "exec:133": {
+   "result_word": "0x0000002c38b515aa00000046d45ddadeffffff6d462bb3a600000087a6165667",
+   "trap": false
+  },
+  "exec:134": {
+   "trap": true
+  },
+  "exec:135": {
+   "result_word": "0x00000000000000030000000000000003000000b23975a79200000000b504f333",
+   "trap": false
+  },
+  "exec:136": {
+   "result_word": "0x0000000000000000ffffffff800000000000000000000000000000000000005c",
+   "trap": false
+  },
+  "exec:137": {
+   "result_word": "0xffffffffffffffff000000000000000000000000000000000000000000000000",
+   "trap": false
+  },
+  "exec:138": {
+   "result_word": "0x0000000040000000000000003fffffffffffffff9f054ef10000000038c0e5eb",
+   "trap": false
+  },
+  "exec:139": {
+   "result_word": "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+   "trap": false
+  },
+  "exec:14": {
+   "trap": true
+  },
+  "exec:140": {
+   "result_word": "0xfffffffffffffeb400000000f98c9755ffffffffffffffe60000000000000186",
+   "trap": false
+  },
+  "exec:141": {
+   "result_word": "0x000000000000009effffffff8e7496d3fffffffff01a4eeb0000000000000000",
+   "trap": false
+  },
+  "exec:142": {
+   "result_word": "0xf9de72050c7465dc000000000000007f35e391b8ec23a1920000000000000002",
+   "trap": false
+  },
+  "exec:143": {
+   "result_word": "0xfffffffffffffffeffffffffffffffffffffffffffffffff0000000000000000",
+   "trap": false
+  },
+  "exec:144": {
+   "result_word": "0xc0000000000000003fffffffffffffff000000000000000000000015e87dbe0e",
+   "trap": false
+  },
+  "exec:145": {
+   "result_word": "0x0000000012ee1090ffffffff97b42a280000000000000000ffffffffffffffff",
+   "trap": false
+  },
+  "exec:146": {
+   "result_word": "0xffffffffffffffff000000000000000000000000000000000000000000000000",
+   "trap": false
+  },
+  "exec:147": {
+   "result_word": "0x000000000000000000000000000003fffffffffffffff800fffffffffffff800",
+   "trap": false
+  },
+  "exec:148": {
+   "result_word": "0xe207d682d3123aa0ffffffffc000000000000004129e7b3b000000005a82799a",
+   "trap": false
+  },
+  "exec:149": {
+   "result_word": "0xfffffffffffffffe000000000000000000000000000000000000000000000000",
+   "trap": false
+  },
+  "exec:15": {
+   "trap": true
+  },
+  "exec:150": {
+   "result_word": "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+   "trap": false
+  },
+  "exec:151": {
+   "result_word": "0x40ee7fd6bd8193f30000000000000080000000000000007f0000008b0b70ba50",
+   "trap": false
+  },
+  "exec:152": {
+   "result_word": "0x00000080f3c131f062f2d4bff881a97c0000005f3ce46965ffffff9cb3cd494c",
+   "trap": false
+  },
+  "exec:153": {
+   "result_word": "0xffffffffd2fa2835ffffffff80000000000000002d75cd67000000000000006f",
+   "trap": false
+  },
+  "exec:154": {
+   "result_word": "0x0000000000000001ffffffffffffffff000000000000004effffffffb3ad9a54",
+   "trap": false
+  },
+  "exec:155": {
+   "result_word": "0x0000000000000000ffffffffffffff50ffffffff889d069bffffffff00000000",
+   "trap": false
+  },
+  "exec:156": {
+   "result_word": "0x000000001fdbec9c0000000000000125000000000000005000000000000001e7",
+   "trap": false
+  },
+  "exec:157": {
+   "result_word": "0x0000000000000000ffffffffffffffff00000000000000000000000000000000",
+   "trap": false
+  },
+  "exec:158": {
+   "result_word": "0x0000000000000000000000007fffffff00000000000000ad00000000f0e8c9fd",
+   "trap": false
+  },
+  "exec:159": {
+   "result_word": "0x0000000000000000ffffffffffffffff00000000000000000000000000000000",
+   "trap": false
+  },
+  "exec:16": {
+   "result_word": "0x000000000000002d000000000000002f000000000000002affffffffffffffa2",
+   "trap": false
+  },
+  "exec:160": {
+   "trap": true
+  },
+  "exec:161": {
+   "result_word": "0x000000000001000000000000000d4f91000000000000b504000000000000b504",
+   "trap": false
+  },
+  "exec:162": {
+   "trap": true
+  },
+  "exec:163": {
+   "result_word": "0x000000000000d744000000004fc777270000000000000001000000008817d9f4",
+   "trap": false
+  },
+  "exec:164": {
+   "trap": true
+  },
+  "exec:165": {
+   "result_word": "0x00000000975d4eaa00000000000fd50000000000000ddd7300000000ad8c4e14",
+   "trap": false
+  },
+  "exec:166": {
+   "trap": true
+  },
+  "exec:167": {
+   "result_word": "0x000000000000000000000000944b247c00000000b504f33300000000000e6f6e",
+   "trap": false
+  },
+  "exec:168": {
+   "trap": true
+  },
+  "exec:169": {
+   "result_word": "0x00000000000bb72e00000000ab5564cc00000000000e6e48000000002727092c",
+   "trap": false
+  },
+  "exec:17": {
+   "result_word": "0x7c87e7816a358912fc98866f589b3051807fff0797f331e803d4f70ab043d84e",
+   "trap": false
+  },
+  "exec:170": {
+   "trap": true
+  },
+  "exec:171": {
+   "result_word": "0x0000000000000001000000004d99fed500000000000dde4c00000000000da892",
+   "trap": false
+  },
+  "exec:172": {
+   "trap": true
+  },
+  "exec:173": {
+   "result_word": "0x00000000b504f3330000000081278a9b000000000007d73b00000000000ea9b5",
+   "trap": false
+  },
+  "exec:174": {
+   "result_word": "0x000000009f68e643000000000000000b000000000000b5040000000000000002",
+   "trap": false
+  },
+  "exec:175": {
+   "result_word": "0x000000000000000f00000000000c3b1800000000b504f333000000009e66981e",
+   "trap": false
+  },
+  "exec:176": {
+   "trap": true
+  },
+  "exec:177": {
+   "result_word": "0x00000000000b75c10000000000000002000000008960398b000000000000ffff",
+   "trap": false
+  },
+  "exec:178": {
+   "trap": true
+  },
+  "exec:179": {
+   "result_word": "0x000000000000000b000000000000d744000000000005fb96000000005ed1d1fa",
+   "trap": false
+  },
+  "exec:18": {
+   "trap": true
+  },
+  "exec:180": {
+   "result_word": "0x000000005f83e2cf000000000000d74400000000000964970000000000000001",
+   "trap": false
+  },
+  "exec:181": {
+   "result_word": "0x000000000000b504000000007fffffff00000000000f3c2d0000000064fcd207",
+   "trap": false
+  },
+  "exec:182": {
+   "trap": true
+  },
+  "exec:183": {
+   "result_word": "0x000000000000000100000000000a82d1000000000000ffff0000000079d78080",
+   "trap": false
+  },
+  "exec:184": {
+   "trap": true
+  },
+  "exec:185": {
+   "result_word": "0x0000000000000000000000002040810200000010000000000000000000000000",
+   "trap": false
+  },
+  "exec:186": {
+   "trap": true
+  },
+  "exec:187": {
+   "result_word": "0x0000000000000000000000000000000100000000000000000000000000000000",
+   "trap": false
+  },
+  "exec:188": {
+   "trap": true
+  },
+  "exec:189": {
+   "result_word": "0x0000000000000000000000000000000000000000000000010000000000000000",
+   "trap": false
+  },
+  "exec:19": {
+   "trap": true
+  },
+  "exec:190": {
+   "result_word": "0x0000000000000000000000000000000000000000000000000000000000000000",
+   "trap": false
+  },
+  "exec:191": {
+   "result_word": "0x0000000000000000000000000000000000000000000000000000000000000002",
+   "trap": false
+  },
+  "exec:192": {
+   "trap": true
+  },
+  "exec:193": {
+   "result_word": "0x0000000000000000000000000000000000000000000000000000000000000001",
+   "trap": false
+  },
+  "exec:194": {
+   "result_word": "0x0000000000000000000000000000000000000000000000000000000000000000",
+   "trap": false
+  },
+  "exec:195": {
+   "result_word": "0x0000000080000001000000004000000000000000005e1d6a00000000007d63c9",
+   "trap": false
+  },
+  "exec:196": {
+   "result_word": "0x0000000000000000000000000000000000000000000000000000000000000000",
+   "trap": false
+  },
+  "exec:197": {
+   "result_word": "0x0000000000000000000000003333333300000000000000010000000000000000",
+   "trap": false
+  },
+  "exec:198": {
+   "trap": true
+  },
+  "exec:199": {
+   "result_word": "0x0000000000000000000000000000000000000000000000000000000000000001",
+   "trap": false
+  },
+  "exec:2": {
+   "trap": true
+  },
+  "exec:20": {
+   "result_word": "0xffffffffffffffa8000000000000007b00000000000000280000000000000055",
+   "trap": false
+  },
+  "exec:200": {
+   "trap": true
+  },
+  "exec:201": {
+   "result_word": "0x00000000400000000000000000000000000000002aaaaaaa0000000000000000",
+   "trap": false
+  },
+  "exec:202": {
+   "result_word": "0x000000000000005a0000000000000000000000000000005a0000000000000040",
+   "trap": false
+  },
+  "exec:203": {
+   "result_word": "0x0000000000000000000000000000000000000000000000000000000000000000",
+   "trap": false
+  },
+  "exec:204": {
+   "trap": true
+  },
+  "exec:205": {
+   "result_word": "0x0000000000000000000000000000000000000001000000000000000000000000",
+   "trap": false
+  },
+  "exec:206": {
+   "trap": true
+  },
+  "exec:207": {
+   "result_word": "0x0000000000000000000000000000000000000000000000000000000000000000",
+   "trap": false
+  },
+  "exec:208": {
+   "result_word": "0x7fffffffffffffff0000000000000000ffffff47358fea3cffffff8342d62421",
+   "trap": false
+  },
+  "exec:209": {
+   "result_word": "0x3fffffffffffffff000000007fffffff00000000000000050bee4ed483c781b0",
+   "trap": false
+  },
+  "exec:21": {
+   "result_word": "0x48d4544e857c624afb9ded66f163ab05cb3a8dbf807fff073003c421ab9c08be",
+   "trap": false
+  },
+  "exec:210": {
+   "result_word": "0x4abc75ca481e94a697c67dc2d37e2b8e800000000000000109998b7b3218e64f",
+   "trap": false
+  },
+  "exec:211": {
+   "result_word": "0x7fffffffffffffff000000000000007f000000c03d500483ffffff2c8aebf357",
+   "trap": false
+  },
+  "exec:212": {
+   "result_word": "0x3fffffffffffffff000000007fffffff0000009deb032f0d4fde8a7c70810068",
+   "trap": false
+  },
+  "exec:213": {
+   "result_word": "0x000000170f242a0800000000ffffffff7ffffffffffffffec2578e5dc7ac3f7d",
+   "trap": false
+  },
+  "exec:214": {
+   "result_word": "0x4000000000000000fffffffffffffffe0000000000000001000000a085ed3f8f",
+   "trap": false
+  },
+  "exec:215": {
+   "result_word": "0x000000007fffffffb1883c7cd8e8e2b840000000000000000000007f51484a3f",
+   "trap": false
+  },
+  "exec:216": {
+   "result_word": "0x29b44c9c3f4412e754d5112890eeebb3f2f31e1c8e38d4514000000000000000",
+   "trap": false
+  },
+  "exec:217": {
+   "result_word": "0x3fffffffffffffff800000000000000100000000b504f3338000000000000001",
+   "trap": false
+  },
+  "exec:218": {
+   "result_word": "0x000000c4185080ba0000000100000000626afe4b164104e097c02b17115b0bac",
+   "trap": false
+  },
+  "exec:219": {
+   "result_word": "0x7ffffffffffffffe3fffffffffffffff403d9f548e5ed82affffffd7479a537a",
+   "trap": false
+  },
+  "exec:22": {
+   "trap": true
+  },
+  "exec:220": {
+   "result_word": "0x7fffffffffffffffffffff4c856839b3ffffff2b529481994000000000000000",
+   "trap": false
+  },
+  "exec:221": {
+   "result_word": "0x40058b49dce8b160685ea7f56fc7b592ffffff692d1494470000000100000000",
+   "trap": false
+  },
+  "exec:222": {
+   "result_word": "0x00000000b504f334c87f551a864e75b700000000800000007fffffffffffffff",
+   "trap": false
+  },
+  "exec:223": {
+   "result_word": "0x00000045346a0317ffffffff800000000000007a1729744900000000ffffffff",
+   "trap": false
+  },
+  "exec:224": {
+   "result_word": "0x3fffffffffffffff3c0f734d987615cb7fffffffffffffff0000000000000000",
+   "trap": false
+  },
+  "exec:225": {
+   "result_word": "0x000000eb80fc7d99ffffff85f955067c0000000000000080000000e40f6de0d6",
+   "trap": false
+  },
+  "exec:226": {
+   "result_word": "0x00000001000000000c891a6ca013e6b93fffffffffffffff7fffffffffffffff",
+   "trap": false
+  },
+  "exec:227": {
+   "result_word": "0x0000000080000000000000000000000300000086a214d1b30000008f58a936ca",
+   "trap": false
+  },
+  "exec:228": {
+   "result_word": "0x7ffffffffffffffeffffff7065c109e100000001000000008000000000000001",
+   "trap": false
+  },
+  "exec:229": {
+   "result_word": "0x00000022bfc13b0a7fffffffffffffffffffffffffffffff0000008e375e27d4",
+   "trap": false
+  },
+  "exec:23": {
+   "trap": true
+  },
+  "exec:230": {
+   "result_word": "0x3b222d258b62da7fffffffe1fc2fa5f4000000008000000000000000ffffffff",
+   "trap": false
+  },
+  "exec:231": {
+   "result_word": "0x7fffffffffffffff0000007ad5012444ffffff676a33bc1e000000c456e290de",
+   "trap": false
+  },
+  "exec:232": {
+   "trap": true
+  },
+  "exec:233": {
+   "result_word": "0x000000c56b149c640000000000000002ffffffffffffff80000000c6b703f4e2",
+   "trap": false
+  },
+  "exec:234": {
+   "result_word": "0x7fffffcf1196c4411c2b4462eb88180bb87d96bed4b944ef4945c6305e8b9436",
+   "trap": false
+  },
+  "exec:235": {
+   "result_word": "0x0aa05d2ce71895c1000000000000000100000000800000006f3f5ec772d7bcc7",
+   "trap": false
+  },
+  "exec:236": {
+   "result_word": "0xa82fdf75148874730f6486adf3c01be63fffffffffffffffffffffc267c218b8",
+   "trap": false
+  },
+  "exec:237": {
+   "trap": true
+  },
+  "exec:238": {
+   "result_word": "0xa77339ff9bf8895effffffbf42e0316e000000010000000063f3cbe84c17d9c1",
+   "trap": false
+  },
+  "exec:239": {
+   "trap": true
+  },
+  "exec:24": {
+   "result_word": "0xffffffffffffffcbffffffffffffffb2ffffffffffffffceffffffffffffff89",
+   "trap": false
+  },
+  "exec:240": {
+   "result_word": "0x534ff07b08eca41dc8bfd85fc92778de0000001c313ce50c7a9c9309951acdc3",
+   "trap": false
+  },
+  "exec:241": {
+   "result_word": "0x02e6af60263e974e61e6770d4023f93d0000000d24f0caa8000000401320b85f",
+   "trap": false
+  },
+  "exec:242": {
+   "trap": true
+  },
+  "exec:243": {
+   "result_word": "0xffffff6d2391a9447fffffffffffffffac27489bff16d6020000000100000000",
+   "trap": false
+  },
+  "exec:244": {
+   "result_word": "0x4b5e5879f4f4f5ddffffffffffffffff7ffffffffffffffeffffff4a3c7d31d6",
+   "trap": false
+  },
+  "exec:245": {
+   "result_word": "0x0399078ad30b4bb6ffffff22c205707800000000800000000000000000000003",
+   "trap": false
+  },
+  "exec:246": {
+   "result_word": "0xda8582814c5684358a616371372167b8000000000000007f2a81336ba9057103",
+   "trap": false
+  },
+  "exec:247": {
+   "result_word": "0x6ab3025b8239638b000000000000000318ea59ff8e2a6c1b8000000000000001",
+   "trap": false
+  },
+  "exec:248": {
+   "result_word": "0x0000009e73ca66387be5cf41a655cf1effffff696ff916d48000000000000001",
+   "trap": false
+  },
+  "exec:249": {
+   "result_word": "0x438a9a4dc7d89089000000007fffffff0000000080000000ffffffff80000000",
+   "trap": false
+  },
+  "exec:25": {
+   "result_word": "0xa9072bf1c3bfca769535f4e350e247c2f8c09d4f015e6e20807fff07f9e322e2",
+   "trap": false
+  },
+  "exec:250": {
+   "result_word": "0xa96861318990208a000000000000000309f405ecfac53b3b303a96793c98b6b7",
+   "trap": false
+  },
+  "exec:251": {
+   "result_word": "0xfc61130b294de456437d8d77a1a5dd893dd5443b6fa1b355ffffffffffffffff",
+   "trap": false
+  },
+  "exec:252": {
+   "trap": true
+  },
+  "exec:253": {
+   "result_word": "0x3726216fe842bfb6b7c08f78c47f0765000000000000007f000000e8ea2b1ca8",
+   "trap": false
+  },
+  "exec:254": {
+   "trap": true
+  },
+  "exec:255": {
+   "result_word": "0x0645031ad45422ab0000000080000000ffffffffffffff808000000000000000",
+   "trap": false
+  },
+  "exec:256": {
+   "result_word": "0x000000000000007f000000000000007f000000000000007f000000000000007f",
+   "trap": false
+  },
+  "exec:257": {
+   "result_word": "0x0504f7946eb5b5af0504f7946eb5b5af0504f7946eb5b5af0504f7946eb5b5af",
+   "trap": false
+  },
+  "exec:258": {
+   "result_word": "0x0000000000000002000000000000000200000000000000020000000000000002",
+   "trap": false
+  },
+  "exec:259": {
+   "result_word": "0xffffff6207e98caeffffff6207e98caeffffff6207e98caeffffff6207e98cae",
+   "trap": false
+  },
+  "exec:26": {
+   "trap": true
+  },
+  "exec:260": {
+   "result_word": "0xffffffffffffff80ffffffffffffff80ffffffffffffff80ffffffffffffff80",
+   "trap": false
+  },
+  "exec:261": {
+   "result_word": "0x000000007fffffff000000007fffffff000000007fffffff000000007fffffff",
+   "trap": false
+  },
+  "exec:262": {
+   "result_word": "0xde1c1153259c24ccde1c1153259c24ccde1c1153259c24ccde1c1153259c24cc",
+   "trap": false
+  },
+  "exec:263": {
+   "result_word": "0x1563eefe7ac749011563eefe7ac749011563eefe7ac749011563eefe7ac74901",
+   "trap": false
+  },
+  "exec:264": {
+   "result_word": "0x00000000b504f33300000000b504f33300000000b504f33300000000b504f333",
+   "trap": false
+  },
+  "exec:265": {
+   "result_word": "0x7441079143ed140f7441079143ed140f7441079143ed140f7441079143ed140f",
+   "trap": false
+  },
+  "exec:266": {
+   "result_word": "0x000000e4f1651e9e000000e4f1651e9e000000e4f1651e9e000000e4f1651e9e",
+   "trap": false
+  },
+  "exec:267": {
+   "result_word": "0x0000000000000003000000000000000300000000000000030000000000000003",
+   "trap": false
+  },
+  "exec:268": {
+   "result_word": "0x3fffffffffffffff3fffffffffffffff3fffffffffffffff3fffffffffffffff",
+   "trap": false
+  },
+  "exec:269": {
+   "result_word": "0x58213f7cd18ba91258213f7cd18ba91258213f7cd18ba91258213f7cd18ba912",
+   "trap": false
+  },
+  "exec:27": {
+   "trap": true
+  },
+  "exec:270": {
+   "result_word": "0x714825663a234e6e714825663a234e6e714825663a234e6e714825663a234e6e",
+   "trap": false
+  },
+  "exec:271": {
+   "result_word": "0x7ffffffffffffffe7ffffffffffffffe7ffffffffffffffe7ffffffffffffffe",
+   "trap": false
+  },
+  "exec:272": {
+   "result_word": "0xffffffff80000000ffffffff80000000ffffffff80000000ffffffff80000000",
+   "trap": false
+  },
+  "exec:273": {
+   "result_word": "0xca304d9a0c750aaeca304d9a0c750aaeca304d9a0c750aaeca304d9a0c750aae",
+   "trap": false
+  },
+  "exec:274": {
+   "result_word": "0x000000007fffffff000000007fffffff000000007fffffff000000007fffffff",
+   "trap": false
+  },
+  "exec:275": {
+   "result_word": "0x0000000000000000000000000000000000000000000000000000000000000000",
+   "trap": false
+  },
+  "exec:276": {
+   "result_word": "0x7fffffffffffffff7fffffffffffffff7fffffffffffffff7fffffffffffffff",
+   "trap": false
+  },
+  "exec:277": {
+   "result_word": "0x0000000080000000000000008000000000000000800000000000000080000000",
+   "trap": false
+  },
+  "exec:278": {
+   "result_word": "0x000000000000007f000000000000007f000000000000007f000000000000007f",
+   "trap": false
+  },
+  "exec:279": {
+   "result_word": "0x000000000000007f000000000000007f000000000000007f000000000000007f",
+   "trap": false
+  },
+  "exec:28": {
+   "result_word": "0xffffffffffffffd90000000000000063ffffffffffffffeeffffffffffffffd1",
+   "trap": false
+  },
+  "exec:280": {
+   "trap": true
+  },
+  "exec:281": {
+   "trap": true
+  },
+  "exec:282": {
+   "result_word": "0x8000000000000000800000000000000080000000000000008000000000000000",
+   "trap": false
+  },
+  "exec:283": {
+   "trap": true
+  },
+  "exec:284": {
+   "result_word": "0xfffffffffffffffdfffffffffffffffdfffffffffffffffdfffffffffffffffd",
+   "trap": false
+  },
+  "exec:285": {
+   "result_word": "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+   "trap": false
+  },
+  "exec:286": {
+   "result_word": "0x8000000000000000800000000000000080000000000000008000000000000000",
+   "trap": false
+  },
+  "exec:287": {
+   "trap": true
+  },
+  "exec:288": {
+   "trap": true
+  },
+  "exec:289": {
+   "trap": true
+  },
+  "exec:29": {
+   "result_word": "0x887e4c56c23ddead2775787ea6fcc3fd0389cd1c9fd6d2a621d969ff807fff07",
+   "trap": false
+  },
+  "exec:290": {
+   "trap": true
+  },
+  "exec:291": {
+   "result_word": "0x0000000000000001000000000000000100000000000000010000000000000001",
+   "trap": false
+  },
+  "exec:292": {
+   "trap": true
+  },
+  "exec:293": {
+   "result_word": "0x00000000b504f33300000000b504f33300000000b504f33300000000b504f333",
+   "trap": false
+  },
+  "exec:294": {
+   "result_word": "0x000000007fffffff000000007fffffff000000007fffffff000000007fffffff",
+   "trap": false
+  },
+  "exec:295": {
+   "trap": true
+  },
+  "exec:296": {
+   "result_word": "0x0000000002e05c0b0000000002e05c0b0000000002e05c0b0000000002e05c0b",
+   "trap": false
+  },
+  "exec:297": {
+   "trap": true
+  },
+  "exec:298": {
+   "result_word": "0x4000000000000000400000000000000040000000000000004000000000000000",
+   "trap": false
+  },
+  "exec:299": {
+   "trap": true
+  },
+  "exec:3": {
+   "trap": true
+  },
+  "exec:30": {
+   "trap": true
+  },
+  "exec:300": {
+   "result_word": "0x7fffffff000000007fffffff000000007fffffff000000007fffffff00000000",
+   "trap": false
+  },
+  "exec:301": {
+   "trap": true
+  },
+  "exec:302": {
+   "result_word": "0xc000000000000000c000000000000000c000000000000000c000000000000000",
+   "trap": false
+  },
+  "exec:303": {
+   "trap": true
+  },
+  "exec:304": {
+   "result_word": "0x0000000000000004000000000000000400000000000000040000000000000004",
+   "trap": false
+  },
+  "exec:305": {
+   "result_word": "0x0000000000000001000000000000000100000000000000010000000000000001",
+   "trap": false
+  },
+  "exec:306": {
+   "result_word": "0x0000000000000000000000000000000000000000000000000000000000000000",
+   "trap": false
+  },
+  "exec:307": {
+   "result_word": "0x0000000000000001000000000000000100000000000000010000000000000001",
+   "trap": false
+  },
+  "exec:308": {
+   "result_word": "0x7fffffffffffffff000000000000000500000000000000060000000000000007",
+   "trap": false
+  },
+  "exec:309": {
+   "result_word": "0x8000000000000000000000000000000100000000000000020000000000000003",
+   "trap": false
+  },
+  "exec:31": {
+   "trap": true
+  },
+  "exec:310": {
+   "trap": true
+  },
+  "exec:311": {
+   "result_word": "0x8000000000000000000000000000000500000000000000060000000000000007",
+   "trap": false
+  },
+  "exec:312": {
+   "result_word": "0xe040e0011d2d021e011500010f2f2aee0605f52bf411d91b202ef6ea083400cb",
+   "trap": false
+  },
+  "exec:313": {
+   "result_word": "0xe040e0010f2b110d0cfbf81a10fbd81e00ca1ef133ebd7cd33ed06f8fc0410ff",
+   "trap": false
+  },
+  "exec:314": {
+   "result_word": "0xfb7f0c337f28411e016e1512f529030a2a0a4f4015290220692b3ee14f233258",
+   "trap": false
+  },
+  "exec:315": {
+   "result_word": "0xfb7f0c333622f4f368ea60222c4e0402181e4448443730fd4e1824ff123233fe",
+   "trap": false
+  },
+  "exec:316": {
+   "result_word": "0xe506e506060606060606ed0606e90600060606c7060606fad706e706f1060606",
+   "trap": false
+  },
+  "exec:317": {
+   "result_word": "0xe506e50606e706e7060606facee905e6010006f105f4f7060203dd06060206d6",
+   "trap": false
+  },
+  "exec:318": {
+   "result_word": "0xe040e000fc1303f3e40b2039e70608f31dfbfa18d62aff04eb042303e2e01eff",
+   "trap": false
+  },
+  "exec:319": {
+   "result_word": "0xe040e0002dfbfcf0e809ecf7eff406f826f2dc081d30f71bc3093009eb151809",
+   "trap": false
+  },
+  "exec:32": {
+   "result_word": "0xffffffffa8e55e5c000000005b01704c000000002f7b98d70000000050d9f375",
+   "trap": false
+  },
+  "exec:320": {
+   "trap": true
+  },
+  "exec:321": {
+   "trap": true
+  },
+  "exec:322": {
+   "trap": true
+  },
+  "exec:323": {
+   "trap": true
+  },
+  "exec:324": {
+   "trap": true
+  },
+  "exec:325": {
+   "trap": true
+  },
+  "exec:326": {
+   "trap": true
+  },
+  "exec:327": {
+   "trap": true
+  },
+  "exec:328": {
+   "trap": true
+  },
+  "exec:329": {
+   "trap": true
+  },
+  "exec:33": {
+   "result_word": "0x800000007fffffffffffffff000000072a9231f815ca64656a015b2f16a8ecdc",
+   "trap": false
+  },
+  "exec:330": {
+   "result_word": "0x0303030303030303030303030303030303030303030303030303030303030303",
+   "trap": false
+  },
+  "exec:331": {
+   "result_word": "0x0303030303030303030303030303030303030303030303030303030303030303",
+   "trap": false
+  },
+  "exec:332": {
+   "result_word": "0x7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f",
+   "trap": false
+  },
+  "exec:333": {
+   "trap": true
+  },
+  "exec:334": {
+   "trap": true
+  },
+  "exec:335": {
+   "trap": true
+  },
+  "exec:336": {
+   "trap": true
+  },
+  "exec:337": {
+   "trap": true
+  },
+  "exec:338": {
+   "result_word": "0x0000000000000000000000000000000000000000000000000000000000000000",
+   "trap": false
+  },
+  "exec:339": {
+   "result_word": "0x0000000000000000000000000000000000000000000000000000000000000000",
+   "trap": false
+  },
+  "exec:34": {
+   "trap": true
+  },
+  "exec:340": {
+   "result_word": "0x8080808080808080808080808080808080808080808080808080808080808080",
+   "trap": false
+  },
+  "exec:341": {
+   "result_word": "0x8080808080808080808080808080808080808080808080808080808080808080",
+   "trap": false
+  },
+  "exec:342": {
+   "result_word": "0x0000000000000000000000000000000000000000000000000000000000000000",
+   "trap": false
+  },
+  "exec:343": {
+   "result_word": "0x0000000000000000000000000000000000000000000000000000000000000000",
+   "trap": false
+  },
+  "exec:344": {
+   "trap": true
+  },
+  "exec:345": {
+   "trap": true
+  },
+  "exec:346": {
+   "trap": true
+  },
+  "exec:347": {
+   "trap": true
+  },
+  "exec:348": {
+   "trap": true
+  },
+  "exec:349": {
+   "trap": true
+  },
+  "exec:35": {
+   "trap": true
+  },
+  "exec:350": {
+   "trap": true
+  },
+  "exec:351": {
+   "trap": true
+  },
+  "exec:352": {
+   "result_word": "0x0100000000000000000000000000000000000000000000000000000000000000",
+   "trap": false
+  },
+  "exec:353": {
+   "trap": true
+  },
+  "exec:354": {
+   "trap": true
+  },
+  "exec:355": {
+   "trap": true
+  },
+  "exec:356": {
+   "trap": true
+  },
+  "exec:357": {
+   "trap": true
+  },
+  "exec:358": {
+   "trap": true
+  },
+  "exec:359": {
+   "trap": true
+  },
+  "exec:36": {
+   "result_word": "0x0000000030f0d30300000000348a9924ffffffffebc94e480000000071f35fa9",
+   "trap": false
+  },
+  "exec:360": {
+   "trap": true
+  },
+  "exec:361": {
+   "trap": true
+  },
+  "exec:362": {
+   "trap": true
+  },
+  "exec:363": {
+   "trap": true
+  },
+  "exec:364": {
+   "trap": true
+  },
+  "exec:365": {
+   "trap": true
+  },
+  "exec:366": {
+   "result_word": "0x8080808080808080808080808080808080808080808080808080808080808080",
+   "trap": false
+  },
+  "exec:367": {
+   "trap": true
+  },
+  "exec:368": {
+   "result_word": "0x0ece83e0d457ec248f335de99a9c9484216aec25e053d8b4a63340fa230cf991",
+   "trap": false
+  },
+  "exec:369": {
+   "result_word": "0x5361d6381b5dde96da6cc83c80da0c86f9c0834c38601f80dbddc46eb9df1978",
+   "trap": false
+  },
+  "exec:37": {
+   "result_word": "0x8c4b5a4435e6f3106076f1d46eb62415800000007fffffffffffffff00000007",
+   "trap": false
+  },
+  "exec:370": {
+   "result_word": "0x22e7a240b35cdd257e8c3cc555ad10801cf36734019760792132641bbc9d8d7f",
+   "trap": false
+  },
+  "exec:371": {
+   "result_word": "0x15b0095166e9d9cf287637ea094e21b7e7afc4e477c1a44d8f0ca7ec0ca7ef13",
+   "trap": false
+  },
+  "exec:372": {
+   "result_word": "0xae0b0ecfdd5487828dfcd5a3a2d1fed164b38ceeee4ca7afcb8d3b84bf9571ed",
+   "trap": false
+  },
+  "exec:373": {
+   "result_word": "0x89b6850b4207b3d0881bad4a99a0cb4e28ece9741f34181449863078b62444cf",
+   "trap": false
+  },
+  "exec:374": {
+   "result_word": "0xcc13032d65265613cacffcc3ff0d38b29c21752834a0b3083f103735ac831e11",
+   "trap": false
+  },
+  "exec:375": {
+   "result_word": "0x3c12aebe2a44e9b6881664427d8dccdbbf686a60b7b44a64cfd0a4509ad8f98c",
+   "trap": false
+  },
+  "exec:376": {
+   "result_word": "0x8000001f11a65046c7fff161494e98a392c19791285aabad47c4665e0d9ab9c8",
+   "trap": false
+  },
+  "exec:377": {
+   "result_word": "0x807f05057f8080807175bcf05b118f3a1fe91fdbaf3f3f285f6e53c5589847fd",
+   "trap": false
+  },
+  "exec:378": {
+   "result_word": "0xec14f9f8ececec146c9cf44c3cd4d307109eadb82399da4a4ff3bb070aa41f50",
+   "trap": false
+  },
+  "exec:379": {
+   "result_word": "0x7f8000017f7f7f80019684e1f3b596c196b84777c15edac7453f5ca210ec5c53",
+   "trap": false
+  },
+  "exec:38": {
+   "trap": true
+  },
+  "exec:380": {
+   "result_word": "0x03800380807f0380c7e9c2fc6a26084a022121fe776d39e1d2bb5daf46d3bc19",
+   "trap": false
+  },
+  "exec:381": {
+   "result_word": "0x9b9d9c9c9d9c9c9d027362a9e396c53fe8092e5d219077d2b12304eb77fe09ea",
+   "trap": false
+  },
+  "exec:382": {
+   "result_word": "0x855eb579fcb9f01f807f0505807f807f27c67c9d7733fc10ca663604c61b2e84",
+   "trap": false
+  },
+  "exec:383": {
+   "result_word": "0xd8fcf6e5ce1c7f33ec14f9f81414ecec2ac40388f17a6407e6e2c43208ec020e",
+   "trap": false
+  },
+  "exec:384": {
+   "result_word": "0xbeaf7244fc8622817f8000017f8080804b607d2e4a51f1942669afc309c4e683",
+   "trap": false
+  },
+  "exec:385": {
+   "result_word": "0x8954ebb569da6e280380038003038003f4a215a463c06f0605004c1cc2560f7c",
+   "trap": false
+  },
+  "exec:386": {
+   "result_word": "0x42913dbc6d8eb8909b9d9c9c9c9b9c9cdf386f37a3f7ec1a2fab7f11f532e3ce",
+   "trap": false
+  },
+  "exec:387": {
+   "result_word": "0x4089bbe699354c5ee77b2eda099ae6a6807f05057f7f808022c86e8fb29c452a",
+   "trap": false
+  },
+  "exec:388": {
+   "result_word": "0x385ec1f2275a694ef1162d384b4b606fec14f9f814ec1414cbfdf518dc7cd8bf",
+   "trap": false
+  },
+  "exec:389": {
+   "result_word": "0xff7be5604d5b8bf9305c15908844d1067f8000017f7f80803ca967da16871179",
+   "trap": false
+  },
+  "exec:39": {
+   "trap": true
+  },
+  "exec:390": {
+   "result_word": "0x7ea26551be35c49e7dea64781c485a7b038003808003808000107709976b611b",
+   "trap": false
+  },
+  "exec:391": {
+   "result_word": "0x5664616051b0846c139026e438a9fd0d9b9d9c9c9d9c9c9c0dd2816837bb2f27",
+   "trap": false
+  },
+  "exec:392": {
+   "result_word": "0xa348c836f636e3f0572701da0183f607d731458a69c426d3807f05057f7f807f",
+   "trap": false
+  },
+  "exec:393": {
+   "result_word": "0xadfcb662902f589fb16835592c5b17a312f1e4b56bed184bec14f9f8ec141414",
+   "trap": false
+  },
+  "exec:394": {
+   "result_word": "0x71463fe3b29fe7b040a93502d8882cad507487254f4529d07f8000017f80807f",
+   "trap": false
+  },
+  "exec:395": {
+   "result_word": "0xeec1881fc66def912f1f7251417b7e9242b45f2b31e8a54c0380038003808080",
+   "trap": false
+  },
+  "exec:396": {
+   "result_word": "0xb1260b2c10625e2ac81edeb7b606bc29d392a0fc8297e0ce9b9d9c9c9c9c9c9c",
+   "trap": false
+  },
+  "exec:4": {
+   "result_word": "0x000000000000000b00000000000000130000000000000035000000000000004f",
+   "trap": false
+  },
+  "exec:40": {
+   "result_word": "0x0000007f828d31cdd61a3f0ee7043affb5d07094d3644035fffffe20acc45754",
+   "trap": false
+  },
+  "exec:41": {
+   "result_word": "0xf2a2c13bd8c5f56700000000b504f3368000006b896573c1b7e8f9f71c057c09",
+   "trap": false
+  },
+  "exec:42": {
+   "result_word": "0x0000000882d1e7e594b6ff7536b9a2ea000000cbdf8e554a831ff8170166bc15",
+   "trap": false
+  },
+  "exec:43": {
+   "result_word": "0xffffffdc40be39408383e99d1baf8ea625abab7cda7d2a5effffff18a8c93846",
+   "trap": false
+  },
+  "exec:44": {
+   "result_word": "0xa13627fd056d92930738884477f701c58000000000000100f11508040bcdadbc",
+   "trap": false
+  },
+  "exec:45": {
+   "result_word": "0x0000000000000100ffffff11f2176022e3d0a401c362b20a4000000100000000",
+   "trap": false
+  },
+  "exec:46": {
+   "result_word": "0x1eb055c90c3ff2adffffffff80000005000000222fbbb15bfae23c0e786f6bd7",
+   "trap": false
+  },
+  "exec:47": {
+   "trap": true
+  },
+  "exec:48": {
+   "result_word": "0xf4d1918aa02fd428ffffff908fb8f57ff1cd64b2c92ece7c8000000000000002",
+   "trap": false
+  },
+  "exec:49": {
+   "trap": true
+  },
+  "exec:5": {
+   "result_word": "0x77d41c33807fff07afcf116da6f2a22702e0629ea74af3a3ed0a918b965bf540",
+   "trap": false
+  },
+  "exec:50": {
+   "trap": true
+  },
+  "exec:51": {
+   "trap": true
+  },
+  "exec:52": {
+   "trap": true
+  },
+  "exec:53": {
+   "result_word": "0x800000a9f1e0b517000000b6271e68c180000000ffffffff000000010000007f",
+   "trap": false
+  },
+  "exec:54": {
+   "result_word": "0xffffffff800000ff3ffffffffffffffdffffff116fdf8e0640000000fffffffe",
+   "trap": false
+  },
+  "exec:55": {
+   "result_word": "0x000000010000007fb75148b9e852f7d13379134ca766033b4906b0dfeef20ee8",
+   "trap": false
+  },
+  "exec:56": {
+   "trap": true
+  },
+  "exec:57": {
+   "trap": true
+  },
+  "exec:58": {
+   "trap": true
+  },
+  "exec:59": {
+   "trap": true
+  },
+  "exec:6": {
+   "trap": true
+  },
+  "exec:60": {
+   "result_word": "0xde86f65abdc4818fd2a8b07a31265bb5281292ac6b84a5d000000000b504f331",
+   "trap": false
+  },
+  "exec:61": {
+   "trap": true
+  },
+  "exec:62": {
+   "trap": true
+  },
+  "exec:63": {
+   "result_word": "0x000000775e838a2f400000007fffffff248fe78ea19f915118dd2e660525e45b",
+   "trap": false
+  },
+  "exec:64": {
+   "trap": true
+  },
+  "exec:65": {
+   "trap": true
+  },
+  "exec:66": {
+   "trap": true
+  },
+  "exec:67": {
+   "trap": true
+  },
+  "exec:68": {
+   "trap": true
+  },
+  "exec:69": {
+   "trap": true
+  },
+  "exec:7": {
+   "trap": true
+  },
+  "exec:70": {
+   "result_word": "0x000000000000000a000000038918c0040000355970323a0000001fb992559300",
+   "trap": false
+  },
+  "exec:71": {
+   "trap": true
+  },
+  "exec:72": {
+   "trap": true
+  },
+  "exec:73": {
+   "trap": true
+  },
+  "exec:74": {
+   "trap": true
+  },
+  "exec:75": {
+   "trap": true
+  },
+  "exec:76": {
+   "trap": true
+  },
+  "exec:77": {
+   "trap": true
+  },
+  "exec:78": {
+   "trap": true
+  },
+  "exec:79": {
+   "trap": true
+  },
+  "exec:8": {
+   "result_word": "0xfffffffffffffff8ffffffffffffffb80000000000000018ffffffffffffffa2",
+   "trap": false
+  },
+  "exec:80": {
+   "trap": true
+  },
+  "exec:81": {
+   "trap": true
+  },
+  "exec:82": {
+   "trap": true
+  },
+  "exec:83": {
+   "trap": true
+  },
+  "exec:84": {
+   "trap": true
+  },
+  "exec:85": {
+   "trap": true
+  },
+  "exec:86": {
+   "trap": true
+  },
+  "exec:87": {
+   "trap": true
+  },
+  "exec:88": {
+   "trap": true
+  },
+  "exec:89": {
+   "result_word": "0xffffffff8000000000300000000000000000000000010000000000000000000c",
+   "trap": false
+  },
+  "exec:9": {
+   "result_word": "0x4616fa396408f92b807fff078d1bb5988317df09966f0bb7ae239c533e8abb8b",
+   "trap": false
+  },
+  "exec:90": {
+   "trap": true
+  },
+  "exec:91": {
+   "result_word": "0xffffffff80000000ffffffff00000000fffec00000000000fffffffc80000000",
+   "trap": false
+  },
+  "exec:92": {
+   "trap": true
+  },
+  "exec:93": {
+   "result_word": "0xfffffffffffffff00000000000000000ffe40000000000000000000200000000",
+   "trap": false
+  },
+  "exec:94": {
+   "trap": true
+  },
+  "exec:95": {
+   "trap": true
+  },
+  "exec:96": {
+   "trap": true
+  },
+  "exec:97": {
+   "trap": true
+  },
+  "exec:98": {
+   "trap": true
+  },
+  "exec:99": {
+   "result_word": "0xfe000000000000000000000000000003000000000000000c0000000400000000",
+   "trap": false
+  },
+  "initial:0": {
+   "state": "0x00000000006f06a14c67d06a274fc4c5f73f6128746c975632c3b337d3b7cf94add5c4f5fd"
+  },
+  "initial:1": {
+   "state": "0x00000000006f06a14c67d06a274fc4c5f73f6128746c975632c3b337d3b7cf94add5c4f5fd"
+  },
+  "initial:2": {
+   "state": "0x00000000000cc85c6ae3fb7dcf43ae6250b2726bc3d86c5951739fde8331c07c6cce99fb60"
+  },
+  "initial:3": {
+   "state": "0x00000000000cc85c6ae3fb7dcf43ae6250b2726bc3d86c5951739fde8331c07c6cce99fb60"
+  },
+  "initial:4": {
+   "state": "0x0000000000e85dd4000fe5ab46d6eaca170d186b10602729a6a9c631aa598ad1ff5be483c5"
+  },
+  "initial:5": {
+   "state": "0x0000000000e85dd4000fe5ab46d6eaca170d186b10602729a6a9c631aa598ad1ff5be483c5"
+  },
+  "initial:6": {
+   "state": "0x00000000005ac03b94b0ee77dd9fdff012d2a3d1a2c3f60cc88dea2e815614a4fa8f1c8777"
+  },
+  "initial:7": {
+   "state": "0x00000000005ac03b94b0ee77dd9fdff012d2a3d1a2c3f60cc88dea2e815614a4fa8f1c8777"
+  },
+  "initial:8": {
+   "state": "0x0000000000123487fa4618c94e70a690ccdcac28cca58f78ed27267ae8cb756f99e32c5984"
+  },
+  "initial:9": {
+   "state": "0x0000000000123487fa4618c94e70a690ccdcac28cca58f78ed27267ae8cb756f99e32c5984"
+  },
+  "negative:0": {
+   "accept": false
+  },
+  "negative:1": {
+   "accept": false
+  },
+  "negative:10": {
+   "accept": false
+  },
+  "negative:11": {
+   "accept": false
+  },
+  "negative:12": {
+   "accept": false
+  },
+  "negative:13": {
+   "accept": false
+  },
+  "negative:14": {
+   "accept": false
+  },
+  "negative:15": {
+   "accept": false
+  },
+  "negative:16": {
+   "accept": false
+  },
+  "negative:17": {
+   "accept": false
+  },
+  "negative:18": {
+   "accept": false
+  },
+  "negative:19": {
+   "accept": false
+  },
+  "negative:2": {
+   "accept": false
+  },
+  "negative:20": {
+   "accept": false
+  },
+  "negative:21": {
+   "accept": false
+  },
+  "negative:22": {
+   "accept": false
+  },
+  "negative:23": {
+   "accept": false
+  },
+  "negative:24": {
+   "accept": false
+  },
+  "negative:25": {
+   "accept": false
+  },
+  "negative:26": {
+   "accept": false
+  },
+  "negative:27": {
+   "accept": false
+  },
+  "negative:28": {
+   "accept": false
+  },
+  "negative:29": {
+   "accept": false
+  },
+  "negative:3": {
+   "accept": false
+  },
+  "negative:30": {
+   "accept": false
+  },
+  "negative:31": {
+   "accept": false
+  },
+  "negative:32": {
+   "accept": false
+  },
+  "negative:33": {
+   "accept": false
+  },
+  "negative:34": {
+   "accept": false
+  },
+  "negative:35": {
+   "accept": false
+  },
+  "negative:36": {
+   "accept": false
+  },
+  "negative:37": {
+   "accept": false
+  },
+  "negative:38": {
+   "accept": false
+  },
+  "negative:39": {
+   "accept": false
+  },
+  "negative:4": {
+   "accept": false
+  },
+  "negative:40": {
+   "accept": false
+  },
+  "negative:41": {
+   "accept": false
+  },
+  "negative:42": {
+   "accept": false
+  },
+  "negative:43": {
+   "accept": false
+  },
+  "negative:44": {
+   "accept": false
+  },
+  "negative:45": {
+   "accept": false
+  },
+  "negative:46": {
+   "accept": false
+  },
+  "negative:47": {
+   "accept": false
+  },
+  "negative:48": {
+   "accept": false
+  },
+  "negative:49": {
+   "accept": false
+  },
+  "negative:5": {
+   "accept": false
+  },
+  "negative:50": {
+   "accept": false
+  },
+  "negative:51": {
+   "accept": false
+  },
+  "negative:52": {
+   "accept": false
+  },
+  "negative:53": {
+   "accept": false
+  },
+  "negative:54": {
+   "accept": false
+  },
+  "negative:55": {
+   "accept": false
+  },
+  "negative:6": {
+   "accept": false
+  },
+  "negative:7": {
+   "accept": false
+  },
+  "negative:8": {
+   "accept": false
+  },
+  "negative:9": {
+   "accept": false
+  },
+  "output:0": {
+   "commitment": "0x4b6e753f7f574765aff4ec56ede47f83361f1bd597444acbfc85af1daf1515c2"
+  },
+  "output:1": {
+   "commitment": "0x0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "output:2": {
+   "commitment": "0x0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "output:3": {
+   "commitment": "0x0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "output:4": {
+   "commitment": "0x0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "positive:0": {
+   "accept": true
+  },
+  "positive:1": {
+   "accept": true
+  },
+  "positive:10": {
+   "accept": true
+  },
+  "positive:11": {
+   "accept": true
+  },
+  "positive:12": {
+   "accept": true
+  },
+  "positive:13": {
+   "accept": true
+  },
+  "positive:14": {
+   "accept": true
+  },
+  "positive:15": {
+   "accept": true
+  },
+  "positive:16": {
+   "accept": true
+  },
+  "positive:17": {
+   "accept": true
+  },
+  "positive:18": {
+   "accept": true
+  },
+  "positive:19": {
+   "accept": true
+  },
+  "positive:2": {
+   "accept": true
+  },
+  "positive:20": {
+   "accept": true
+  },
+  "positive:21": {
+   "accept": true
+  },
+  "positive:22": {
+   "accept": true
+  },
+  "positive:23": {
+   "accept": true
+  },
+  "positive:24": {
+   "accept": true
+  },
+  "positive:25": {
+   "accept": true
+  },
+  "positive:26": {
+   "accept": true
+  },
+  "positive:27": {
+   "accept": true
+  },
+  "positive:28": {
+   "accept": true
+  },
+  "positive:29": {
+   "accept": true
+  },
+  "positive:3": {
+   "accept": true
+  },
+  "positive:30": {
+   "accept": true
+  },
+  "positive:31": {
+   "accept": true
+  },
+  "positive:32": {
+   "accept": true
+  },
+  "positive:33": {
+   "accept": true
+  },
+  "positive:34": {
+   "accept": true
+  },
+  "positive:35": {
+   "accept": true
+  },
+  "positive:36": {
+   "accept": true
+  },
+  "positive:37": {
+   "accept": true
+  },
+  "positive:38": {
+   "accept": true
+  },
+  "positive:39": {
+   "accept": true
+  },
+  "positive:4": {
+   "accept": true
+  },
+  "positive:40": {
+   "accept": true
+  },
+  "positive:41": {
+   "accept": true
+  },
+  "positive:42": {
+   "accept": true
+  },
+  "positive:43": {
+   "accept": true
+  },
+  "positive:44": {
+   "accept": true
+  },
+  "positive:45": {
+   "accept": true
+  },
+  "positive:46": {
+   "accept": true
+  },
+  "positive:47": {
+   "accept": true
+  },
+  "positive:48": {
+   "accept": true
+  },
+  "positive:49": {
+   "accept": true
+  },
+  "positive:5": {
+   "accept": true
+  },
+  "positive:50": {
+   "accept": true
+  },
+  "positive:51": {
+   "accept": true
+  },
+  "positive:52": {
+   "accept": true
+  },
+  "positive:53": {
+   "accept": true
+  },
+  "positive:54": {
+   "accept": true
+  },
+  "positive:55": {
+   "accept": true
+  },
+  "positive:56": {
+   "accept": true
+  },
+  "positive:57": {
+   "accept": true
+  },
+  "positive:58": {
+   "accept": true
+  },
+  "positive:59": {
+   "accept": true
+  },
+  "positive:6": {
+   "accept": true
+  },
+  "positive:60": {
+   "accept": true
+  },
+  "positive:61": {
+   "accept": true
+  },
+  "positive:62": {
+   "accept": true
+  },
+  "positive:63": {
+   "accept": true
+  },
+  "positive:64": {
+   "accept": true
+  },
+  "positive:65": {
+   "accept": true
+  },
+  "positive:66": {
+   "accept": true
+  },
+  "positive:67": {
+   "accept": true
+  },
+  "positive:68": {
+   "accept": true
+  },
+  "positive:69": {
+   "accept": true
+  },
+  "positive:7": {
+   "accept": true
+  },
+  "positive:70": {
+   "accept": true
+  },
+  "positive:8": {
+   "accept": true
+  },
+  "positive:9": {
+   "accept": true
+  }
+ },
+ "counts": {
+  "decode": 177,
+  "exec": 397,
+  "initial": 10,
+  "negative": 56,
+  "output": 5,
+  "positive": 71
+ },
+ "kit_version": 1,
+ "source": "vectors/qvm2-vectors.json",
+ "spec_id": "0x17ba1b3726bfcf26541b339342696c0ebd42ee04b357b9968cdb61f7b323034b",
+ "spec_sha256": "75db74a4946e723efabe0601c4ff5fc026705dfd2a44bdcd91f012f033aa4de1",
+ "vectors_sha256": "ff2befce41afe2ebc82280141372c3250716a781c8f66047db5ab59a74638f90",
+ "why": {
+  "decode:0": "v1: HALT L=1 a=0",
+  "decode:1": "v1: HALT L=32 (upper bound)",
+  "decode:10": "v1: COPY unused b nonzero",
+  "decode:100": "CLAMP: p = 2^24",
+  "decode:101": "CLAMP: last immediate byte nonzero",
+  "decode:102": "CLAMP: first reserved immediate byte imm[0] nonzero",
+  "decode:103": "RMAX: valid, fields at their maxima",
+  "decode:104": "RMAX: a = 2^24",
+  "decode:105": "RMAX: unused b nonzero",
+  "decode:106": "RMAX: c = 2^24",
+  "decode:107": "RMAX: unused p nonzero",
+  "decode:108": "RMAX: last immediate byte nonzero",
+  "decode:109": "RMAX: first reserved immediate byte imm[0] nonzero",
+  "decode:11": "v1: HALT used a = 2^24",
+  "decode:110": "RSUM: valid, fields at their maxima",
+  "decode:111": "RSUM: a = 2^24",
+  "decode:112": "RSUM: unused b nonzero",
+  "decode:113": "RSUM: c = 2^24",
+  "decode:114": "RSUM: unused p nonzero",
+  "decode:115": "RSUM: last immediate byte nonzero",
+  "decode:116": "RSUM: first reserved immediate byte imm[0] nonzero",
+  "decode:117": "SPLAT: valid, fields at their maxima",
+  "decode:118": "SPLAT: a = 2^24",
+  "decode:119": "SPLAT: unused b nonzero",
+  "decode:12": "v1: COPY used a = 2^24",
+  "decode:120": "SPLAT: c = 2^24",
+  "decode:121": "SPLAT: unused p nonzero",
+  "decode:122": "SPLAT: last immediate byte nonzero",
+  "decode:123": "SPLAT: first reserved immediate byte imm[0] nonzero",
+  "decode:124": "ISQRT: valid, fields at their maxima",
+  "decode:125": "ISQRT: a = 2^24",
+  "decode:126": "ISQRT: unused b nonzero",
+  "decode:127": "ISQRT: c = 2^24",
+  "decode:128": "ISQRT: unused p nonzero",
+  "decode:129": "ISQRT: last immediate byte nonzero",
+  "decode:13": "v1: DOT used c = 2^24",
+  "decode:130": "ISQRT: first reserved immediate byte imm[0] nonzero",
+  "decode:131": "RECIP: valid, fields at their maxima",
+  "decode:132": "RECIP: a = 2^24",
+  "decode:133": "RECIP: unused b nonzero",
+  "decode:134": "RECIP: c = 2^24",
+  "decode:135": "RECIP: unused p nonzero",
+  "decode:136": "RECIP: last immediate byte nonzero",
+  "decode:137": "RECIP: first reserved immediate byte imm[1] nonzero",
+  "decode:138": "ADDRQ: valid, fields at their maxima",
+  "decode:139": "ADDRQ: a = 2^24",
+  "decode:14": "v1: REQUANT unused b nonzero",
+  "decode:140": "ADDRQ: b = 2^24",
+  "decode:141": "ADDRQ: c = 2^24",
+  "decode:142": "ADDRQ: p = 2^24",
+  "decode:143": "ADDRQ: last immediate byte nonzero",
+  "decode:144": "ADDRQ: first reserved immediate byte imm[0] nonzero",
+  "decode:145": "HALT: valid, L = 32",
+  "decode:146": "REQUANT lo = 1 > hi = 0",
+  "decode:147": "REQUANT lo = hi = -128",
+  "decode:148": "HALT: first reserved immediate byte imm[1] nonzero",
+  "decode:149": "WIDEN v=0 st=0",
+  "decode:15": "v1: HALT unused b nonzero",
+  "decode:150": "NARROW v=0 st=0",
+  "decode:151": "WIDEN v=0 st=28",
+  "decode:152": "NARROW v=0 st=28",
+  "decode:153": "WIDEN v=0 st=32",
+  "decode:154": "NARROW v=0 st=32",
+  "decode:155": "WIDEN st=2",
+  "decode:156": "NARROW st=2",
+  "decode:157": "WIDEN v=1 st=4",
+  "decode:158": "NARROW v=1 st=4",
+  "decode:159": "WIDEN v=1 st=8",
+  "decode:16": "v1: HALT unused c nonzero",
+  "decode:160": "NARROW v=1 st=8",
+  "decode:161": "WIDEN v=2",
+  "decode:162": "NARROW v=2",
+  "decode:163": "SHR k=0",
+  "decode:164": "RECIP k=0",
+  "decode:165": "SHR k=63",
+  "decode:166": "RECIP k=63",
+  "decode:167": "SHR k=64",
+  "decode:168": "RECIP k=64",
+  "decode:169": "SHR k=255",
+  "decode:17": "v1: DOT used a >= 2^24",
+  "decode:170": "RECIP k=255",
+  "decode:171": "opcode 0x00",
+  "decode:172": "opcode 0x05",
+  "decode:173": "opcode 0x0f",
+  "decode:174": "opcode 0x1d",
+  "decode:175": "opcode 0x20",
+  "decode:176": "opcode 0xff",
+  "decode:18": "v1: HALT L=0",
+  "decode:19": "v1: HALT L=33",
+  "decode:2": "v1: COPY 0 -> 0",
+  "decode:20": "v1: HALT reserved imm[1] set",
+  "decode:21": "v1: COPY reserved imm[1] set",
+  "decode:22": "v1: DOT lane=8",
+  "decode:23": "v1: DOT reserved imm[5] set",
+  "decode:24": "v1: REQUANT sh=31",
+  "decode:25": "v1: REQUANT sh=-32",
+  "decode:26": "v1: REQUANT lo > hi",
+  "decode:27": "v1: REQUANT reserved imm[10] set",
+  "decode:28": "v1: REQUANT blk=4",
+  "decode:29": "v1: HALT reserved byte 31 set",
+  "decode:3": "v1: COPY a=5 c=7",
+  "decode:30": "v1: COPY reserved byte 31 set",
+  "decode:31": "v1: DOT reserved byte 31 set",
+  "decode:32": "v1: REQUANT reserved byte 31 set",
+  "decode:33": "COPY: valid, fields at their maxima",
+  "decode:34": "COPY: a = 2^24",
+  "decode:35": "COPY: unused b nonzero",
+  "decode:36": "COPY: c = 2^24",
+  "decode:37": "COPY: unused p nonzero",
+  "decode:38": "COPY: last immediate byte nonzero",
+  "decode:39": "COPY: first reserved immediate byte imm[0] nonzero",
+  "decode:4": "v1: DOT lane=7 s16 extremes",
+  "decode:40": "DOT: valid, fields at their maxima",
+  "decode:41": "DOT: a = 2^24",
+  "decode:42": "DOT: b = 2^24",
+  "decode:43": "DOT: c = 2^24",
+  "decode:44": "DOT: unused p nonzero",
+  "decode:45": "DOT: last immediate byte nonzero",
+  "decode:46": "DOT: first reserved immediate byte imm[5] nonzero",
+  "decode:47": "REQUANT: valid, fields at their maxima",
+  "decode:48": "REQUANT: a = 2^24",
+  "decode:49": "REQUANT: unused b nonzero",
+  "decode:5": "v1: DOT lane=0 woff=-1",
+  "decode:50": "REQUANT: c = 2^24",
+  "decode:51": "REQUANT: unused p nonzero",
+  "decode:52": "REQUANT: last immediate byte nonzero",
+  "decode:53": "REQUANT: first reserved immediate byte imm[10] nonzero",
+  "decode:54": "WIDEN: valid, fields at their maxima",
+  "decode:55": "WIDEN: a = 2^24",
+  "decode:56": "WIDEN: unused b nonzero",
+  "decode:57": "WIDEN: c = 2^24",
+  "decode:58": "WIDEN: unused p nonzero",
+  "decode:59": "WIDEN: last immediate byte nonzero",
+  "decode:6": "v1: REQUANT s32/s8/s16 extremes",
+  "decode:60": "WIDEN: first reserved immediate byte imm[2] nonzero",
+  "decode:61": "NARROW: valid, fields at their maxima",
+  "decode:62": "NARROW: a = 2^24",
+  "decode:63": "NARROW: unused b nonzero",
+  "decode:64": "NARROW: c = 2^24",
+  "decode:65": "NARROW: unused p nonzero",
+  "decode:66": "NARROW: last immediate byte nonzero",
+  "decode:67": "NARROW: first reserved immediate byte imm[2] nonzero",
+  "decode:68": "ADD: valid, fields at their maxima",
+  "decode:69": "ADD: a = 2^24",
+  "decode:7": "v1: REQUANT upper bounds, lo=hi",
+  "decode:70": "ADD: b = 2^24",
+  "decode:71": "ADD: c = 2^24",
+  "decode:72": "ADD: unused p nonzero",
+  "decode:73": "ADD: last immediate byte nonzero",
+  "decode:74": "ADD: first reserved immediate byte imm[0] nonzero",
+  "decode:75": "MUL: valid, fields at their maxima",
+  "decode:76": "MUL: a = 2^24",
+  "decode:77": "MUL: b = 2^24",
+  "decode:78": "MUL: c = 2^24",
+  "decode:79": "MUL: unused p nonzero",
+  "decode:8": "v1: op 0x00 (all-zero word) fails",
+  "decode:80": "MUL: last immediate byte nonzero",
+  "decode:81": "MUL: first reserved immediate byte imm[0] nonzero",
+  "decode:82": "SHR: valid, fields at their maxima",
+  "decode:83": "SHR: a = 2^24",
+  "decode:84": "SHR: unused b nonzero",
+  "decode:85": "SHR: c = 2^24",
+  "decode:86": "SHR: unused p nonzero",
+  "decode:87": "SHR: last immediate byte nonzero",
+  "decode:88": "SHR: first reserved immediate byte imm[1] nonzero",
+  "decode:89": "SHLV: valid, fields at their maxima",
+  "decode:9": "v1: op 0x05 fails",
+  "decode:90": "SHLV: a = 2^24",
+  "decode:91": "SHLV: b = 2^24",
+  "decode:92": "SHLV: c = 2^24",
+  "decode:93": "SHLV: unused p nonzero",
+  "decode:94": "SHLV: last immediate byte nonzero",
+  "decode:95": "SHLV: first reserved immediate byte imm[0] nonzero",
+  "decode:96": "CLAMP: valid, fields at their maxima",
+  "decode:97": "CLAMP: a = 2^24",
+  "decode:98": "CLAMP: b = 2^24",
+  "decode:99": "CLAMP: c = 2^24",
+  "exec:0": "WIDEN v=0 st=0",
+  "exec:1": "NARROW v=0 st=0 at the bounds",
+  "exec:10": "NARROW v=0 st=8 lane 3 one above the bound",
+  "exec:100": "SHLV #12",
+  "exec:101": "SHLV #13",
+  "exec:102": "SHLV #14",
+  "exec:103": "SHLV #15",
+  "exec:104": "SHLV #16",
+  "exec:105": "SHLV #17",
+  "exec:106": "SHLV #18",
+  "exec:107": "SHLV #19",
+  "exec:108": "SHLV #20",
+  "exec:109": "SHLV #21",
+  "exec:11": "NARROW v=0 st=8 lane 0 one below the bound",
+  "exec:110": "SHLV #22",
+  "exec:111": "SHLV #23",
+  "exec:112": "CLAMP #0",
+  "exec:113": "CLAMP #1",
+  "exec:114": "CLAMP #2",
+  "exec:115": "CLAMP #3",
+  "exec:116": "CLAMP #4",
+  "exec:117": "CLAMP #5",
+  "exec:118": "CLAMP #6",
+  "exec:119": "CLAMP #7",
+  "exec:12": "WIDEN v=0 st=12",
+  "exec:120": "CLAMP #8",
+  "exec:121": "CLAMP #9",
+  "exec:122": "CLAMP #10",
+  "exec:123": "CLAMP #11",
+  "exec:124": "CLAMP #12",
+  "exec:125": "CLAMP #13",
+  "exec:126": "CLAMP #14",
+  "exec:127": "CLAMP #15",
+  "exec:128": "CLAMP #16",
+  "exec:129": "CLAMP #17",
+  "exec:13": "NARROW v=0 st=12 at the bounds",
+  "exec:130": "CLAMP #18",
+  "exec:131": "CLAMP #19",
+  "exec:132": "CLAMP #20",
+  "exec:133": "CLAMP #21",
+  "exec:134": "CLAMP #22",
+  "exec:135": "CLAMP #23",
+  "exec:136": "SHR #0",
+  "exec:137": "SHR #1",
+  "exec:138": "SHR #2",
+  "exec:139": "SHR #3",
+  "exec:14": "NARROW v=0 st=12 lane 3 one above the bound",
+  "exec:140": "SHR #4",
+  "exec:141": "SHR #5",
+  "exec:142": "SHR #6",
+  "exec:143": "SHR #7",
+  "exec:144": "SHR #8",
+  "exec:145": "SHR #9",
+  "exec:146": "SHR #10",
+  "exec:147": "SHR #11",
+  "exec:148": "SHR #12",
+  "exec:149": "SHR #13",
+  "exec:15": "NARROW v=0 st=12 lane 0 one below the bound",
+  "exec:150": "SHR #14",
+  "exec:151": "SHR #15",
+  "exec:152": "SHR #16",
+  "exec:153": "SHR #17",
+  "exec:154": "SHR #18",
+  "exec:155": "SHR #19",
+  "exec:156": "SHR #20",
+  "exec:157": "SHR #21",
+  "exec:158": "SHR #22",
+  "exec:159": "SHR #23",
+  "exec:16": "WIDEN v=0 st=16",
+  "exec:160": "ISQRT #0",
+  "exec:161": "ISQRT #1",
+  "exec:162": "ISQRT #2",
+  "exec:163": "ISQRT #3",
+  "exec:164": "ISQRT #4",
+  "exec:165": "ISQRT #5",
+  "exec:166": "ISQRT #6",
+  "exec:167": "ISQRT #7",
+  "exec:168": "ISQRT #8",
+  "exec:169": "ISQRT #9",
+  "exec:17": "NARROW v=0 st=16 at the bounds",
+  "exec:170": "ISQRT #10",
+  "exec:171": "ISQRT #11",
+  "exec:172": "ISQRT #12",
+  "exec:173": "ISQRT #13",
+  "exec:174": "ISQRT #14",
+  "exec:175": "ISQRT #15",
+  "exec:176": "ISQRT #16",
+  "exec:177": "ISQRT #17",
+  "exec:178": "ISQRT #18",
+  "exec:179": "ISQRT #19",
+  "exec:18": "NARROW v=0 st=16 lane 3 one above the bound",
+  "exec:180": "ISQRT #20",
+  "exec:181": "ISQRT #21",
+  "exec:182": "ISQRT #22",
+  "exec:183": "ISQRT #23",
+  "exec:184": "RECIP #0",
+  "exec:185": "RECIP #1",
+  "exec:186": "RECIP #2",
+  "exec:187": "RECIP #3",
+  "exec:188": "RECIP #4",
+  "exec:189": "RECIP #5",
+  "exec:19": "NARROW v=0 st=16 lane 0 one below the bound",
+  "exec:190": "RECIP #6",
+  "exec:191": "RECIP #7",
+  "exec:192": "RECIP #8",
+  "exec:193": "RECIP #9",
+  "exec:194": "RECIP #10",
+  "exec:195": "RECIP #11",
+  "exec:196": "RECIP #12",
+  "exec:197": "RECIP #13",
+  "exec:198": "RECIP #14",
+  "exec:199": "RECIP #15",
+  "exec:2": "NARROW v=0 st=0 lane 3 one above the bound",
+  "exec:20": "WIDEN v=0 st=20",
+  "exec:200": "RECIP #16",
+  "exec:201": "RECIP #17",
+  "exec:202": "RECIP #18",
+  "exec:203": "RECIP #19",
+  "exec:204": "RECIP #20",
+  "exec:205": "RECIP #21",
+  "exec:206": "RECIP #22",
+  "exec:207": "RECIP #23",
+  "exec:208": "RMAX #0",
+  "exec:209": "RMAX #1",
+  "exec:21": "NARROW v=0 st=20 at the bounds",
+  "exec:210": "RMAX #2",
+  "exec:211": "RMAX #3",
+  "exec:212": "RMAX #4",
+  "exec:213": "RMAX #5",
+  "exec:214": "RMAX #6",
+  "exec:215": "RMAX #7",
+  "exec:216": "RMAX #8",
+  "exec:217": "RMAX #9",
+  "exec:218": "RMAX #10",
+  "exec:219": "RMAX #11",
+  "exec:22": "NARROW v=0 st=20 lane 3 one above the bound",
+  "exec:220": "RMAX #12",
+  "exec:221": "RMAX #13",
+  "exec:222": "RMAX #14",
+  "exec:223": "RMAX #15",
+  "exec:224": "RMAX #16",
+  "exec:225": "RMAX #17",
+  "exec:226": "RMAX #18",
+  "exec:227": "RMAX #19",
+  "exec:228": "RMAX #20",
+  "exec:229": "RMAX #21",
+  "exec:23": "NARROW v=0 st=20 lane 0 one below the bound",
+  "exec:230": "RMAX #22",
+  "exec:231": "RMAX #23",
+  "exec:232": "RSUM #0",
+  "exec:233": "RSUM #1",
+  "exec:234": "RSUM #2",
+  "exec:235": "RSUM #3",
+  "exec:236": "RSUM #4",
+  "exec:237": "RSUM #5",
+  "exec:238": "RSUM #6",
+  "exec:239": "RSUM #7",
+  "exec:24": "WIDEN v=0 st=24",
+  "exec:240": "RSUM #8",
+  "exec:241": "RSUM #9",
+  "exec:242": "RSUM #10",
+  "exec:243": "RSUM #11",
+  "exec:244": "RSUM #12",
+  "exec:245": "RSUM #13",
+  "exec:246": "RSUM #14",
+  "exec:247": "RSUM #15",
+  "exec:248": "RSUM #16",
+  "exec:249": "RSUM #17",
+  "exec:25": "NARROW v=0 st=24 at the bounds",
+  "exec:250": "RSUM #18",
+  "exec:251": "RSUM #19",
+  "exec:252": "RSUM #20",
+  "exec:253": "RSUM #21",
+  "exec:254": "RSUM #22",
+  "exec:255": "RSUM #23",
+  "exec:256": "SPLAT #0",
+  "exec:257": "SPLAT #1",
+  "exec:258": "SPLAT #2",
+  "exec:259": "SPLAT #3",
+  "exec:26": "NARROW v=0 st=24 lane 3 one above the bound",
+  "exec:260": "SPLAT #4",
+  "exec:261": "SPLAT #5",
+  "exec:262": "SPLAT #6",
+  "exec:263": "SPLAT #7",
+  "exec:264": "SPLAT #8",
+  "exec:265": "SPLAT #9",
+  "exec:266": "SPLAT #10",
+  "exec:267": "SPLAT #11",
+  "exec:268": "SPLAT #12",
+  "exec:269": "SPLAT #13",
+  "exec:27": "NARROW v=0 st=24 lane 0 one below the bound",
+  "exec:270": "SPLAT #14",
+  "exec:271": "SPLAT #15",
+  "exec:272": "SPLAT #16",
+  "exec:273": "SPLAT #17",
+  "exec:274": "SPLAT #18",
+  "exec:275": "SPLAT #19",
+  "exec:276": "SPLAT #20",
+  "exec:277": "SPLAT #21",
+  "exec:278": "SPLAT #22",
+  "exec:279": "SPLAT #23",
+  "exec:28": "WIDEN v=0 st=28",
+  "exec:280": "section 8: ADD x=9223372036854775807 y=1 p=0",
+  "exec:281": "section 8: ADD x=-9223372036854775808 y=-1 p=0",
+  "exec:282": "section 8: MUL x=4294967296 y=-2147483648 p=0",
+  "exec:283": "section 8: MUL x=4294967296 y=2147483648 p=0",
+  "exec:284": "section 8: SHR x=-5 y=0 p=0",
+  "exec:285": "section 8: SHR x=-1 y=0 p=0",
+  "exec:286": "section 8: SHLV x=-2 y=62 p=0",
+  "exec:287": "section 8: SHLV x=2 y=62 p=0",
+  "exec:288": "section 8: SHLV x=1 y=63 p=0",
+  "exec:289": "section 8: SHLV x=0 y=63 p=0",
+  "exec:29": "NARROW v=0 st=28 at the bounds",
+  "exec:290": "section 8: SHLV x=0 y=-1 p=0",
+  "exec:291": "section 8: CLAMP x=5 y=0 p=1",
+  "exec:292": "section 8: CLAMP x=0 y=2 p=1",
+  "exec:293": "section 8: ISQRT x=9223372036854775807 y=0 p=0",
+  "exec:294": "section 8: ISQRT x=4611686018427387903 y=0 p=0",
+  "exec:295": "section 8: ISQRT x=-1 y=0 p=0",
+  "exec:296": "section 8: RECIP x=89 y=0 p=0",
+  "exec:297": "section 8: RECIP x=1 y=0 p=0",
+  "exec:298": "section 8: RECIP x=2 y=0 p=0",
+  "exec:299": "section 8: RECIP x=0 y=0 p=0",
+  "exec:3": "NARROW v=0 st=0 lane 0 one below the bound",
+  "exec:30": "NARROW v=0 st=28 lane 3 one above the bound",
+  "exec:300": "section 8: MUL x=4294967296 y=2147483647 p=0",
+  "exec:301": "section 8: MUL x=-9223372036854775808 y=-1 p=0",
+  "exec:302": "section 8: SHLV x=-1 y=62 p=0",
+  "exec:303": "section 8: SHLV x=-9223372036854775808 y=1 p=0",
+  "exec:304": "section 8: CLAMP x=4 y=4 p=4",
+  "exec:305": "section 8: RECIP x=9223372036854775807 y=0 p=0",
+  "exec:306": "section 8: RECIP x=9223372036854775807 y=0 p=0",
+  "exec:307": "section 8: RECIP x=1 y=0 p=0",
+  "exec:308": "RSUM: only the total is checked",
+  "exec:309": "RMAX of minima",
+  "exec:31": "NARROW v=0 st=28 lane 0 one below the bound",
+  "exec:310": "RSUM total below -2^63",
+  "exec:311": "RSUM total -2^63",
+  "exec:312": "ADDRQ unit multipliers #0",
+  "exec:313": "ADDRQ unit multipliers #1",
+  "exec:314": "ADDRQ TFLite-like parameters #0",
+  "exec:315": "ADDRQ TFLite-like parameters #1",
+  "exec:316": "ADDRQ upper activation bound #0",
+  "exec:317": "ADDRQ upper activation bound #1",
+  "exec:318": "ADDRQ left shift 20 #0",
+  "exec:319": "ADDRQ left shift 20 #1",
+  "exec:32": "WIDEN v=1 st=0",
+  "exec:320": "ADDRQ shifted input reaches 2^31 for 127 #0",
+  "exec:321": "ADDRQ shifted input reaches 2^31 for 127 #1",
+  "exec:322": "ADDRQ sh1 = 1: invalid P #0",
+  "exec:323": "ADDRQ sh1 = 1: invalid P #1",
+  "exec:324": "ADDRQ ls = 31: invalid P #0",
+  "exec:325": "ADDRQ ls = 31: invalid P #1",
+  "exec:326": "ADDRQ ls = 30 #0",
+  "exec:327": "ADDRQ ls = 30 #1",
+  "exec:328": "ADDRQ lo > hi: invalid P #0",
+  "exec:329": "ADDRQ lo > hi: invalid P #1",
+  "exec:33": "NARROW v=1 st=0 at the bounds",
+  "exec:330": "ADDRQ lo = hi #0",
+  "exec:331": "ADDRQ lo = hi #1",
+  "exec:332": "ADDRQ output offset to 2^31 - 1 #0",
+  "exec:333": "ADDRQ output offset to 2^31 - 1 #1",
+  "exec:334": "ADDRQ output offset to 2^31: trap #0",
+  "exec:335": "ADDRQ output offset to 2^31: trap #1",
+  "exec:336": "ADDRQ sum outside s32 #0",
+  "exec:337": "ADDRQ sum outside s32 #1",
+  "exec:338": "ADDRQ shifts -31, negative multipliers #0",
+  "exec:339": "ADDRQ shifts -31, negative multipliers #1",
+  "exec:34": "NARROW v=1 st=0 lane 3 one above the bound",
+  "exec:340": "ADDRQ s16 offset extremes #0",
+  "exec:341": "ADDRQ s16 offset extremes #1",
+  "exec:342": "ADDRQ sho = -31 rounds 2^29 down #0",
+  "exec:343": "ADDRQ sho = -31 rounds 2^29 down #1",
+  "exec:344": "ADDRQ second shifted input reaches 2^31 for 127 #0",
+  "exec:345": "ADDRQ second shifted input reaches 2^31 for 127 #1",
+  "exec:346": "ADDRQ first shifted input below -2^31 for -128 #0",
+  "exec:347": "ADDRQ first shifted input below -2^31 for -128 #1",
+  "exec:348": "ADDRQ output offset to -2^31 #0",
+  "exec:349": "ADDRQ output offset to -2^31 #1",
+  "exec:35": "NARROW v=1 st=0 lane 0 one below the bound",
+  "exec:350": "ADDRQ output offset to -2^31 - 1: trap #0",
+  "exec:351": "ADDRQ output offset to -2^31 - 1: trap #1",
+  "exec:352": "ADDRQ sho = -31 rounds 2^30 up #0",
+  "exec:353": "ADDRQ sho = -31 rounds 2^30 up #1",
+  "exec:354": "ADDRQ sum below -2^31 #0",
+  "exec:355": "ADDRQ sum below -2^31 #1",
+  "exec:356": "ADDRQ reserved P byte 24",
+  "exec:357": "ADDRQ reserved P byte 25",
+  "exec:358": "ADDRQ reserved P byte 31",
+  "exec:359": "ADDRQ P byte 12 = -32",
+  "exec:36": "WIDEN v=1 st=4",
+  "exec:360": "ADDRQ P byte 13 = -32",
+  "exec:361": "ADDRQ P byte 14 = -32",
+  "exec:362": "ADDRQ sho = 1",
+  "exec:363": "ADDRQ ls = 31 on zero inputs: invalid P",
+  "exec:364": "ADDRQ splat: -127 everywhere, u1 in range",
+  "exec:365": "ADDRQ splat: -128 everywhere, u1 below",
+  "exec:366": "ADDRQ splat: every lane to -2^31",
+  "exec:367": "ADDRQ splat: every lane traps",
+  "exec:368": "DOT lane 0 xoff 0 woff 0",
+  "exec:369": "DOT lane 1 xoff -128 woff 127",
+  "exec:37": "NARROW v=1 st=4 at the bounds",
+  "exec:370": "DOT lane 2 xoff 5 woff -3",
+  "exec:371": "DOT lane 3 xoff 32767 woff -32768",
+  "exec:372": "DOT lane 4 xoff 128 woff 0",
+  "exec:373": "DOT lane 5 xoff -1 woff 1",
+  "exec:374": "DOT lane 6 xoff 200 woff -200",
+  "exec:375": "DOT lane 7 xoff -32768 woff 32767",
+  "exec:376": "DOT accumulates past 2^31 - 1 and wraps",
+  "exec:377": "REQUANT blk 0 m 1073741824 sh -1 zp 5 [-128, 127]",
+  "exec:378": "REQUANT blk 0 m 2147483647 sh 0 zp -7 [-20, 20]",
+  "exec:379": "REQUANT blk 0 m -2147483648 sh 0 zp 0 [-128, 127]",
+  "exec:38": "NARROW v=1 st=4 lane 3 one above the bound",
+  "exec:380": "REQUANT blk 0 m 1073741824 sh 30 zp 3 [-128, 127]",
+  "exec:381": "REQUANT blk 0 m 1518500250 sh -31 zp -100 [-128, 127]",
+  "exec:382": "REQUANT blk 1 m 1073741824 sh -1 zp 5 [-128, 127]",
+  "exec:383": "REQUANT blk 1 m 2147483647 sh 0 zp -7 [-20, 20]",
+  "exec:384": "REQUANT blk 1 m -2147483648 sh 0 zp 0 [-128, 127]",
+  "exec:385": "REQUANT blk 1 m 1073741824 sh 30 zp 3 [-128, 127]",
+  "exec:386": "REQUANT blk 1 m 1518500250 sh -31 zp -100 [-128, 127]",
+  "exec:387": "REQUANT blk 2 m 1073741824 sh -1 zp 5 [-128, 127]",
+  "exec:388": "REQUANT blk 2 m 2147483647 sh 0 zp -7 [-20, 20]",
+  "exec:389": "REQUANT blk 2 m -2147483648 sh 0 zp 0 [-128, 127]",
+  "exec:39": "NARROW v=1 st=4 lane 0 one below the bound",
+  "exec:390": "REQUANT blk 2 m 1073741824 sh 30 zp 3 [-128, 127]",
+  "exec:391": "REQUANT blk 2 m 1518500250 sh -31 zp -100 [-128, 127]",
+  "exec:392": "REQUANT blk 3 m 1073741824 sh -1 zp 5 [-128, 127]",
+  "exec:393": "REQUANT blk 3 m 2147483647 sh 0 zp -7 [-20, 20]",
+  "exec:394": "REQUANT blk 3 m -2147483648 sh 0 zp 0 [-128, 127]",
+  "exec:395": "REQUANT blk 3 m 1073741824 sh 30 zp 3 [-128, 127]",
+  "exec:396": "REQUANT blk 3 m 1518500250 sh -31 zp -100 [-128, 127]",
+  "exec:4": "WIDEN v=0 st=4",
+  "exec:40": "ADD #0",
+  "exec:41": "ADD #1",
+  "exec:42": "ADD #2",
+  "exec:43": "ADD #3",
+  "exec:44": "ADD #4",
+  "exec:45": "ADD #5",
+  "exec:46": "ADD #6",
+  "exec:47": "ADD #7",
+  "exec:48": "ADD #8",
+  "exec:49": "ADD #9",
+  "exec:5": "NARROW v=0 st=4 at the bounds",
+  "exec:50": "ADD #10",
+  "exec:51": "ADD #11",
+  "exec:52": "ADD #12",
+  "exec:53": "ADD #13",
+  "exec:54": "ADD #14",
+  "exec:55": "ADD #15",
+  "exec:56": "ADD #16",
+  "exec:57": "ADD #17",
+  "exec:58": "ADD #18",
+  "exec:59": "ADD #19",
+  "exec:6": "NARROW v=0 st=4 lane 3 one above the bound",
+  "exec:60": "ADD #20",
+  "exec:61": "ADD #21",
+  "exec:62": "ADD #22",
+  "exec:63": "ADD #23",
+  "exec:64": "MUL #0",
+  "exec:65": "MUL #1",
+  "exec:66": "MUL #2",
+  "exec:67": "MUL #3",
+  "exec:68": "MUL #4",
+  "exec:69": "MUL #5",
+  "exec:7": "NARROW v=0 st=4 lane 0 one below the bound",
+  "exec:70": "MUL #6",
+  "exec:71": "MUL #7",
+  "exec:72": "MUL #8",
+  "exec:73": "MUL #9",
+  "exec:74": "MUL #10",
+  "exec:75": "MUL #11",
+  "exec:76": "MUL #12",
+  "exec:77": "MUL #13",
+  "exec:78": "MUL #14",
+  "exec:79": "MUL #15",
+  "exec:8": "WIDEN v=0 st=8",
+  "exec:80": "MUL #16",
+  "exec:81": "MUL #17",
+  "exec:82": "MUL #18",
+  "exec:83": "MUL #19",
+  "exec:84": "MUL #20",
+  "exec:85": "MUL #21",
+  "exec:86": "MUL #22",
+  "exec:87": "MUL #23",
+  "exec:88": "SHLV #0",
+  "exec:89": "SHLV #1",
+  "exec:9": "NARROW v=0 st=8 at the bounds",
+  "exec:90": "SHLV #2",
+  "exec:91": "SHLV #3",
+  "exec:92": "SHLV #4",
+  "exec:93": "SHLV #5",
+  "exec:94": "SHLV #6",
+  "exec:95": "SHLV #7",
+  "exec:96": "SHLV #8",
+  "exec:97": "SHLV #9",
+  "exec:98": "SHLV #10",
+  "exec:99": "SHLV #11",
+  "initial:0": "rowmax",
+  "initial:1": "rowmax",
+  "initial:2": "trap",
+  "initial:3": "trap",
+  "initial:4": "addrq",
+  "initial:5": "addrq",
+  "initial:6": "addrq_bad_p",
+  "initial:7": "addrq_bad_p",
+  "initial:8": "mlp",
+  "initial:9": "mlp",
+  "negative:0": "TRAP at x's pc after a step that does not trap",
+  "negative:1": "TRAP at y's pc and root after a step that does not trap",
+  "negative:10": "y with its p-slot path byte flipped",
+  "negative:11": "x with its p-slot path byte flipped",
+  "negative:12": "y with its c-slot word byte flipped",
+  "negative:13": "x with its c-slot word byte flipped",
+  "negative:14": "y truncated",
+  "negative:15": "y extended",
+  "negative:16": "y with its pc-slot word flipped",
+  "negative:17": "x with its pc-slot word flipped",
+  "negative:18": "y with its pc-slot path flipped",
+  "negative:19": "x with its pc-slot path flipped",
+  "negative:2": "running stutter",
+  "negative:20": "y with its a-slot word flipped",
+  "negative:21": "x with its a-slot word flipped",
+  "negative:22": "y with its a-slot path flipped",
+  "negative:23": "x with its a-slot path flipped",
+  "negative:24": "y with its b-slot word flipped",
+  "negative:25": "x with its b-slot word flipped",
+  "negative:26": "y with its b-slot path flipped",
+  "negative:27": "x with its b-slot path flipped",
+  "negative:28": "y with its c-slot path flipped",
+  "negative:29": "x with its c-slot path flipped",
+  "negative:3": "skipped step",
+  "negative:30": "y, a RUNNING state, with status byte 2",
+  "negative:31": "x, a RUNNING state, with status byte 2",
+  "negative:32": "y, a RUNNING state, with status byte 3",
+  "negative:33": "x, a RUNNING state, with status byte 3",
+  "negative:34": "y, a RUNNING state, with status byte 5",
+  "negative:35": "x, a RUNNING state, with status byte 5",
+  "negative:36": "y, a RUNNING state, with status byte 255",
+  "negative:37": "x, a RUNNING state, with status byte 255",
+  "negative:38": "FAULT at a word that decodes",
+  "negative:39": "RUNNING at a HALT word",
+  "negative:4": "y with its status byte flipped",
+  "negative:40": "y at the next pc with the root before the write",
+  "negative:41": "INIT to the state at pc 1",
+  "negative:42": "INIT with pc 1",
+  "negative:43": "successor of pc 2^24 - 1 at pc 2^24",
+  "negative:44": "successor at pc 0 with the root before the write",
+  "negative:45": "a trapping step answered by the next instruction, nothing written",
+  "negative:46": "TRAP with the next pc",
+  "negative:47": "TRAP with its root flipped",
+  "negative:48": "TRAP padded to 837 bytes",
+  "negative:49": "header-only FAULT",
+  "negative:5": "x with its status byte flipped",
+  "negative:50": "TRAP not absorbing: pc moves",
+  "negative:51": "TRAP followed by a header-only HALTED",
+  "negative:52": "TRAP with pc 2^24",
+  "negative:53": "INIT to TRAP",
+  "negative:54": "ADDRQ with a reserved P byte set, answered as if it did not trap",
+  "negative:55": "ADDRQ with a valid P answered by TRAP",
+  "negative:6": "y with its root byte flipped",
+  "negative:7": "x with its root byte flipped",
+  "negative:8": "y with its p-slot word byte flipped",
+  "negative:9": "x with its p-slot word byte flipped",
+  "output:0": "HALTED",
+  "output:1": "TRAP",
+  "output:2": "RUNNING",
+  "output:3": "INIT",
+  "output:4": "FAULT",
+  "positive:0": "rowmax step 0 (INIT)",
+  "positive:1": "rowmax step 1 (RUNNING)",
+  "positive:10": "rowmax step 10 (RUNNING)",
+  "positive:11": "rowmax step 11 (RUNNING)",
+  "positive:12": "rowmax step 12 (RUNNING)",
+  "positive:13": "rowmax step 13 (RUNNING)",
+  "positive:14": "rowmax step 14 (HALTED)",
+  "positive:15": "rowmax step 15 (HALTED)",
+  "positive:16": "trap step 0 (INIT)",
+  "positive:17": "trap step 1 (RUNNING)",
+  "positive:18": "trap step 2 (RUNNING)",
+  "positive:19": "trap step 3 (TRAP)",
+  "positive:2": "rowmax step 2 (RUNNING)",
+  "positive:20": "trap step 4 (TRAP)",
+  "positive:21": "addrq step 0 (INIT)",
+  "positive:22": "addrq step 1 (RUNNING)",
+  "positive:23": "addrq step 2 (HALTED)",
+  "positive:24": "addrq step 3 (HALTED)",
+  "positive:25": "addrq_bad_p step 0 (INIT)",
+  "positive:26": "addrq_bad_p step 1 (RUNNING)",
+  "positive:27": "addrq_bad_p step 2 (TRAP)",
+  "positive:28": "addrq_bad_p step 3 (TRAP)",
+  "positive:29": "mlp step 0 (INIT)",
+  "positive:3": "rowmax step 3 (RUNNING)",
+  "positive:30": "mlp step 1 (RUNNING)",
+  "positive:31": "mlp step 2 (RUNNING)",
+  "positive:32": "mlp step 3 (RUNNING)",
+  "positive:33": "mlp step 4 (RUNNING)",
+  "positive:34": "mlp step 5 (RUNNING)",
+  "positive:35": "mlp step 6 (RUNNING)",
+  "positive:36": "mlp step 7 (RUNNING)",
+  "positive:37": "mlp step 8 (RUNNING)",
+  "positive:38": "mlp step 9 (RUNNING)",
+  "positive:39": "mlp step 10 (RUNNING)",
+  "positive:4": "rowmax step 4 (RUNNING)",
+  "positive:40": "mlp step 11 (RUNNING)",
+  "positive:41": "mlp step 12 (RUNNING)",
+  "positive:42": "mlp step 13 (RUNNING)",
+  "positive:43": "mlp step 14 (RUNNING)",
+  "positive:44": "mlp step 15 (RUNNING)",
+  "positive:45": "mlp step 16 (RUNNING)",
+  "positive:46": "mlp step 17 (RUNNING)",
+  "positive:47": "mlp step 18 (RUNNING)",
+  "positive:48": "mlp step 19 (RUNNING)",
+  "positive:49": "mlp step 20 (RUNNING)",
+  "positive:5": "rowmax step 5 (RUNNING)",
+  "positive:50": "mlp step 21 (RUNNING)",
+  "positive:51": "mlp step 22 (RUNNING)",
+  "positive:52": "mlp step 23 (RUNNING)",
+  "positive:53": "mlp step 24 (RUNNING)",
+  "positive:54": "mlp step 25 (RUNNING)",
+  "positive:55": "mlp step 26 (RUNNING)",
+  "positive:56": "mlp step 27 (RUNNING)",
+  "positive:57": "mlp step 28 (RUNNING)",
+  "positive:58": "mlp step 29 (RUNNING)",
+  "positive:59": "mlp step 30 (RUNNING)",
+  "positive:6": "rowmax step 6 (RUNNING)",
+  "positive:60": "mlp step 31 (RUNNING)",
+  "positive:61": "mlp step 32 (RUNNING)",
+  "positive:62": "mlp step 33 (RUNNING)",
+  "positive:63": "mlp step 34 (RUNNING)",
+  "positive:64": "mlp step 35 (RUNNING)",
+  "positive:65": "mlp step 36 (HALTED)",
+  "positive:66": "mlp step 37 (HALTED)",
+  "positive:67": "mlp step 38 (HALTED)",
+  "positive:68": "mlp step 39 (HALTED)",
+  "positive:69": "rowmax step 1, index ignored",
+  "positive:7": "rowmax step 7 (RUNNING)",
+  "positive:70": "COPY at pc 2^24 - 1: the successor is at pc 0 (a FAULT)",
+  "positive:8": "rowmax step 8 (RUNNING)",
+  "positive:9": "rowmax step 9 (RUNNING)"
+ }
+}

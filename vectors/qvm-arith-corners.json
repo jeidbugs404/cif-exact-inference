@@ -1,0 +1,3258 @@
+{
+ "coverage_note": ", stated so nobody reads more into it than is there:\n\n  axes covered\n    MBQM:    x  in {-2^31, -2^31+1, -1, 0, 1, 2^31-1}          (both int32 extremes)\n             M  in {-2^31, -1, 0, 1, 2^31-1}\n             sh in {-31, -30, -1, 0, 1, 29, 30}                 (both encoding bounds)\n    RDBPOT:  x  in {-2^31, 2^31-1, -1, 0}\n             e  in [0, 32)                                      (every exponent the encoding admits)\n  axes NOT covered (and therefore not claimed by this set)\n    - no value of x between the listed ones for MBQM/M, and no M in (-2^31, -1) for MBQM;\n    - no interaction with REQUANT's block/clamp/zp layer beyond what `arith` already pins;\n    - no multi-instruction state, no DOT, no decoder behaviour (those have their own vector groups);\n    - sh is exercised only at the seven listed values, not at every value in [-31, 30].\n  What this set closes: the composition corners an independent implementation is most likely to get wrong \u2014\n  SRDHM's saturating pair reached through MBQM, the negative-product wrap before SRDHM, and both shift bounds.",
+ "generator": "gen_arith_corners.py (text-derived, no qvm.py import)",
+ "arith": [
+  {
+   "fn": "MBQM",
+   "args": [
+    -2147483648,
+    -2147483648,
+    -31
+   ],
+   "result": 1,
+   "note": "x is int32 min; M is int32 min; SRDHM's saturating pair inside MBQM; sh at its lower bound"
+  },
+  {
+   "fn": "MBQM",
+   "args": [
+    -2147483648,
+    -2147483648,
+    -30
+   ],
+   "result": 2,
+   "note": "x is int32 min; M is int32 min; SRDHM's saturating pair inside MBQM"
+  },
+  {
+   "fn": "MBQM",
+   "args": [
+    -2147483648,
+    -2147483648,
+    -1
+   ],
+   "result": 1073741824,
+   "note": "x is int32 min; M is int32 min; SRDHM's saturating pair inside MBQM"
+  },
+  {
+   "fn": "MBQM",
+   "args": [
+    -2147483648,
+    -2147483648,
+    0
+   ],
+   "result": 2147483647,
+   "note": "x is int32 min; M is int32 min; SRDHM's saturating pair inside MBQM"
+  },
+  {
+   "fn": "MBQM",
+   "args": [
+    -2147483648,
+    -2147483648,
+    1
+   ],
+   "result": 0,
+   "note": "x is int32 min; M is int32 min; SRDHM's saturating pair inside MBQM"
+  },
+  {
+   "fn": "MBQM",
+   "args": [
+    -2147483648,
+    -2147483648,
+    29
+   ],
+   "result": 0,
+   "note": "x is int32 min; M is int32 min; SRDHM's saturating pair inside MBQM"
+  },
+  {
+   "fn": "MBQM",
+   "args": [
+    -2147483648,
+    -2147483648,
+    30
+   ],
+   "result": 0,
+   "note": "x is int32 min; M is int32 min; SRDHM's saturating pair inside MBQM; sh at its upper bound"
+  },
+  {
+   "fn": "MBQM",
+   "args": [
+    -2147483648,
+    -1,
+    -31
+   ],
+   "result": 0,
+   "note": "x is int32 min; sh at its lower bound"
+  },
+  {
+   "fn": "MBQM",
+   "args": [
+    -2147483648,
+    -1,
+    -30
+   ],
+   "result": 0,
+   "note": "x is int32 min"
+  },
+  {
+   "fn": "MBQM",
+   "args": [
+    -2147483648,
+    -1,
+    -1
+   ],
+   "result": 1,
+   "note": "x is int32 min"
+  },
+  {
+   "fn": "MBQM",
+   "args": [
+    -2147483648,
+    -1,
+    0
+   ],
+   "result": 1,
+   "note": "x is int32 min"
+  },
+  {
+   "fn": "MBQM",
+   "args": [
+    -2147483648,
+    -1,
+    1
+   ],
+   "result": 0,
+   "note": "x is int32 min"
+  },
+  {
+   "fn": "MBQM",
+   "args": [
+    -2147483648,
+    -1,
+    29
+   ],
+   "result": 0,
+   "note": "x is int32 min"
+  },
+  {
+   "fn": "MBQM",
+   "args": [
+    -2147483648,
+    -1,
+    30
+   ],
+   "result": 0,
+   "note": "x is int32 min; sh at its upper bound"
+  },
+  {
+   "fn": "MBQM",
+   "args": [
+    -2147483648,
+    0,
+    -31
+   ],
+   "result": 0,
+   "note": "x is int32 min; sh at its lower bound"
+  },
+  {
+   "fn": "MBQM",
+   "args": [
+    -2147483648,
+    0,
+    -30
+   ],
+   "result": 0,
+   "note": "x is int32 min"
+  },
+  {
+   "fn": "MBQM",
+   "args": [
+    -2147483648,
+    0,
+    -1
+   ],
+   "result": 0,
+   "note": "x is int32 min"
+  },
+  {
+   "fn": "MBQM",
+   "args": [
+    -2147483648,
+    0,
+    0
+   ],
+   "result": 0,
+   "note": "x is int32 min"
+  },
+  {
+   "fn": "MBQM",
+   "args": [
+    -2147483648,
+    0,
+    1
+   ],
+   "result": 0,
+   "note": "x is int32 min"
+  },
+  {
+   "fn": "MBQM",
+   "args": [
+    -2147483648,
+    0,
+    29
+   ],
+   "result": 0,
+   "note": "x is int32 min"
+  },
+  {
+   "fn": "MBQM",
+   "args": [
+    -2147483648,
+    0,
+    30
+   ],
+   "result": 0,
+   "note": "x is int32 min; sh at its upper bound"
+  },
+  {
+   "fn": "MBQM",
+   "args": [
+    -2147483648,
+    1,
+    -31
+   ],
+   "result": 0,
+   "note": "x is int32 min; sh at its lower bound"
+  },
+  {
+   "fn": "MBQM",
+   "args": [
+    -2147483648,
+    1,
+    -30
+   ],
+   "result": 0,
+   "note": "x is int32 min"
+  },
+  {
+   "fn": "MBQM",
+   "args": [
+    -2147483648,
+    1,
+    -1
+   ],
+   "result": -1,
+   "note": "x is int32 min"
+  },
+  {
+   "fn": "MBQM",
+   "args": [
+    -2147483648,
+    1,
+    0
+   ],
+   "result": -1,
+   "note": "x is int32 min"
+  },
+  {
+   "fn": "MBQM",
+   "args": [
+    -2147483648,
+    1,
+    1
+   ],
+   "result": 0,
+   "note": "x is int32 min"
+  },
+  {
+   "fn": "MBQM",
+   "args": [
+    -2147483648,
+    1,
+    29
+   ],
+   "result": 0,
+   "note": "x is int32 min"
+  },
+  {
+   "fn": "MBQM",
+   "args": [
+    -2147483648,
+    1,
+    30
+   ],
+   "result": 0,
+   "note": "x is int32 min; sh at its upper bound"
+  },
+  {
+   "fn": "MBQM",
+   "args": [
+    -2147483648,
+    2147483647,
+    -31
+   ],
+   "result": -1,
+   "note": "x is int32 min; sh at its lower bound"
+  },
+  {
+   "fn": "MBQM",
+   "args": [
+    -2147483648,
+    2147483647,
+    -30
+   ],
+   "result": -2,
+   "note": "x is int32 min"
+  },
+  {
+   "fn": "MBQM",
+   "args": [
+    -2147483648,
+    2147483647,
+    -1
+   ],
+   "result": -1073741824,
+   "note": "x is int32 min"
+  },
+  {
+   "fn": "MBQM",
+   "args": [
+    -2147483648,
+    2147483647,
+    0
+   ],
+   "result": -2147483647,
+   "note": "x is int32 min"
+  },
+  {
+   "fn": "MBQM",
+   "args": [
+    -2147483648,
+    2147483647,
+    1
+   ],
+   "result": 0,
+   "note": "x is int32 min"
+  },
+  {
+   "fn": "MBQM",
+   "args": [
+    -2147483648,
+    2147483647,
+    29
+   ],
+   "result": 0,
+   "note": "x is int32 min"
+  },
+  {
+   "fn": "MBQM",
+   "args": [
+    -2147483648,
+    2147483647,
+    30
+   ],
+   "result": 0,
+   "note": "x is int32 min; sh at its upper bound"
+  },
+  {
+   "fn": "MBQM",
+   "args": [
+    -2147483647,
+    -2147483648,
+    -31
+   ],
+   "result": 1,
+   "note": "M is int32 min; sh at its lower bound"
+  },
+  {
+   "fn": "MBQM",
+   "args": [
+    -2147483647,
+    -2147483648,
+    -30
+   ],
+   "result": 2,
+   "note": "M is int32 min"
+  },
+  {
+   "fn": "MBQM",
+   "args": [
+    -2147483647,
+    -2147483648,
+    -1
+   ],
+   "result": 1073741824,
+   "note": "M is int32 min"
+  },
+  {
+   "fn": "MBQM",
+   "args": [
+    -2147483647,
+    -2147483648,
+    0
+   ],
+   "result": 2147483647,
+   "note": "M is int32 min"
+  },
+  {
+   "fn": "MBQM",
+   "args": [
+    -2147483647,
+    -2147483648,
+    1
+   ],
+   "result": -2,
+   "note": "M is int32 min"
+  },
+  {
+   "fn": "MBQM",
+   "args": [
+    -2147483647,
+    -2147483648,
+    29
+   ],
+   "result": -536870912,
+   "note": "M is int32 min"
+  },
+  {
+   "fn": "MBQM",
+   "args": [
+    -2147483647,
+    -2147483648,
+    30
+   ],
+   "result": -1073741824,
+   "note": "M is int32 min; sh at its upper bound"
+  },
+  {
+   "fn": "MBQM",
+   "args": [
+    -2147483647,
+    -1,
+    -31
+   ],
+   "result": 0,
+   "note": "sh at its lower bound"
+  },
+  {
+   "fn": "MBQM",
+   "args": [
+    -2147483647,
+    -1,
+    -30
+   ],
+   "result": 0,
+   "note": "corner grid"
+  },
+  {
+   "fn": "MBQM",
+   "args": [
+    -2147483647,
+    -1,
+    -1
+   ],
+   "result": 1,
+   "note": "corner grid"
+  },
+  {
+   "fn": "MBQM",
+   "args": [
+    -2147483647,
+    -1,
+    0
+   ],
+   "result": 1,
+   "note": "corner grid"
+  },
+  {
+   "fn": "MBQM",
+   "args": [
+    -2147483647,
+    -1,
+    1
+   ],
+   "result": 0,
+   "note": "corner grid"
+  },
+  {
+   "fn": "MBQM",
+   "args": [
+    -2147483647,
+    -1,
+    29
+   ],
+   "result": 0,
+   "note": "corner grid"
+  },
+  {
+   "fn": "MBQM",
+   "args": [
+    -2147483647,
+    -1,
+    30
+   ],
+   "result": 0,
+   "note": "sh at its upper bound"
+  },
+  {
+   "fn": "MBQM",
+   "args": [
+    -2147483647,
+    0,
+    -31
+   ],
+   "result": 0,
+   "note": "sh at its lower bound"
+  },
+  {
+   "fn": "MBQM",
+   "args": [
+    -2147483647,
+    0,
+    -30
+   ],
+   "result": 0,
+   "note": "corner grid"
+  },
+  {
+   "fn": "MBQM",
+   "args": [
+    -2147483647,
+    0,
+    -1
+   ],
+   "result": 0,
+   "note": "corner grid"
+  },
+  {
+   "fn": "MBQM",
+   "args": [
+    -2147483647,
+    0,
+    0
+   ],
+   "result": 0,
+   "note": "corner grid"
+  },
+  {
+   "fn": "MBQM",
+   "args": [
+    -2147483647,
+    0,
+    1
+   ],
+   "result": 0,
+   "note": "corner grid"
+  },
+  {
+   "fn": "MBQM",
+   "args": [
+    -2147483647,
+    0,
+    29
+   ],
+   "result": 0,
+   "note": "corner grid"
+  },
+  {
+   "fn": "MBQM",
+   "args": [
+    -2147483647,
+    0,
+    30
+   ],
+   "result": 0,
+   "note": "sh at its upper bound"
+  },
+  {
+   "fn": "MBQM",
+   "args": [
+    -2147483647,
+    1,
+    -31
+   ],
+   "result": 0,
+   "note": "sh at its lower bound"
+  },
+  {
+   "fn": "MBQM",
+   "args": [
+    -2147483647,
+    1,
+    -30
+   ],
+   "result": 0,
+   "note": "corner grid"
+  },
+  {
+   "fn": "MBQM",
+   "args": [
+    -2147483647,
+    1,
+    -1
+   ],
+   "result": -1,
+   "note": "corner grid"
+  },
+  {
+   "fn": "MBQM",
+   "args": [
+    -2147483647,
+    1,
+    0
+   ],
+   "result": -1,
+   "note": "corner grid"
+  },
+  {
+   "fn": "MBQM",
+   "args": [
+    -2147483647,
+    1,
+    1
+   ],
+   "result": 0,
+   "note": "corner grid"
+  },
+  {
+   "fn": "MBQM",
+   "args": [
+    -2147483647,
+    1,
+    29
+   ],
+   "result": 0,
+   "note": "corner grid"
+  },
+  {
+   "fn": "MBQM",
+   "args": [
+    -2147483647,
+    1,
+    30
+   ],
+   "result": 1,
+   "note": "sh at its upper bound"
+  },
+  {
+   "fn": "MBQM",
+   "args": [
+    -2147483647,
+    2147483647,
+    -31
+   ],
+   "result": -1,
+   "note": "sh at its lower bound"
+  },
+  {
+   "fn": "MBQM",
+   "args": [
+    -2147483647,
+    2147483647,
+    -30
+   ],
+   "result": -2,
+   "note": "corner grid"
+  },
+  {
+   "fn": "MBQM",
+   "args": [
+    -2147483647,
+    2147483647,
+    -1
+   ],
+   "result": -1073741823,
+   "note": "corner grid"
+  },
+  {
+   "fn": "MBQM",
+   "args": [
+    -2147483647,
+    2147483647,
+    0
+   ],
+   "result": -2147483646,
+   "note": "corner grid"
+  },
+  {
+   "fn": "MBQM",
+   "args": [
+    -2147483647,
+    2147483647,
+    1
+   ],
+   "result": 2,
+   "note": "corner grid"
+  },
+  {
+   "fn": "MBQM",
+   "args": [
+    -2147483647,
+    2147483647,
+    29
+   ],
+   "result": 536870912,
+   "note": "corner grid"
+  },
+  {
+   "fn": "MBQM",
+   "args": [
+    -2147483647,
+    2147483647,
+    30
+   ],
+   "result": 1073741824,
+   "note": "sh at its upper bound"
+  },
+  {
+   "fn": "MBQM",
+   "args": [
+    -1,
+    -2147483648,
+    -31
+   ],
+   "result": 0,
+   "note": "M is int32 min; sh at its lower bound"
+  },
+  {
+   "fn": "MBQM",
+   "args": [
+    -1,
+    -2147483648,
+    -30
+   ],
+   "result": 0,
+   "note": "M is int32 min"
+  },
+  {
+   "fn": "MBQM",
+   "args": [
+    -1,
+    -2147483648,
+    -1
+   ],
+   "result": 1,
+   "note": "M is int32 min"
+  },
+  {
+   "fn": "MBQM",
+   "args": [
+    -1,
+    -2147483648,
+    0
+   ],
+   "result": 1,
+   "note": "M is int32 min"
+  },
+  {
+   "fn": "MBQM",
+   "args": [
+    -1,
+    -2147483648,
+    1
+   ],
+   "result": 2,
+   "note": "M is int32 min"
+  },
+  {
+   "fn": "MBQM",
+   "args": [
+    -1,
+    -2147483648,
+    29
+   ],
+   "result": 536870912,
+   "note": "M is int32 min"
+  },
+  {
+   "fn": "MBQM",
+   "args": [
+    -1,
+    -2147483648,
+    30
+   ],
+   "result": 1073741824,
+   "note": "M is int32 min; sh at its upper bound"
+  },
+  {
+   "fn": "MBQM",
+   "args": [
+    -1,
+    -1,
+    -31
+   ],
+   "result": 0,
+   "note": "sh at its lower bound"
+  },
+  {
+   "fn": "MBQM",
+   "args": [
+    -1,
+    -1,
+    -30
+   ],
+   "result": 0,
+   "note": "corner grid"
+  },
+  {
+   "fn": "MBQM",
+   "args": [
+    -1,
+    -1,
+    -1
+   ],
+   "result": 0,
+   "note": "corner grid"
+  },
+  {
+   "fn": "MBQM",
+   "args": [
+    -1,
+    -1,
+    0
+   ],
+   "result": 0,
+   "note": "corner grid"
+  },
+  {
+   "fn": "MBQM",
+   "args": [
+    -1,
+    -1,
+    1
+   ],
+   "result": 0,
+   "note": "corner grid"
+  },
+  {
+   "fn": "MBQM",
+   "args": [
+    -1,
+    -1,
+    29
+   ],
+   "result": 0,
+   "note": "corner grid"
+  },
+  {
+   "fn": "MBQM",
+   "args": [
+    -1,
+    -1,
+    30
+   ],
+   "result": 1,
+   "note": "sh at its upper bound"
+  },
+  {
+   "fn": "MBQM",
+   "args": [
+    -1,
+    0,
+    -31
+   ],
+   "result": 0,
+   "note": "sh at its lower bound"
+  },
+  {
+   "fn": "MBQM",
+   "args": [
+    -1,
+    0,
+    -30
+   ],
+   "result": 0,
+   "note": "corner grid"
+  },
+  {
+   "fn": "MBQM",
+   "args": [
+    -1,
+    0,
+    -1
+   ],
+   "result": 0,
+   "note": "corner grid"
+  },
+  {
+   "fn": "MBQM",
+   "args": [
+    -1,
+    0,
+    0
+   ],
+   "result": 0,
+   "note": "corner grid"
+  },
+  {
+   "fn": "MBQM",
+   "args": [
+    -1,
+    0,
+    1
+   ],
+   "result": 0,
+   "note": "corner grid"
+  },
+  {
+   "fn": "MBQM",
+   "args": [
+    -1,
+    0,
+    29
+   ],
+   "result": 0,
+   "note": "corner grid"
+  },
+  {
+   "fn": "MBQM",
+   "args": [
+    -1,
+    0,
+    30
+   ],
+   "result": 0,
+   "note": "sh at its upper bound"
+  },
+  {
+   "fn": "MBQM",
+   "args": [
+    -1,
+    1,
+    -31
+   ],
+   "result": 0,
+   "note": "sh at its lower bound"
+  },
+  {
+   "fn": "MBQM",
+   "args": [
+    -1,
+    1,
+    -30
+   ],
+   "result": 0,
+   "note": "corner grid"
+  },
+  {
+   "fn": "MBQM",
+   "args": [
+    -1,
+    1,
+    -1
+   ],
+   "result": 0,
+   "note": "corner grid"
+  },
+  {
+   "fn": "MBQM",
+   "args": [
+    -1,
+    1,
+    0
+   ],
+   "result": 0,
+   "note": "corner grid"
+  },
+  {
+   "fn": "MBQM",
+   "args": [
+    -1,
+    1,
+    1
+   ],
+   "result": 0,
+   "note": "corner grid"
+  },
+  {
+   "fn": "MBQM",
+   "args": [
+    -1,
+    1,
+    29
+   ],
+   "result": 0,
+   "note": "corner grid"
+  },
+  {
+   "fn": "MBQM",
+   "args": [
+    -1,
+    1,
+    30
+   ],
+   "result": 0,
+   "note": "sh at its upper bound"
+  },
+  {
+   "fn": "MBQM",
+   "args": [
+    -1,
+    2147483647,
+    -31
+   ],
+   "result": 0,
+   "note": "sh at its lower bound"
+  },
+  {
+   "fn": "MBQM",
+   "args": [
+    -1,
+    2147483647,
+    -30
+   ],
+   "result": 0,
+   "note": "corner grid"
+  },
+  {
+   "fn": "MBQM",
+   "args": [
+    -1,
+    2147483647,
+    -1
+   ],
+   "result": -1,
+   "note": "corner grid"
+  },
+  {
+   "fn": "MBQM",
+   "args": [
+    -1,
+    2147483647,
+    0
+   ],
+   "result": -1,
+   "note": "corner grid"
+  },
+  {
+   "fn": "MBQM",
+   "args": [
+    -1,
+    2147483647,
+    1
+   ],
+   "result": -2,
+   "note": "corner grid"
+  },
+  {
+   "fn": "MBQM",
+   "args": [
+    -1,
+    2147483647,
+    29
+   ],
+   "result": -536870912,
+   "note": "corner grid"
+  },
+  {
+   "fn": "MBQM",
+   "args": [
+    -1,
+    2147483647,
+    30
+   ],
+   "result": -1073741823,
+   "note": "sh at its upper bound"
+  },
+  {
+   "fn": "MBQM",
+   "args": [
+    0,
+    -2147483648,
+    -31
+   ],
+   "result": 0,
+   "note": "M is int32 min; sh at its lower bound"
+  },
+  {
+   "fn": "MBQM",
+   "args": [
+    0,
+    -2147483648,
+    -30
+   ],
+   "result": 0,
+   "note": "M is int32 min"
+  },
+  {
+   "fn": "MBQM",
+   "args": [
+    0,
+    -2147483648,
+    -1
+   ],
+   "result": 0,
+   "note": "M is int32 min"
+  },
+  {
+   "fn": "MBQM",
+   "args": [
+    0,
+    -2147483648,
+    0
+   ],
+   "result": 0,
+   "note": "M is int32 min"
+  },
+  {
+   "fn": "MBQM",
+   "args": [
+    0,
+    -2147483648,
+    1
+   ],
+   "result": 0,
+   "note": "M is int32 min"
+  },
+  {
+   "fn": "MBQM",
+   "args": [
+    0,
+    -2147483648,
+    29
+   ],
+   "result": 0,
+   "note": "M is int32 min"
+  },
+  {
+   "fn": "MBQM",
+   "args": [
+    0,
+    -2147483648,
+    30
+   ],
+   "result": 0,
+   "note": "M is int32 min; sh at its upper bound"
+  },
+  {
+   "fn": "MBQM",
+   "args": [
+    0,
+    -1,
+    -31
+   ],
+   "result": 0,
+   "note": "sh at its lower bound"
+  },
+  {
+   "fn": "MBQM",
+   "args": [
+    0,
+    -1,
+    -30
+   ],
+   "result": 0,
+   "note": "corner grid"
+  },
+  {
+   "fn": "MBQM",
+   "args": [
+    0,
+    -1,
+    -1
+   ],
+   "result": 0,
+   "note": "corner grid"
+  },
+  {
+   "fn": "MBQM",
+   "args": [
+    0,
+    -1,
+    0
+   ],
+   "result": 0,
+   "note": "corner grid"
+  },
+  {
+   "fn": "MBQM",
+   "args": [
+    0,
+    -1,
+    1
+   ],
+   "result": 0,
+   "note": "corner grid"
+  },
+  {
+   "fn": "MBQM",
+   "args": [
+    0,
+    -1,
+    29
+   ],
+   "result": 0,
+   "note": "corner grid"
+  },
+  {
+   "fn": "MBQM",
+   "args": [
+    0,
+    -1,
+    30
+   ],
+   "result": 0,
+   "note": "sh at its upper bound"
+  },
+  {
+   "fn": "MBQM",
+   "args": [
+    0,
+    0,
+    -31
+   ],
+   "result": 0,
+   "note": "sh at its lower bound"
+  },
+  {
+   "fn": "MBQM",
+   "args": [
+    0,
+    0,
+    -30
+   ],
+   "result": 0,
+   "note": "corner grid"
+  },
+  {
+   "fn": "MBQM",
+   "args": [
+    0,
+    0,
+    -1
+   ],
+   "result": 0,
+   "note": "corner grid"
+  },
+  {
+   "fn": "MBQM",
+   "args": [
+    0,
+    0,
+    0
+   ],
+   "result": 0,
+   "note": "corner grid"
+  },
+  {
+   "fn": "MBQM",
+   "args": [
+    0,
+    0,
+    1
+   ],
+   "result": 0,
+   "note": "corner grid"
+  },
+  {
+   "fn": "MBQM",
+   "args": [
+    0,
+    0,
+    29
+   ],
+   "result": 0,
+   "note": "corner grid"
+  },
+  {
+   "fn": "MBQM",
+   "args": [
+    0,
+    0,
+    30
+   ],
+   "result": 0,
+   "note": "sh at its upper bound"
+  },
+  {
+   "fn": "MBQM",
+   "args": [
+    0,
+    1,
+    -31
+   ],
+   "result": 0,
+   "note": "sh at its lower bound"
+  },
+  {
+   "fn": "MBQM",
+   "args": [
+    0,
+    1,
+    -30
+   ],
+   "result": 0,
+   "note": "corner grid"
+  },
+  {
+   "fn": "MBQM",
+   "args": [
+    0,
+    1,
+    -1
+   ],
+   "result": 0,
+   "note": "corner grid"
+  },
+  {
+   "fn": "MBQM",
+   "args": [
+    0,
+    1,
+    0
+   ],
+   "result": 0,
+   "note": "corner grid"
+  },
+  {
+   "fn": "MBQM",
+   "args": [
+    0,
+    1,
+    1
+   ],
+   "result": 0,
+   "note": "corner grid"
+  },
+  {
+   "fn": "MBQM",
+   "args": [
+    0,
+    1,
+    29
+   ],
+   "result": 0,
+   "note": "corner grid"
+  },
+  {
+   "fn": "MBQM",
+   "args": [
+    0,
+    1,
+    30
+   ],
+   "result": 0,
+   "note": "sh at its upper bound"
+  },
+  {
+   "fn": "MBQM",
+   "args": [
+    0,
+    2147483647,
+    -31
+   ],
+   "result": 0,
+   "note": "sh at its lower bound"
+  },
+  {
+   "fn": "MBQM",
+   "args": [
+    0,
+    2147483647,
+    -30
+   ],
+   "result": 0,
+   "note": "corner grid"
+  },
+  {
+   "fn": "MBQM",
+   "args": [
+    0,
+    2147483647,
+    -1
+   ],
+   "result": 0,
+   "note": "corner grid"
+  },
+  {
+   "fn": "MBQM",
+   "args": [
+    0,
+    2147483647,
+    0
+   ],
+   "result": 0,
+   "note": "corner grid"
+  },
+  {
+   "fn": "MBQM",
+   "args": [
+    0,
+    2147483647,
+    1
+   ],
+   "result": 0,
+   "note": "corner grid"
+  },
+  {
+   "fn": "MBQM",
+   "args": [
+    0,
+    2147483647,
+    29
+   ],
+   "result": 0,
+   "note": "corner grid"
+  },
+  {
+   "fn": "MBQM",
+   "args": [
+    0,
+    2147483647,
+    30
+   ],
+   "result": 0,
+   "note": "sh at its upper bound"
+  },
+  {
+   "fn": "MBQM",
+   "args": [
+    1,
+    -2147483648,
+    -31
+   ],
+   "result": 0,
+   "note": "M is int32 min; sh at its lower bound"
+  },
+  {
+   "fn": "MBQM",
+   "args": [
+    1,
+    -2147483648,
+    -30
+   ],
+   "result": 0,
+   "note": "M is int32 min"
+  },
+  {
+   "fn": "MBQM",
+   "args": [
+    1,
+    -2147483648,
+    -1
+   ],
+   "result": -1,
+   "note": "M is int32 min"
+  },
+  {
+   "fn": "MBQM",
+   "args": [
+    1,
+    -2147483648,
+    0
+   ],
+   "result": -1,
+   "note": "M is int32 min"
+  },
+  {
+   "fn": "MBQM",
+   "args": [
+    1,
+    -2147483648,
+    1
+   ],
+   "result": -2,
+   "note": "M is int32 min"
+  },
+  {
+   "fn": "MBQM",
+   "args": [
+    1,
+    -2147483648,
+    29
+   ],
+   "result": -536870912,
+   "note": "M is int32 min"
+  },
+  {
+   "fn": "MBQM",
+   "args": [
+    1,
+    -2147483648,
+    30
+   ],
+   "result": -1073741824,
+   "note": "M is int32 min; sh at its upper bound"
+  },
+  {
+   "fn": "MBQM",
+   "args": [
+    1,
+    -1,
+    -31
+   ],
+   "result": 0,
+   "note": "sh at its lower bound"
+  },
+  {
+   "fn": "MBQM",
+   "args": [
+    1,
+    -1,
+    -30
+   ],
+   "result": 0,
+   "note": "corner grid"
+  },
+  {
+   "fn": "MBQM",
+   "args": [
+    1,
+    -1,
+    -1
+   ],
+   "result": 0,
+   "note": "corner grid"
+  },
+  {
+   "fn": "MBQM",
+   "args": [
+    1,
+    -1,
+    0
+   ],
+   "result": 0,
+   "note": "corner grid"
+  },
+  {
+   "fn": "MBQM",
+   "args": [
+    1,
+    -1,
+    1
+   ],
+   "result": 0,
+   "note": "corner grid"
+  },
+  {
+   "fn": "MBQM",
+   "args": [
+    1,
+    -1,
+    29
+   ],
+   "result": 0,
+   "note": "corner grid"
+  },
+  {
+   "fn": "MBQM",
+   "args": [
+    1,
+    -1,
+    30
+   ],
+   "result": 0,
+   "note": "sh at its upper bound"
+  },
+  {
+   "fn": "MBQM",
+   "args": [
+    1,
+    0,
+    -31
+   ],
+   "result": 0,
+   "note": "sh at its lower bound"
+  },
+  {
+   "fn": "MBQM",
+   "args": [
+    1,
+    0,
+    -30
+   ],
+   "result": 0,
+   "note": "corner grid"
+  },
+  {
+   "fn": "MBQM",
+   "args": [
+    1,
+    0,
+    -1
+   ],
+   "result": 0,
+   "note": "corner grid"
+  },
+  {
+   "fn": "MBQM",
+   "args": [
+    1,
+    0,
+    0
+   ],
+   "result": 0,
+   "note": "corner grid"
+  },
+  {
+   "fn": "MBQM",
+   "args": [
+    1,
+    0,
+    1
+   ],
+   "result": 0,
+   "note": "corner grid"
+  },
+  {
+   "fn": "MBQM",
+   "args": [
+    1,
+    0,
+    29
+   ],
+   "result": 0,
+   "note": "corner grid"
+  },
+  {
+   "fn": "MBQM",
+   "args": [
+    1,
+    0,
+    30
+   ],
+   "result": 0,
+   "note": "sh at its upper bound"
+  },
+  {
+   "fn": "MBQM",
+   "args": [
+    1,
+    1,
+    -31
+   ],
+   "result": 0,
+   "note": "sh at its lower bound"
+  },
+  {
+   "fn": "MBQM",
+   "args": [
+    1,
+    1,
+    -30
+   ],
+   "result": 0,
+   "note": "corner grid"
+  },
+  {
+   "fn": "MBQM",
+   "args": [
+    1,
+    1,
+    -1
+   ],
+   "result": 0,
+   "note": "corner grid"
+  },
+  {
+   "fn": "MBQM",
+   "args": [
+    1,
+    1,
+    0
+   ],
+   "result": 0,
+   "note": "corner grid"
+  },
+  {
+   "fn": "MBQM",
+   "args": [
+    1,
+    1,
+    1
+   ],
+   "result": 0,
+   "note": "corner grid"
+  },
+  {
+   "fn": "MBQM",
+   "args": [
+    1,
+    1,
+    29
+   ],
+   "result": 0,
+   "note": "corner grid"
+  },
+  {
+   "fn": "MBQM",
+   "args": [
+    1,
+    1,
+    30
+   ],
+   "result": 1,
+   "note": "sh at its upper bound"
+  },
+  {
+   "fn": "MBQM",
+   "args": [
+    1,
+    2147483647,
+    -31
+   ],
+   "result": 0,
+   "note": "sh at its lower bound"
+  },
+  {
+   "fn": "MBQM",
+   "args": [
+    1,
+    2147483647,
+    -30
+   ],
+   "result": 0,
+   "note": "corner grid"
+  },
+  {
+   "fn": "MBQM",
+   "args": [
+    1,
+    2147483647,
+    -1
+   ],
+   "result": 1,
+   "note": "corner grid"
+  },
+  {
+   "fn": "MBQM",
+   "args": [
+    1,
+    2147483647,
+    0
+   ],
+   "result": 1,
+   "note": "corner grid"
+  },
+  {
+   "fn": "MBQM",
+   "args": [
+    1,
+    2147483647,
+    1
+   ],
+   "result": 2,
+   "note": "corner grid"
+  },
+  {
+   "fn": "MBQM",
+   "args": [
+    1,
+    2147483647,
+    29
+   ],
+   "result": 536870912,
+   "note": "corner grid"
+  },
+  {
+   "fn": "MBQM",
+   "args": [
+    1,
+    2147483647,
+    30
+   ],
+   "result": 1073741824,
+   "note": "sh at its upper bound"
+  },
+  {
+   "fn": "MBQM",
+   "args": [
+    2147483647,
+    -2147483648,
+    -31
+   ],
+   "result": -1,
+   "note": "M is int32 min; sh at its lower bound"
+  },
+  {
+   "fn": "MBQM",
+   "args": [
+    2147483647,
+    -2147483648,
+    -30
+   ],
+   "result": -2,
+   "note": "M is int32 min"
+  },
+  {
+   "fn": "MBQM",
+   "args": [
+    2147483647,
+    -2147483648,
+    -1
+   ],
+   "result": -1073741824,
+   "note": "M is int32 min"
+  },
+  {
+   "fn": "MBQM",
+   "args": [
+    2147483647,
+    -2147483648,
+    0
+   ],
+   "result": -2147483647,
+   "note": "M is int32 min"
+  },
+  {
+   "fn": "MBQM",
+   "args": [
+    2147483647,
+    -2147483648,
+    1
+   ],
+   "result": 2,
+   "note": "M is int32 min"
+  },
+  {
+   "fn": "MBQM",
+   "args": [
+    2147483647,
+    -2147483648,
+    29
+   ],
+   "result": 536870912,
+   "note": "M is int32 min"
+  },
+  {
+   "fn": "MBQM",
+   "args": [
+    2147483647,
+    -2147483648,
+    30
+   ],
+   "result": 1073741824,
+   "note": "M is int32 min; sh at its upper bound"
+  },
+  {
+   "fn": "MBQM",
+   "args": [
+    2147483647,
+    -1,
+    -31
+   ],
+   "result": 0,
+   "note": "sh at its lower bound"
+  },
+  {
+   "fn": "MBQM",
+   "args": [
+    2147483647,
+    -1,
+    -30
+   ],
+   "result": 0,
+   "note": "corner grid"
+  },
+  {
+   "fn": "MBQM",
+   "args": [
+    2147483647,
+    -1,
+    -1
+   ],
+   "result": -1,
+   "note": "corner grid"
+  },
+  {
+   "fn": "MBQM",
+   "args": [
+    2147483647,
+    -1,
+    0
+   ],
+   "result": -1,
+   "note": "corner grid"
+  },
+  {
+   "fn": "MBQM",
+   "args": [
+    2147483647,
+    -1,
+    1
+   ],
+   "result": 0,
+   "note": "corner grid"
+  },
+  {
+   "fn": "MBQM",
+   "args": [
+    2147483647,
+    -1,
+    29
+   ],
+   "result": 0,
+   "note": "corner grid"
+  },
+  {
+   "fn": "MBQM",
+   "args": [
+    2147483647,
+    -1,
+    30
+   ],
+   "result": 1,
+   "note": "sh at its upper bound"
+  },
+  {
+   "fn": "MBQM",
+   "args": [
+    2147483647,
+    0,
+    -31
+   ],
+   "result": 0,
+   "note": "sh at its lower bound"
+  },
+  {
+   "fn": "MBQM",
+   "args": [
+    2147483647,
+    0,
+    -30
+   ],
+   "result": 0,
+   "note": "corner grid"
+  },
+  {
+   "fn": "MBQM",
+   "args": [
+    2147483647,
+    0,
+    -1
+   ],
+   "result": 0,
+   "note": "corner grid"
+  },
+  {
+   "fn": "MBQM",
+   "args": [
+    2147483647,
+    0,
+    0
+   ],
+   "result": 0,
+   "note": "corner grid"
+  },
+  {
+   "fn": "MBQM",
+   "args": [
+    2147483647,
+    0,
+    1
+   ],
+   "result": 0,
+   "note": "corner grid"
+  },
+  {
+   "fn": "MBQM",
+   "args": [
+    2147483647,
+    0,
+    29
+   ],
+   "result": 0,
+   "note": "corner grid"
+  },
+  {
+   "fn": "MBQM",
+   "args": [
+    2147483647,
+    0,
+    30
+   ],
+   "result": 0,
+   "note": "sh at its upper bound"
+  },
+  {
+   "fn": "MBQM",
+   "args": [
+    2147483647,
+    1,
+    -31
+   ],
+   "result": 0,
+   "note": "sh at its lower bound"
+  },
+  {
+   "fn": "MBQM",
+   "args": [
+    2147483647,
+    1,
+    -30
+   ],
+   "result": 0,
+   "note": "corner grid"
+  },
+  {
+   "fn": "MBQM",
+   "args": [
+    2147483647,
+    1,
+    -1
+   ],
+   "result": 1,
+   "note": "corner grid"
+  },
+  {
+   "fn": "MBQM",
+   "args": [
+    2147483647,
+    1,
+    0
+   ],
+   "result": 1,
+   "note": "corner grid"
+  },
+  {
+   "fn": "MBQM",
+   "args": [
+    2147483647,
+    1,
+    1
+   ],
+   "result": 0,
+   "note": "corner grid"
+  },
+  {
+   "fn": "MBQM",
+   "args": [
+    2147483647,
+    1,
+    29
+   ],
+   "result": 0,
+   "note": "corner grid"
+  },
+  {
+   "fn": "MBQM",
+   "args": [
+    2147483647,
+    1,
+    30
+   ],
+   "result": 0,
+   "note": "sh at its upper bound"
+  },
+  {
+   "fn": "MBQM",
+   "args": [
+    2147483647,
+    2147483647,
+    -31
+   ],
+   "result": 1,
+   "note": "sh at its lower bound"
+  },
+  {
+   "fn": "MBQM",
+   "args": [
+    2147483647,
+    2147483647,
+    -30
+   ],
+   "result": 2,
+   "note": "corner grid"
+  },
+  {
+   "fn": "MBQM",
+   "args": [
+    2147483647,
+    2147483647,
+    -1
+   ],
+   "result": 1073741823,
+   "note": "corner grid"
+  },
+  {
+   "fn": "MBQM",
+   "args": [
+    2147483647,
+    2147483647,
+    0
+   ],
+   "result": 2147483646,
+   "note": "corner grid"
+  },
+  {
+   "fn": "MBQM",
+   "args": [
+    2147483647,
+    2147483647,
+    1
+   ],
+   "result": -2,
+   "note": "corner grid"
+  },
+  {
+   "fn": "MBQM",
+   "args": [
+    2147483647,
+    2147483647,
+    29
+   ],
+   "result": -536870912,
+   "note": "corner grid"
+  },
+  {
+   "fn": "MBQM",
+   "args": [
+    2147483647,
+    2147483647,
+    30
+   ],
+   "result": -1073741823,
+   "note": "sh at its upper bound"
+  },
+  {
+   "fn": "RDBPOT",
+   "args": [
+    -2147483648,
+    0
+   ],
+   "result": -2147483648,
+   "note": "exponent bound"
+  },
+  {
+   "fn": "RDBPOT",
+   "args": [
+    -2147483648,
+    1
+   ],
+   "result": -1073741824,
+   "note": "exponent sweep"
+  },
+  {
+   "fn": "RDBPOT",
+   "args": [
+    -2147483648,
+    2
+   ],
+   "result": -536870912,
+   "note": "exponent sweep"
+  },
+  {
+   "fn": "RDBPOT",
+   "args": [
+    -2147483648,
+    3
+   ],
+   "result": -268435456,
+   "note": "exponent sweep"
+  },
+  {
+   "fn": "RDBPOT",
+   "args": [
+    -2147483648,
+    4
+   ],
+   "result": -134217728,
+   "note": "exponent sweep"
+  },
+  {
+   "fn": "RDBPOT",
+   "args": [
+    -2147483648,
+    5
+   ],
+   "result": -67108864,
+   "note": "exponent sweep"
+  },
+  {
+   "fn": "RDBPOT",
+   "args": [
+    -2147483648,
+    6
+   ],
+   "result": -33554432,
+   "note": "exponent sweep"
+  },
+  {
+   "fn": "RDBPOT",
+   "args": [
+    -2147483648,
+    7
+   ],
+   "result": -16777216,
+   "note": "exponent sweep"
+  },
+  {
+   "fn": "RDBPOT",
+   "args": [
+    -2147483648,
+    8
+   ],
+   "result": -8388608,
+   "note": "exponent sweep"
+  },
+  {
+   "fn": "RDBPOT",
+   "args": [
+    -2147483648,
+    9
+   ],
+   "result": -4194304,
+   "note": "exponent sweep"
+  },
+  {
+   "fn": "RDBPOT",
+   "args": [
+    -2147483648,
+    10
+   ],
+   "result": -2097152,
+   "note": "exponent sweep"
+  },
+  {
+   "fn": "RDBPOT",
+   "args": [
+    -2147483648,
+    11
+   ],
+   "result": -1048576,
+   "note": "exponent sweep"
+  },
+  {
+   "fn": "RDBPOT",
+   "args": [
+    -2147483648,
+    12
+   ],
+   "result": -524288,
+   "note": "exponent sweep"
+  },
+  {
+   "fn": "RDBPOT",
+   "args": [
+    -2147483648,
+    13
+   ],
+   "result": -262144,
+   "note": "exponent sweep"
+  },
+  {
+   "fn": "RDBPOT",
+   "args": [
+    -2147483648,
+    14
+   ],
+   "result": -131072,
+   "note": "exponent sweep"
+  },
+  {
+   "fn": "RDBPOT",
+   "args": [
+    -2147483648,
+    15
+   ],
+   "result": -65536,
+   "note": "exponent sweep"
+  },
+  {
+   "fn": "RDBPOT",
+   "args": [
+    -2147483648,
+    16
+   ],
+   "result": -32768,
+   "note": "exponent sweep"
+  },
+  {
+   "fn": "RDBPOT",
+   "args": [
+    -2147483648,
+    17
+   ],
+   "result": -16384,
+   "note": "exponent sweep"
+  },
+  {
+   "fn": "RDBPOT",
+   "args": [
+    -2147483648,
+    18
+   ],
+   "result": -8192,
+   "note": "exponent sweep"
+  },
+  {
+   "fn": "RDBPOT",
+   "args": [
+    -2147483648,
+    19
+   ],
+   "result": -4096,
+   "note": "exponent sweep"
+  },
+  {
+   "fn": "RDBPOT",
+   "args": [
+    -2147483648,
+    20
+   ],
+   "result": -2048,
+   "note": "exponent sweep"
+  },
+  {
+   "fn": "RDBPOT",
+   "args": [
+    -2147483648,
+    21
+   ],
+   "result": -1024,
+   "note": "exponent sweep"
+  },
+  {
+   "fn": "RDBPOT",
+   "args": [
+    -2147483648,
+    22
+   ],
+   "result": -512,
+   "note": "exponent sweep"
+  },
+  {
+   "fn": "RDBPOT",
+   "args": [
+    -2147483648,
+    23
+   ],
+   "result": -256,
+   "note": "exponent sweep"
+  },
+  {
+   "fn": "RDBPOT",
+   "args": [
+    -2147483648,
+    24
+   ],
+   "result": -128,
+   "note": "exponent sweep"
+  },
+  {
+   "fn": "RDBPOT",
+   "args": [
+    -2147483648,
+    25
+   ],
+   "result": -64,
+   "note": "exponent sweep"
+  },
+  {
+   "fn": "RDBPOT",
+   "args": [
+    -2147483648,
+    26
+   ],
+   "result": -32,
+   "note": "exponent sweep"
+  },
+  {
+   "fn": "RDBPOT",
+   "args": [
+    -2147483648,
+    27
+   ],
+   "result": -16,
+   "note": "exponent sweep"
+  },
+  {
+   "fn": "RDBPOT",
+   "args": [
+    -2147483648,
+    28
+   ],
+   "result": -8,
+   "note": "exponent sweep"
+  },
+  {
+   "fn": "RDBPOT",
+   "args": [
+    -2147483648,
+    29
+   ],
+   "result": -4,
+   "note": "exponent sweep"
+  },
+  {
+   "fn": "RDBPOT",
+   "args": [
+    -2147483648,
+    30
+   ],
+   "result": -2,
+   "note": "exponent sweep"
+  },
+  {
+   "fn": "RDBPOT",
+   "args": [
+    -2147483648,
+    31
+   ],
+   "result": -1,
+   "note": "exponent bound"
+  },
+  {
+   "fn": "RDBPOT",
+   "args": [
+    2147483647,
+    0
+   ],
+   "result": 2147483647,
+   "note": "exponent bound"
+  },
+  {
+   "fn": "RDBPOT",
+   "args": [
+    2147483647,
+    1
+   ],
+   "result": 1073741824,
+   "note": "exponent sweep"
+  },
+  {
+   "fn": "RDBPOT",
+   "args": [
+    2147483647,
+    2
+   ],
+   "result": 536870912,
+   "note": "exponent sweep"
+  },
+  {
+   "fn": "RDBPOT",
+   "args": [
+    2147483647,
+    3
+   ],
+   "result": 268435456,
+   "note": "exponent sweep"
+  },
+  {
+   "fn": "RDBPOT",
+   "args": [
+    2147483647,
+    4
+   ],
+   "result": 134217728,
+   "note": "exponent sweep"
+  },
+  {
+   "fn": "RDBPOT",
+   "args": [
+    2147483647,
+    5
+   ],
+   "result": 67108864,
+   "note": "exponent sweep"
+  },
+  {
+   "fn": "RDBPOT",
+   "args": [
+    2147483647,
+    6
+   ],
+   "result": 33554432,
+   "note": "exponent sweep"
+  },
+  {
+   "fn": "RDBPOT",
+   "args": [
+    2147483647,
+    7
+   ],
+   "result": 16777216,
+   "note": "exponent sweep"
+  },
+  {
+   "fn": "RDBPOT",
+   "args": [
+    2147483647,
+    8
+   ],
+   "result": 8388608,
+   "note": "exponent sweep"
+  },
+  {
+   "fn": "RDBPOT",
+   "args": [
+    2147483647,
+    9
+   ],
+   "result": 4194304,
+   "note": "exponent sweep"
+  },
+  {
+   "fn": "RDBPOT",
+   "args": [
+    2147483647,
+    10
+   ],
+   "result": 2097152,
+   "note": "exponent sweep"
+  },
+  {
+   "fn": "RDBPOT",
+   "args": [
+    2147483647,
+    11
+   ],
+   "result": 1048576,
+   "note": "exponent sweep"
+  },
+  {
+   "fn": "RDBPOT",
+   "args": [
+    2147483647,
+    12
+   ],
+   "result": 524288,
+   "note": "exponent sweep"
+  },
+  {
+   "fn": "RDBPOT",
+   "args": [
+    2147483647,
+    13
+   ],
+   "result": 262144,
+   "note": "exponent sweep"
+  },
+  {
+   "fn": "RDBPOT",
+   "args": [
+    2147483647,
+    14
+   ],
+   "result": 131072,
+   "note": "exponent sweep"
+  },
+  {
+   "fn": "RDBPOT",
+   "args": [
+    2147483647,
+    15
+   ],
+   "result": 65536,
+   "note": "exponent sweep"
+  },
+  {
+   "fn": "RDBPOT",
+   "args": [
+    2147483647,
+    16
+   ],
+   "result": 32768,
+   "note": "exponent sweep"
+  },
+  {
+   "fn": "RDBPOT",
+   "args": [
+    2147483647,
+    17
+   ],
+   "result": 16384,
+   "note": "exponent sweep"
+  },
+  {
+   "fn": "RDBPOT",
+   "args": [
+    2147483647,
+    18
+   ],
+   "result": 8192,
+   "note": "exponent sweep"
+  },
+  {
+   "fn": "RDBPOT",
+   "args": [
+    2147483647,
+    19
+   ],
+   "result": 4096,
+   "note": "exponent sweep"
+  },
+  {
+   "fn": "RDBPOT",
+   "args": [
+    2147483647,
+    20
+   ],
+   "result": 2048,
+   "note": "exponent sweep"
+  },
+  {
+   "fn": "RDBPOT",
+   "args": [
+    2147483647,
+    21
+   ],
+   "result": 1024,
+   "note": "exponent sweep"
+  },
+  {
+   "fn": "RDBPOT",
+   "args": [
+    2147483647,
+    22
+   ],
+   "result": 512,
+   "note": "exponent sweep"
+  },
+  {
+   "fn": "RDBPOT",
+   "args": [
+    2147483647,
+    23
+   ],
+   "result": 256,
+   "note": "exponent sweep"
+  },
+  {
+   "fn": "RDBPOT",
+   "args": [
+    2147483647,
+    24
+   ],
+   "result": 128,
+   "note": "exponent sweep"
+  },
+  {
+   "fn": "RDBPOT",
+   "args": [
+    2147483647,
+    25
+   ],
+   "result": 64,
+   "note": "exponent sweep"
+  },
+  {
+   "fn": "RDBPOT",
+   "args": [
+    2147483647,
+    26
+   ],
+   "result": 32,
+   "note": "exponent sweep"
+  },
+  {
+   "fn": "RDBPOT",
+   "args": [
+    2147483647,
+    27
+   ],
+   "result": 16,
+   "note": "exponent sweep"
+  },
+  {
+   "fn": "RDBPOT",
+   "args": [
+    2147483647,
+    28
+   ],
+   "result": 8,
+   "note": "exponent sweep"
+  },
+  {
+   "fn": "RDBPOT",
+   "args": [
+    2147483647,
+    29
+   ],
+   "result": 4,
+   "note": "exponent sweep"
+  },
+  {
+   "fn": "RDBPOT",
+   "args": [
+    2147483647,
+    30
+   ],
+   "result": 2,
+   "note": "exponent sweep"
+  },
+  {
+   "fn": "RDBPOT",
+   "args": [
+    2147483647,
+    31
+   ],
+   "result": 1,
+   "note": "exponent bound"
+  },
+  {
+   "fn": "RDBPOT",
+   "args": [
+    -1,
+    0
+   ],
+   "result": -1,
+   "note": "exponent bound"
+  },
+  {
+   "fn": "RDBPOT",
+   "args": [
+    -1,
+    1
+   ],
+   "result": -1,
+   "note": "exponent sweep"
+  },
+  {
+   "fn": "RDBPOT",
+   "args": [
+    -1,
+    2
+   ],
+   "result": 0,
+   "note": "exponent sweep"
+  },
+  {
+   "fn": "RDBPOT",
+   "args": [
+    -1,
+    3
+   ],
+   "result": 0,
+   "note": "exponent sweep"
+  },
+  {
+   "fn": "RDBPOT",
+   "args": [
+    -1,
+    4
+   ],
+   "result": 0,
+   "note": "exponent sweep"
+  },
+  {
+   "fn": "RDBPOT",
+   "args": [
+    -1,
+    5
+   ],
+   "result": 0,
+   "note": "exponent sweep"
+  },
+  {
+   "fn": "RDBPOT",
+   "args": [
+    -1,
+    6
+   ],
+   "result": 0,
+   "note": "exponent sweep"
+  },
+  {
+   "fn": "RDBPOT",
+   "args": [
+    -1,
+    7
+   ],
+   "result": 0,
+   "note": "exponent sweep"
+  },
+  {
+   "fn": "RDBPOT",
+   "args": [
+    -1,
+    8
+   ],
+   "result": 0,
+   "note": "exponent sweep"
+  },
+  {
+   "fn": "RDBPOT",
+   "args": [
+    -1,
+    9
+   ],
+   "result": 0,
+   "note": "exponent sweep"
+  },
+  {
+   "fn": "RDBPOT",
+   "args": [
+    -1,
+    10
+   ],
+   "result": 0,
+   "note": "exponent sweep"
+  },
+  {
+   "fn": "RDBPOT",
+   "args": [
+    -1,
+    11
+   ],
+   "result": 0,
+   "note": "exponent sweep"
+  },
+  {
+   "fn": "RDBPOT",
+   "args": [
+    -1,
+    12
+   ],
+   "result": 0,
+   "note": "exponent sweep"
+  },
+  {
+   "fn": "RDBPOT",
+   "args": [
+    -1,
+    13
+   ],
+   "result": 0,
+   "note": "exponent sweep"
+  },
+  {
+   "fn": "RDBPOT",
+   "args": [
+    -1,
+    14
+   ],
+   "result": 0,
+   "note": "exponent sweep"
+  },
+  {
+   "fn": "RDBPOT",
+   "args": [
+    -1,
+    15
+   ],
+   "result": 0,
+   "note": "exponent sweep"
+  },
+  {
+   "fn": "RDBPOT",
+   "args": [
+    -1,
+    16
+   ],
+   "result": 0,
+   "note": "exponent sweep"
+  },
+  {
+   "fn": "RDBPOT",
+   "args": [
+    -1,
+    17
+   ],
+   "result": 0,
+   "note": "exponent sweep"
+  },
+  {
+   "fn": "RDBPOT",
+   "args": [
+    -1,
+    18
+   ],
+   "result": 0,
+   "note": "exponent sweep"
+  },
+  {
+   "fn": "RDBPOT",
+   "args": [
+    -1,
+    19
+   ],
+   "result": 0,
+   "note": "exponent sweep"
+  },
+  {
+   "fn": "RDBPOT",
+   "args": [
+    -1,
+    20
+   ],
+   "result": 0,
+   "note": "exponent sweep"
+  },
+  {
+   "fn": "RDBPOT",
+   "args": [
+    -1,
+    21
+   ],
+   "result": 0,
+   "note": "exponent sweep"
+  },
+  {
+   "fn": "RDBPOT",
+   "args": [
+    -1,
+    22
+   ],
+   "result": 0,
+   "note": "exponent sweep"
+  },
+  {
+   "fn": "RDBPOT",
+   "args": [
+    -1,
+    23
+   ],
+   "result": 0,
+   "note": "exponent sweep"
+  },
+  {
+   "fn": "RDBPOT",
+   "args": [
+    -1,
+    24
+   ],
+   "result": 0,
+   "note": "exponent sweep"
+  },
+  {
+   "fn": "RDBPOT",
+   "args": [
+    -1,
+    25
+   ],
+   "result": 0,
+   "note": "exponent sweep"
+  },
+  {
+   "fn": "RDBPOT",
+   "args": [
+    -1,
+    26
+   ],
+   "result": 0,
+   "note": "exponent sweep"
+  },
+  {
+   "fn": "RDBPOT",
+   "args": [
+    -1,
+    27
+   ],
+   "result": 0,
+   "note": "exponent sweep"
+  },
+  {
+   "fn": "RDBPOT",
+   "args": [
+    -1,
+    28
+   ],
+   "result": 0,
+   "note": "exponent sweep"
+  },
+  {
+   "fn": "RDBPOT",
+   "args": [
+    -1,
+    29
+   ],
+   "result": 0,
+   "note": "exponent sweep"
+  },
+  {
+   "fn": "RDBPOT",
+   "args": [
+    -1,
+    30
+   ],
+   "result": 0,
+   "note": "exponent sweep"
+  },
+  {
+   "fn": "RDBPOT",
+   "args": [
+    -1,
+    31
+   ],
+   "result": 0,
+   "note": "exponent bound"
+  },
+  {
+   "fn": "RDBPOT",
+   "args": [
+    0,
+    0
+   ],
+   "result": 0,
+   "note": "exponent bound"
+  },
+  {
+   "fn": "RDBPOT",
+   "args": [
+    0,
+    1
+   ],
+   "result": 0,
+   "note": "exponent sweep"
+  },
+  {
+   "fn": "RDBPOT",
+   "args": [
+    0,
+    2
+   ],
+   "result": 0,
+   "note": "exponent sweep"
+  },
+  {
+   "fn": "RDBPOT",
+   "args": [
+    0,
+    3
+   ],
+   "result": 0,
+   "note": "exponent sweep"
+  },
+  {
+   "fn": "RDBPOT",
+   "args": [
+    0,
+    4
+   ],
+   "result": 0,
+   "note": "exponent sweep"
+  },
+  {
+   "fn": "RDBPOT",
+   "args": [
+    0,
+    5
+   ],
+   "result": 0,
+   "note": "exponent sweep"
+  },
+  {
+   "fn": "RDBPOT",
+   "args": [
+    0,
+    6
+   ],
+   "result": 0,
+   "note": "exponent sweep"
+  },
+  {
+   "fn": "RDBPOT",
+   "args": [
+    0,
+    7
+   ],
+   "result": 0,
+   "note": "exponent sweep"
+  },
+  {
+   "fn": "RDBPOT",
+   "args": [
+    0,
+    8
+   ],
+   "result": 0,
+   "note": "exponent sweep"
+  },
+  {
+   "fn": "RDBPOT",
+   "args": [
+    0,
+    9
+   ],
+   "result": 0,
+   "note": "exponent sweep"
+  },
+  {
+   "fn": "RDBPOT",
+   "args": [
+    0,
+    10
+   ],
+   "result": 0,
+   "note": "exponent sweep"
+  },
+  {
+   "fn": "RDBPOT",
+   "args": [
+    0,
+    11
+   ],
+   "result": 0,
+   "note": "exponent sweep"
+  },
+  {
+   "fn": "RDBPOT",
+   "args": [
+    0,
+    12
+   ],
+   "result": 0,
+   "note": "exponent sweep"
+  },
+  {
+   "fn": "RDBPOT",
+   "args": [
+    0,
+    13
+   ],
+   "result": 0,
+   "note": "exponent sweep"
+  },
+  {
+   "fn": "RDBPOT",
+   "args": [
+    0,
+    14
+   ],
+   "result": 0,
+   "note": "exponent sweep"
+  },
+  {
+   "fn": "RDBPOT",
+   "args": [
+    0,
+    15
+   ],
+   "result": 0,
+   "note": "exponent sweep"
+  },
+  {
+   "fn": "RDBPOT",
+   "args": [
+    0,
+    16
+   ],
+   "result": 0,
+   "note": "exponent sweep"
+  },
+  {
+   "fn": "RDBPOT",
+   "args": [
+    0,
+    17
+   ],
+   "result": 0,
+   "note": "exponent sweep"
+  },
+  {
+   "fn": "RDBPOT",
+   "args": [
+    0,
+    18
+   ],
+   "result": 0,
+   "note": "exponent sweep"
+  },
+  {
+   "fn": "RDBPOT",
+   "args": [
+    0,
+    19
+   ],
+   "result": 0,
+   "note": "exponent sweep"
+  },
+  {
+   "fn": "RDBPOT",
+   "args": [
+    0,
+    20
+   ],
+   "result": 0,
+   "note": "exponent sweep"
+  },
+  {
+   "fn": "RDBPOT",
+   "args": [
+    0,
+    21
+   ],
+   "result": 0,
+   "note": "exponent sweep"
+  },
+  {
+   "fn": "RDBPOT",
+   "args": [
+    0,
+    22
+   ],
+   "result": 0,
+   "note": "exponent sweep"
+  },
+  {
+   "fn": "RDBPOT",
+   "args": [
+    0,
+    23
+   ],
+   "result": 0,
+   "note": "exponent sweep"
+  },
+  {
+   "fn": "RDBPOT",
+   "args": [
+    0,
+    24
+   ],
+   "result": 0,
+   "note": "exponent sweep"
+  },
+  {
+   "fn": "RDBPOT",
+   "args": [
+    0,
+    25
+   ],
+   "result": 0,
+   "note": "exponent sweep"
+  },
+  {
+   "fn": "RDBPOT",
+   "args": [
+    0,
+    26
+   ],
+   "result": 0,
+   "note": "exponent sweep"
+  },
+  {
+   "fn": "RDBPOT",
+   "args": [
+    0,
+    27
+   ],
+   "result": 0,
+   "note": "exponent sweep"
+  },
+  {
+   "fn": "RDBPOT",
+   "args": [
+    0,
+    28
+   ],
+   "result": 0,
+   "note": "exponent sweep"
+  },
+  {
+   "fn": "RDBPOT",
+   "args": [
+    0,
+    29
+   ],
+   "result": 0,
+   "note": "exponent sweep"
+  },
+  {
+   "fn": "RDBPOT",
+   "args": [
+    0,
+    30
+   ],
+   "result": 0,
+   "note": "exponent sweep"
+  },
+  {
+   "fn": "RDBPOT",
+   "args": [
+    0,
+    31
+   ],
+   "result": 0,
+   "note": "exponent bound"
+  }
+ ]
+}

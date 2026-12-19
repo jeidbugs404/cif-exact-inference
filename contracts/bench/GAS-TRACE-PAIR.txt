@@ -1,0 +1,5 @@
+# derived from GAS-RECEIPT-QVM2.txt and GAS-RECEIPT-QVM2-LARGE.txt by bench/gas_pair.py; the receipts carry the file pins
+# steps 7135 rounds 13 gas 6608436 largest 774641 (GAS-RECEIPT-QVM2.txt, a lie at the last write)
+# steps 2099813 rounds 22 gas 10003300 largest 789367 (GAS-RECEIPT-QVM2-LARGE.txt, the same case)
+From 7135 steps to 2099813, 294 times longer, the dispute costs 51% more and its largest transaction 1.9% more.
+The largest dispute transaction measured, 789379 gas, is 4.7% of the 2^24 gas Ethereum allows one transaction.

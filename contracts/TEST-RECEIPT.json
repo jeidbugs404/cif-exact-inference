@@ -1,0 +1,547 @@
+{
+  "command": "forge test --offline --json",
+  "forge": "forge Version: 1.5.1-stable",
+  "forge_binary": "forge",
+  "forge_binary_sha256": "53fdff34c3ed4d825a00a93f24b387a5891c634000d5611efbed24f77c14b0cc",
+  "recorded_at": "2026-12-05T09:09:33Z",
+  "suites": {
+    "BondTest": {
+      "file": "test/Bond.t.sol",
+      "tests": 13,
+      "passed": 13,
+      "failed": 0
+    },
+    "BondReservationTest": {
+      "file": "test/BondReservation.t.sol",
+      "tests": 5,
+      "passed": 5,
+      "failed": 0
+    },
+    "GapsBondTest": {
+      "file": "test/BondReservation.t.sol",
+      "tests": 1,
+      "passed": 1,
+      "failed": 0
+    },
+    "ConsumerTest": {
+      "file": "test/Consumer.t.sol",
+      "tests": 8,
+      "passed": 8,
+      "failed": 0
+    },
+    "D14K1Test": {
+      "file": "test/D14.t.sol",
+      "tests": 4,
+      "passed": 4,
+      "failed": 0
+    },
+    "D14SkimTest": {
+      "file": "test/D14.t.sol",
+      "tests": 2,
+      "passed": 2,
+      "failed": 0
+    },
+    "D14Test": {
+      "file": "test/D14.t.sol",
+      "tests": 32,
+      "passed": 32,
+      "failed": 0
+    },
+    "D14CloseWatchSurvivorsTest": {
+      "file": "test/D14Survivors.t.sol",
+      "tests": 1,
+      "passed": 1,
+      "failed": 0
+    },
+    "D14DrawSurvivorsTest": {
+      "file": "test/D14Survivors.t.sol",
+      "tests": 6,
+      "passed": 6,
+      "failed": 0
+    },
+    "D14SeatGuardSurvivorsTest": {
+      "file": "test/D14Survivors.t.sol",
+      "tests": 1,
+      "passed": 1,
+      "failed": 0
+    },
+    "D14SeatPayoutSurvivorsTest": {
+      "file": "test/D14Survivors.t.sol",
+      "tests": 1,
+      "passed": 1,
+      "failed": 0
+    },
+    "D15aTier1Test": {
+      "file": "test/D15a.t.sol",
+      "tests": 1,
+      "passed": 1,
+      "failed": 0
+    },
+    "D15aTier3Test": {
+      "file": "test/D15a.t.sol",
+      "tests": 5,
+      "passed": 5,
+      "failed": 0
+    },
+    "D16Test": {
+      "file": "test/D16.t.sol",
+      "tests": 14,
+      "passed": 14,
+      "failed": 0
+    },
+    "D3RecordedHeaderTest": {
+      "file": "test/D3RecordedHeader.t.sol",
+      "tests": 3,
+      "passed": 3,
+      "failed": 0
+    },
+    "D4SnapshotTest": {
+      "file": "test/D4Snapshot.t.sol",
+      "tests": 3,
+      "passed": 3,
+      "failed": 0
+    },
+    "DisputeTest": {
+      "file": "test/Dispute.t.sol",
+      "tests": 41,
+      "passed": 41,
+      "failed": 0
+    },
+    "Erc8004T3Test": {
+      "file": "test/Erc8004.t.sol",
+      "tests": 6,
+      "passed": 6,
+      "failed": 0
+    },
+    "Erc8004Test": {
+      "file": "test/Erc8004.t.sol",
+      "tests": 18,
+      "passed": 18,
+      "failed": 0
+    },
+    "Erc8004RefT3Test": {
+      "file": "test/Erc8004Ref.t.sol",
+      "tests": 6,
+      "passed": 6,
+      "failed": 0
+    },
+    "Erc8004RefTest": {
+      "file": "test/Erc8004Ref.t.sol",
+      "tests": 20,
+      "passed": 20,
+      "failed": 0
+    },
+    "HubTest": {
+      "file": "test/Hub.t.sol",
+      "tests": 75,
+      "passed": 75,
+      "failed": 0
+    },
+    "InvariantTest": {
+      "file": "test/Invariant.t.sol",
+      "tests": 3,
+      "passed": 3,
+      "failed": 0
+    },
+    "InvariantT3Test": {
+      "file": "test/InvariantT3.t.sol",
+      "tests": 5,
+      "passed": 5,
+      "failed": 0
+    },
+    "M1DeferredTest": {
+      "file": "test/M1.t.sol",
+      "tests": 1,
+      "passed": 1,
+      "failed": 0
+    },
+    "M1OffTest": {
+      "file": "test/M1.t.sol",
+      "tests": 1,
+      "passed": 1,
+      "failed": 0
+    },
+    "M1QvmSpecTest": {
+      "file": "test/M1.t.sol",
+      "tests": 1,
+      "passed": 1,
+      "failed": 0
+    },
+    "M1Test": {
+      "file": "test/M1.t.sol",
+      "tests": 7,
+      "passed": 7,
+      "failed": 0
+    },
+    "M2DeferredTest": {
+      "file": "test/M2.t.sol",
+      "tests": 1,
+      "passed": 1,
+      "failed": 0
+    },
+    "M2QvmFinalityTest": {
+      "file": "test/M2.t.sol",
+      "tests": 2,
+      "passed": 2,
+      "failed": 0
+    },
+    "M2SeatTest": {
+      "file": "test/M2.t.sol",
+      "tests": 1,
+      "passed": 1,
+      "failed": 0
+    },
+    "M2Test": {
+      "file": "test/M2.t.sol",
+      "tests": 7,
+      "passed": 7,
+      "failed": 0
+    },
+    "MerkleTest": {
+      "file": "test/Merkle.t.sol",
+      "tests": 5,
+      "passed": 5,
+      "failed": 0
+    },
+    "PayeeEncodingTest": {
+      "file": "test/PayeeEncoding.t.sol",
+      "tests": 2,
+      "passed": 2,
+      "failed": 0
+    },
+    "PrefixGuardsTest": {
+      "file": "test/PrefixGuards.t.sol",
+      "tests": 12,
+      "passed": 12,
+      "failed": 0
+    },
+    "QvmTest": {
+      "file": "test/Qvm.t.sol",
+      "tests": 17,
+      "passed": 17,
+      "failed": 0
+    },
+    "Qvm2TraceSpecTest": {
+      "file": "test/Qvm2.t.sol",
+      "tests": 32,
+      "passed": 32,
+      "failed": 0
+    },
+    "Qvm2SmallMidT3Test": {
+      "file": "test/Qvm2Small.t.sol",
+      "tests": 3,
+      "passed": 3,
+      "failed": 0
+    },
+    "Qvm2SmallT3Test": {
+      "file": "test/Qvm2Small.t.sol",
+      "tests": 3,
+      "passed": 3,
+      "failed": 0
+    },
+    "Qvm2MidT3Test": {
+      "file": "test/Qvm2T3.t.sol",
+      "tests": 3,
+      "passed": 3,
+      "failed": 0
+    },
+    "Qvm2T3Test": {
+      "file": "test/Qvm2T3.t.sol",
+      "tests": 3,
+      "passed": 3,
+      "failed": 0
+    },
+    "Qvm2VectorsTest": {
+      "file": "test/Qvm2Vectors.t.sol",
+      "tests": 7,
+      "passed": 7,
+      "failed": 0
+    },
+    "QvmDigitT3Test": {
+      "file": "test/QvmT3.t.sol",
+      "tests": 4,
+      "passed": 4,
+      "failed": 0
+    },
+    "QvmT3Test": {
+      "file": "test/QvmT3.t.sol",
+      "tests": 4,
+      "passed": 4,
+      "failed": 0
+    },
+    "QvmVectorsTest": {
+      "file": "test/QvmVectors.t.sol",
+      "tests": 8,
+      "passed": 8,
+      "failed": 0
+    },
+    "ReentryTest": {
+      "file": "test/Reentry.t.sol",
+      "tests": 2,
+      "passed": 2,
+      "failed": 0
+    },
+    "CollateralContinuityTest": {
+      "file": "test/Registry.t.sol",
+      "tests": 15,
+      "passed": 15,
+      "failed": 0
+    },
+    "RegistryTest": {
+      "file": "test/Registry.t.sol",
+      "tests": 70,
+      "passed": 70,
+      "failed": 0
+    },
+    "S4BeaconTest": {
+      "file": "test/S4Beacon.t.sol",
+      "tests": 7,
+      "passed": 7,
+      "failed": 0
+    },
+    "S4HorizonTest": {
+      "file": "test/S4Invariants.t.sol",
+      "tests": 1,
+      "passed": 1,
+      "failed": 0
+    },
+    "S4InvariantsTest": {
+      "file": "test/S4Invariants.t.sol",
+      "tests": 22,
+      "passed": 22,
+      "failed": 0
+    },
+    "S4SurvivorsTest": {
+      "file": "test/S4Survivors.t.sol",
+      "tests": 8,
+      "passed": 8,
+      "failed": 0
+    },
+    "S4VrfArbTest": {
+      "file": "test/S4Vrf.t.sol",
+      "tests": 1,
+      "passed": 1,
+      "failed": 0
+    },
+    "S4VrfTest": {
+      "file": "test/S4Vrf.t.sol",
+      "tests": 10,
+      "passed": 10,
+      "failed": 0
+    },
+    "S4cRecoveryTest": {
+      "file": "test/S4cRecovery.t.sol",
+      "tests": 5,
+      "passed": 5,
+      "failed": 0
+    },
+    "S4dBondTest": {
+      "file": "test/S4dFollowups.t.sol",
+      "tests": 4,
+      "passed": 4,
+      "failed": 0
+    },
+    "S4dDischargeTest": {
+      "file": "test/S4dFollowups.t.sol",
+      "tests": 3,
+      "passed": 3,
+      "failed": 0
+    },
+    "S4dFloorTest": {
+      "file": "test/S4dFollowups.t.sol",
+      "tests": 3,
+      "passed": 3,
+      "failed": 0
+    },
+    "S4dWiringTest": {
+      "file": "test/S4dFollowups.t.sol",
+      "tests": 2,
+      "passed": 2,
+      "failed": 0
+    },
+    "S5D1NoRegistryTest": {
+      "file": "test/S5D1.t.sol",
+      "tests": 1,
+      "passed": 1,
+      "failed": 0
+    },
+    "S5D1Test": {
+      "file": "test/S5D1.t.sol",
+      "tests": 11,
+      "passed": 11,
+      "failed": 0
+    },
+    "S5D1ThinTest": {
+      "file": "test/S5D1.t.sol",
+      "tests": 1,
+      "passed": 1,
+      "failed": 0
+    },
+    "S5D1VrfNoRequestTest": {
+      "file": "test/S5D1.t.sol",
+      "tests": 1,
+      "passed": 1,
+      "failed": 0
+    },
+    "S5D1VrfTest": {
+      "file": "test/S5D1.t.sol",
+      "tests": 4,
+      "passed": 4,
+      "failed": 0
+    },
+    "GapsSeatTest": {
+      "file": "test/SeatPool.t.sol",
+      "tests": 2,
+      "passed": 2,
+      "failed": 0
+    },
+    "SeatPoolTest": {
+      "file": "test/SeatPool.t.sol",
+      "tests": 6,
+      "passed": 6,
+      "failed": 0
+    },
+    "SeatPoolEmptySeatTest": {
+      "file": "test/SeatPoolEmptySeat.t.sol",
+      "tests": 2,
+      "passed": 2,
+      "failed": 0
+    },
+    "SlashTest": {
+      "file": "test/Slash.t.sol",
+      "tests": 14,
+      "passed": 14,
+      "failed": 0
+    },
+    "SmokeTest": {
+      "file": "test/Smoke.t.sol",
+      "tests": 3,
+      "passed": 3,
+      "failed": 0
+    },
+    "T3ShareRateTest": {
+      "file": "test/T3.t.sol",
+      "tests": 1,
+      "passed": 1,
+      "failed": 0
+    },
+    "T3Test": {
+      "file": "test/T3.t.sol",
+      "tests": 44,
+      "passed": 44,
+      "failed": 0
+    },
+    "T3TokenTest": {
+      "file": "test/T3.t.sol",
+      "tests": 10,
+      "passed": 10,
+      "failed": 0
+    },
+    "T3DOffTest": {
+      "file": "test/T3D.t.sol",
+      "tests": 3,
+      "passed": 3,
+      "failed": 0
+    },
+    "T3DTest": {
+      "file": "test/T3D.t.sol",
+      "tests": 11,
+      "passed": 11,
+      "failed": 0
+    },
+    "VectorsTest": {
+      "file": "test/Vectors.t.sol",
+      "tests": 11,
+      "passed": 11,
+      "failed": 0
+    },
+    "WRN2Test": {
+      "file": "test/WRN2.t.sol",
+      "tests": 1,
+      "passed": 1,
+      "failed": 0
+    },
+    "ZombieSlotsTest": {
+      "file": "test/ZombieSlots.t.sol",
+      "tests": 12,
+      "passed": 12,
+      "failed": 0
+    }
+  },
+  "suite_count": 77,
+  "tests_total": 689,
+  "tests_passed": 689,
+  "sources_sha256": {
+    "src/AnchorSetRegistry.sol": "363b42675645174cd3fddbe0b33c4565204dd502fe88e13639b03a0dc6bf7b52",
+    "src/AttesterBond.sol": "8512bd08ad2294c30d0fef54497656d87b294f7a40a3986639808731aa6bc8c2",
+    "src/CifErrorCodes.sol": "31814c02cc778486879a6178ed6ed15e811101c70b2844e1fa24eab7ba4fb7e7",
+    "src/CifTypes.sol": "ddb83d0a15f191ae451a2a55e4aa33b56069979cbf2f1666693a8e42383f64a0",
+    "src/DisputeBisection.sol": "c4f9163659e81ad7f65d322003b0507d94c4132f2f607f614fe5640a739ef5f6",
+    "src/IAnchorRegistry.sol": "a9f3634e2beec6f217d122cb17f89a84466bbf224ed6c1e8bd020f4d64ec51a6",
+    "src/IInferenceConsumer.sol": "9e996907ec3f358fd62cccd911cf78fdc914e15750a5907e69cd09bafc9e6d9a",
+    "src/IReceiptDisputes.sol": "824793398668c5a2223538fb547f772e20d1232ef71bff9ca91604625646725b",
+    "src/IStepVerifier.sol": "3ca5f708a2665e457df993a5cd2619a122c2904ee6ee803921a3c31be0d199ff",
+    "src/ITraceSpec.sol": "e0479bf6f513abdb158ab9c3466ba689255c01e52b62f1c37cbc57ee5d05c292",
+    "src/InferenceHub.sol": "3f8cf3a462e6ed198e69ab1b53005114b7e9964291f524826e2e7f86ded1caa3",
+    "src/Merkle.sol": "3f8ea294e92755bc0073edbcc7af61c57d4ea032d0c2955715d303cdc102c94d",
+    "src/Qvm2TraceSpec.sol": "a37b0cec8005a4b6602941c2d43ced34de06756fcf648de7bd2a79f25a4182c2",
+    "src/QvmTraceSpec.sol": "af3ee13a947a53048009787c7c8f6689a0ba99f5500bf4da4655747006831480",
+    "src/ReceiptDispute.sol": "0436b25bfe9c42d868373a46e786658c329bd57e7ece51ba0aa35555036dcbe5",
+    "src/ReportLib.sol": "3c3ddd390927d7a2d4f9ce7aa3f4ad9ced5293b28c9a56b28dfccc3c4efce86e",
+    "src/WatcherRegistry.sol": "b076afb723f0bba833c2019a3a074be9f9ab3b36783a31e5282dd75e401154a8",
+    "src/adapters/Erc8004CifValidator.sol": "f8bf99b4a808db03fbab9fdad42b3e164474cc35ad8980eb0c586e8d75c6a548",
+    "src/examples/TreasuryGuard.sol": "bf01f6cc463728d25978beab0a7c538b1f2f8ab9836bcfb2dad03d5794b3ae64",
+    "src/vrf/IVRFCoordinatorV2PlusLite.sol": "3519c3497acc20094c6434bbabaaeaf9b250ad9e11f1c9e4a7473e5856a53966",
+    "src/vrf/VRFV2PlusClient.sol": "bebc1731b0fc954d65aebb20691f9b92eed761ae63221863a3b279393a2a4922",
+    "test/Base.sol": "065209d07a1fd398253eb11f33974c49e3d9207657e29ca626b727277078d5d5",
+    "test/Bond.t.sol": "9ab4b74b37a29ba755f802f568290dbaf7d5f0eb5a6d62587ea8b0ef46da5899",
+    "test/BondReservation.t.sol": "1771a18af19904943a0a6d755382f2811e42f317591384b9c9e69b2402124311",
+    "test/Consumer.t.sol": "6914bc2c536f9166cbdca8d991b55c8ed5359df84ffa9bfdff77fb05ae5dd658",
+    "test/D14.t.sol": "94999248ead07483fbf0853a446a9e3cbd1f3bcc9749c663e7b727d8daa433d9",
+    "test/D14Survivors.t.sol": "47403abec54eaecee7073c10d86ad50deb0fb627d8dcc790416a3551ac6d9f69",
+    "test/D15a.t.sol": "7f83cd441e5ed5f7edf6980c051f2b29c48ef439cdeff94b93ceb6f2b29973ef",
+    "test/D16.t.sol": "45b5722634b2438e45675fe663235f8c9e8c5451201e48f5166d2669acae8cda",
+    "test/D3RecordedHeader.t.sol": "39db5bb74411b6182f596737f48a5f95fdb3d2df936f9d8abd45db6c542fb7b7",
+    "test/D4Snapshot.t.sol": "76a4ca6af9537c3b346b33279df3969e04c996d3e8933c5ab247c4a750ab8526",
+    "test/Dispute.t.sol": "e6d9854a4af282691b688c382dd7ba5c8d13aa7d63d5d70a1dbe5ff749b29ffc",
+    "test/Erc8004.t.sol": "6b8e283bd264fb641ceadcf659f4d78415b8da32cb4400778ce2a89cf1cbf583",
+    "test/Erc8004Ref.t.sol": "cc1e1d069c0b987e9e91909bb922cb66c82efb9f5cd05772176b9199eaaf077d",
+    "test/Hub.t.sol": "2db203f715ec5062ab6518143219d29f24e822b8c832be956131e63b835b291a",
+    "test/Invariant.t.sol": "7dba6229bc5754f18069ce39eb9c4e540ef95a0d82de497a7a6e0b3011288fc5",
+    "test/InvariantT3.t.sol": "3e2b5a4de4f63ce511b60eb9dcb577ebec4a458a23f0e0feb2b356124913a4f7",
+    "test/M1.t.sol": "dc28e1b509976d1fbc3e58ee672d24879f913f49829f7e38850f4aea4ab542a8",
+    "test/M2.t.sol": "a4f60b6405b76e86e87cdeb24b8f4735e1c9d8f4ecc2bf4f1f138e3451ebbeb1",
+    "test/Merkle.t.sol": "4cdae3349cfb2275d535cb9811c64283b8f02356f612673ec86609aac1a66f7f",
+    "test/PayeeEncoding.t.sol": "c04b8282c1d2e89abdd1eaf44641d13eefeeaf76a3e467a11faa9929517f6088",
+    "test/PrefixGuards.t.sol": "4e40bda1eeee6feb03d8da9b8422111901fc858a12107af191b86c3063c88bb6",
+    "test/Qvm.t.sol": "483963ce8d9484b905c0dd6a37da50bae348e2af6571c4547b25642c07419d71",
+    "test/Qvm2.t.sol": "3c45a8be7b778b27184db7117684f118e5def63cb01619603499a3edf90b792a",
+    "test/Qvm2Small.t.sol": "ed165f98efd84dc266f075677a8ba9e98fbcc38fe91dd4d5338f50ee9195aafd",
+    "test/Qvm2T3.t.sol": "007d29fda00342199c97385ae2394e9ef345675345e76f73476a25d9db2bb10e",
+    "test/Qvm2Vectors.t.sol": "03584761b2710597111bdd524cf6e3d3c59556680344871e6efc631c3d3f6a65",
+    "test/QvmT3.t.sol": "2c148363b7df6678f37211ed4fbb15f2a48ac778a47544b59343f5a598a8a31b",
+    "test/QvmVectors.t.sol": "2210ad1b285bfec934cbfb2988124a116528a9c12c580ab6c5086441da875d02",
+    "test/Reentry.t.sol": "9b29f81bd875c53a9d7811fb21076885987915c2459cea504b40f76b1bc4dd82",
+    "test/Registry.t.sol": "5471d5b2cff39e8953ed1699e89e2445a2406ad15b5ccb2b12c1c8ae273da669",
+    "test/S4Beacon.t.sol": "07e050f724722a3a21ffb892e950cec443b942d89b9212dd62f28b7fdc9534b8",
+    "test/S4Invariants.t.sol": "08898a9de3de87435167fcbd0bfb4acabfbca57f9a2c3f36e14ce57e1a9510f2",
+    "test/S4Survivors.t.sol": "8a4d2ea3ff2dc267fb1f380cd061f409e30f0d528c91343de204ab19b089d1f1",
+    "test/S4Vrf.t.sol": "95715cee3e9ea723d3cdd4d70335876ccc85c0632f7d37e085d064a22cbf3c0d",
+    "test/S4cRecovery.t.sol": "f94bd9e367fd2d994d0978d735a6e7c86f14bcd9daa2e81e4fb4ea26dc9014ef",
+    "test/S4dFollowups.t.sol": "25879c3c7dabea541798a1744ef5dcdb23753b26cf7dfb053fd6d5aaa4008733",
+    "test/S5D1.t.sol": "b05baa82126dc415d0c60139514bbb0f861632f920bc23f478c78c30d05b73c5",
+    "test/SeatPool.t.sol": "db1c36f0d18a00006476a8b6e4987e3df5f2fb9f82bd4500449b9429a10a542f",
+    "test/SeatPoolEmptySeat.t.sol": "7823c1e47985b362af2139b7e1f3228da0341832d3b480dc7134342f09dcca91",
+    "test/Slash.t.sol": "edb0c7464cef8292d930563821b7b1ba130be7a8f4012d6c503082b50997f617",
+    "test/Smoke.t.sol": "c15671b8d95ccb4421b70ad97b824a25829c60e285f86789781d483f3e390b13",
+    "test/T3.t.sol": "4a23f53aff16c060b4e9027f355f3a9519823c19e5e1ff273c89fc21414f6d0d",
+    "test/T3D.t.sol": "2811c4b3702a41d529dc2af72c4a2d34214fc2aef873a280e247d9105d35aaa9",
+    "test/ToyTraceSpec.sol": "bc963e93168dfc8379ae0d920411bedf04c73c3d0b588774994144f3c20cfbd8",
+    "test/ToyVM.sol": "b5e10c6fc5279fe8d749cb1fca8c6fc8d8e97b017549f2b0c6e30e4b2f85e3ac",
+    "test/TraceKit.sol": "d41afeb2463ea07660e0a270831e6223fd6f4fc61206ec552335108899d84f9a",
+    "test/Vectors.t.sol": "d84a59386f118395f9f8569489a9fbc2cc69030b8af0e7f89888c80edcc4f3df",
+    "test/WRN2.t.sol": "7ac507be6d40b580b21e84fd3379c77125e1f3060e3fe627252d83e836074d84",
+    "test/ZombieSlots.t.sol": "ec20989885ff91c162d8867348a5b6af831ab90aadc4c444d72d4a2eb188630e",
+    "test/legacy/WatcherRegistryV21.sol": "2fc6f6066e1eea62ef9baccd0a739fe42609e2ca2748fc645a978b1ebd95cfe3"
+  }
+}

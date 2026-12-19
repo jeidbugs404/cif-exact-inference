@@ -1,0 +1,54 @@
+# Tier 3 with QVM v1: verifyStep per instruction kind, then a whole dispute over one real digit (bench/QvmGas.t.sol)
+# command: FOUNDRY_TEST=bench forge test --offline --isolate -vv --match-contract ^QvmGasBench$
+# forge: forge Version: 1.5.1-stable
+# recorded: 2026-11-17T09:45:31Z
+# sha256 af3ee13a947a53048009787c7c8f6689a0ba99f5500bf4da4655747006831480  src/QvmTraceSpec.sol
+# sha256 719752bd1517cb81f78f893bfe6b1b48339b5cdfaabfb4c192469a1844fa926f  src/InferenceHub.sol
+# sha256 6637973b3c1b325caef2df0f7ff48bc91f46c3af204f0358fc77f90dcbc5a536  src/ReceiptDispute.sol
+# sha256 c4f9163659e81ad7f65d322003b0507d94c4132f2f607f614fe5640a739ef5f6  src/DisputeBisection.sol
+# sha256 3ae711e22385f6af0560138370098dabd08d911c5208c990434a9b06640f87f4  src/AttesterBond.sol
+# sha256 3f8ea294e92755bc0073edbcc7af61c57d4ea032d0c2955715d303cdc102c94d  src/Merkle.sol
+# sha256 824793398668c5a2223538fb547f772e20d1232ef71bff9ca91604625646725b  src/IReceiptDisputes.sol
+# sha256 972b8fc0138baaa24f891d7bedc0a5a537f4e54c00095f7d5fe6d0e364f84d45  src/CifTypes.sol
+# sha256 c73e6e64f24a766cc91c31ba7733cfe08a8d4382586682ad8b3c38f51e1899ac  bench/QvmGas.t.sol
+# sha256 2c148363b7df6678f37211ed4fbb15f2a48ac778a47544b59343f5a598a8a31b  test/QvmT3.t.sol
+# sha256 4cb82fdaa3b587196c37898f9795a98ed56e5099ed67473be04b795e3f36373f  test/T3.t.sol
+# sha256 14f99fd7233c4e1cff430421a2cd490ee308b00a528ca6dec4f2a7856bf573aa  test/Base.sol
+# sha256 d1e37a4b862fd4a884d019370459046eed1bc451b952b9820f310726e56b766a  ../vectors/qvm-digit.json
+Ran 1 test for bench/QvmGas.t.sol:QvmGasBench
+[PASS] test_bench_qvm_gas() (gas: 466667473)
+Logs:
+  verifyStep, INIT -> first instruction 160690
+    of which calldata 51924
+  verifyStep, COPY 317598
+    of which calldata 101900
+  verifyStep, DOT 339616
+    of which calldata 103460
+  verifyStep, REQUANT 337588
+    of which calldata 103148
+  verifyStep, HALTED to itself 212224
+    of which calldata 102176
+  QVM, lying receipt, honest challenger: steps 89
+    challenge 745166
+    defend 308645
+    rounds 7
+    decide (three QVM states, one verifyStep each side) 650772
+    settle 183402
+    withdraw (challenger) 42005
+    transactions 20
+    gas, all transactions 4048839
+    of which calldata 1071760
+    largest single transaction 745166
+  QVM, honest receipt, lying challenger: steps 89
+    challenge 745104
+    defend 308695
+    rounds 7
+    decide (three QVM states, one verifyStep each side) 667888
+    settle 116330
+    withdraw (challenger) 42005
+    transactions 20
+    gas, all transactions 3998871
+    of which calldata 1071748
+    largest single transaction 745104
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 398.55ms (363.49ms CPU time)
+Ran 1 test suite in 399.77ms (398.55ms CPU time): 1 tests passed, 0 failed, 0 skipped (1 total tests)

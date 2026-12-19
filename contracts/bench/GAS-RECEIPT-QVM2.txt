@@ -1,0 +1,99 @@
+# Tier 3 with QVM v2: verifyStep per state kind, then a whole dispute over a tiny trained transformer (bench/Qvm2Gas.t.sol)
+# command: FOUNDRY_TEST=bench forge test --offline --isolate -vv --match-contract ^Qvm2GasBench$
+# forge: forge Version: 1.5.1-stable
+# recorded: 2026-12-01T21:51:44Z
+# sha256 a37b0cec8005a4b6602941c2d43ced34de06756fcf648de7bd2a79f25a4182c2  src/Qvm2TraceSpec.sol
+# sha256 3ea0f072a0f56cf8349d5f314beb80a54b4c9cb289135dbdfb65d6fe6988bbe3  src/InferenceHub.sol
+# sha256 10105e1bb982e422a04da8587401821cb2108d4049b4d41791f5d77fc7eb1612  src/ReceiptDispute.sol
+# sha256 c4f9163659e81ad7f65d322003b0507d94c4132f2f607f614fe5640a739ef5f6  src/DisputeBisection.sol
+# sha256 dc8c029953d9223e0da3d7bf5dc75d7cc8f0bedcb2a420ea6a6d0c4f0856992d  src/AttesterBond.sol
+# sha256 3f8ea294e92755bc0073edbcc7af61c57d4ea032d0c2955715d303cdc102c94d  src/Merkle.sol
+# sha256 824793398668c5a2223538fb547f772e20d1232ef71bff9ca91604625646725b  src/IReceiptDisputes.sol
+# sha256 972b8fc0138baaa24f891d7bedc0a5a537f4e54c00095f7d5fe6d0e364f84d45  src/CifTypes.sol
+# sha256 f189c0ba8dca4952558741a2fe2ee355e39405a1161843c34669b4bc49bbaf86  bench/Qvm2Gas.t.sol
+# sha256 007d29fda00342199c97385ae2394e9ef345675345e76f73476a25d9db2bb10e  test/Qvm2T3.t.sol
+# sha256 db7f7e99d051b0800a3388d58638c88fb69a4397f9cad13bb27685b8d3b087f5  test/T3.t.sol
+# sha256 454d10be6e9f3946b199651522a9100154b3248c2065ee905c4a8eba4f23c0ea  test/Base.sol
+# sha256 473f175d84c49e3d9822d937e78d020bacd25888fc782cd7c6e00896ccf918fa  ../vectors/tiny-dispute.json
+# sha256 42c71a8f7d571cb169fc432a49598945f45e7d4b3fcf95dc6647387b0de559fd  ../vectors/tiny-opsteps.json
+Ran 1 test for bench/Qvm2Gas.t.sol:Qvm2GasBench
+[PASS] test_bench_qvm2_gas() (gas: 325126876)
+Logs:
+  verifyStep, ADD (state bytes) 4037
+  verifyStep, ADD 391482
+    of which calldata 127752
+  verifyStep, ADDRQ (state bytes) 4037
+  verifyStep, ADDRQ 574298
+    of which calldata 127728
+  verifyStep, CLAMP (state bytes) 4037
+  verifyStep, CLAMP 392247
+    of which calldata 127956
+  verifyStep, COPY (state bytes) 4037
+  verifyStep, COPY 385910
+    of which calldata 126816
+  verifyStep, DOT (state bytes) 4037
+  verifyStep, DOT 410240
+    of which calldata 127596
+  verifyStep, HALTED (state bytes) 4037
+  verifyStep, HALTED 258765
+    of which calldata 126660
+  verifyStep, INIT (state bytes) 37
+  verifyStep, INIT 194679
+    of which calldata 64448
+  verifyStep, ISQRT (state bytes) 4037
+  verifyStep, ISQRT 399525
+    of which calldata 126684
+  verifyStep, MUL (state bytes) 4037
+  verifyStep, MUL 391118
+    of which calldata 127524
+  verifyStep, NARROW (state bytes) 4037
+  verifyStep, NARROW 391792
+    of which calldata 127704
+  verifyStep, RECIP (state bytes) 4037
+  verifyStep, RECIP 389371
+    of which calldata 126756
+  verifyStep, REQUANT (state bytes) 4037
+  verifyStep, REQUANT 404748
+    of which calldata 127152
+  verifyStep, RMAX (state bytes) 4037
+  verifyStep, RMAX 389323
+    of which calldata 127056
+  verifyStep, RSUM (state bytes) 4037
+  verifyStep, RSUM 389385
+    of which calldata 126648
+  verifyStep, SHLV (state bytes) 4037
+  verifyStep, SHLV 391404
+    of which calldata 127200
+  verifyStep, SHR (state bytes) 4037
+  verifyStep, SHR 388126
+    of which calldata 126888
+  verifyStep, SPLAT (state bytes) 4037
+  verifyStep, SPLAT 387783
+    of which calldata 127044
+  verifyStep, WIDEN (state bytes) 4037
+  verifyStep, WIDEN 389180
+    of which calldata 127080
+  QVM2, lying receipt, honest challenger: steps 7135
+    challenge 774641
+    defend 359951
+    rounds 13
+    decide (three QVM2 states, one verifyStep each side) 770822
+    settle 183402
+    withdraw (challenger) 42005
+    transactions 32
+    gas, all transactions 6608436
+    of which calldata 2212920
+    largest single transaction 774641
+  QVM2, honest receipt, lying challenger: steps 7135
+    challenge 774631
+    defend 359961
+    rounds 13
+    decide (three QVM2 states, one verifyStep each side) 787938
+    settle 116330
+    withdraw (challenger) 42005
+    transactions 32
+    gas, all transactions 6558480
+    of which calldata 2212920
+    largest single transaction 787938
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 588.07ms (579.15ms CPU time)
+Ran 1 test suite in 589.16ms (588.07ms CPU time): 1 tests passed, 0 failed, 0 skipped (1 total tests)

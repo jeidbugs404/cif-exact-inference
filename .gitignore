@@ -1,0 +1,7 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+qvm1-rust/crate/target/
+contracts/out/
+contracts/cache/
+contracts/broadcast/

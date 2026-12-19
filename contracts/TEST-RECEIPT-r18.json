@@ -1,0 +1,249 @@
+{
+  "command": "forge test --offline --json",
+  "forge": "forge Version: 1.5.1-stable",
+  "forge_binary": "forge",
+  "forge_binary_sha256": "53fdff34c3ed4d825a00a93f24b387a5891c634000d5611efbed24f77c14b0cc",
+  "recorded_at": "2026-11-09T21:24:44Z",
+  "suites": {
+    "BondTest": {
+      "file": "test/Bond.t.sol",
+      "tests": 13,
+      "passed": 13,
+      "failed": 0
+    },
+    "BondReservationTest": {
+      "file": "test/BondReservation.t.sol",
+      "tests": 5,
+      "passed": 5,
+      "failed": 0
+    },
+    "ConsumerTest": {
+      "file": "test/Consumer.t.sol",
+      "tests": 8,
+      "passed": 8,
+      "failed": 0
+    },
+    "DisputeTest": {
+      "file": "test/Dispute.t.sol",
+      "tests": 40,
+      "passed": 40,
+      "failed": 0
+    },
+    "HubTest": {
+      "file": "test/Hub.t.sol",
+      "tests": 52,
+      "passed": 52,
+      "failed": 0
+    },
+    "InvariantTest": {
+      "file": "test/Invariant.t.sol",
+      "tests": 3,
+      "passed": 3,
+      "failed": 0
+    },
+    "MerkleTest": {
+      "file": "test/Merkle.t.sol",
+      "tests": 5,
+      "passed": 5,
+      "failed": 0
+    },
+    "QvmTest": {
+      "file": "test/Qvm.t.sol",
+      "tests": 17,
+      "passed": 17,
+      "failed": 0
+    },
+    "Qvm2TraceSpecTest": {
+      "file": "test/Qvm2.t.sol",
+      "tests": 32,
+      "passed": 32,
+      "failed": 0
+    },
+    "Qvm2SmallMidT3Test": {
+      "file": "test/Qvm2Small.t.sol",
+      "tests": 3,
+      "passed": 3,
+      "failed": 0
+    },
+    "Qvm2SmallT3Test": {
+      "file": "test/Qvm2Small.t.sol",
+      "tests": 3,
+      "passed": 3,
+      "failed": 0
+    },
+    "Qvm2MidT3Test": {
+      "file": "test/Qvm2T3.t.sol",
+      "tests": 3,
+      "passed": 3,
+      "failed": 0
+    },
+    "Qvm2T3Test": {
+      "file": "test/Qvm2T3.t.sol",
+      "tests": 3,
+      "passed": 3,
+      "failed": 0
+    },
+    "Qvm2VectorsTest": {
+      "file": "test/Qvm2Vectors.t.sol",
+      "tests": 7,
+      "passed": 7,
+      "failed": 0
+    },
+    "QvmDigitT3Test": {
+      "file": "test/QvmT3.t.sol",
+      "tests": 4,
+      "passed": 4,
+      "failed": 0
+    },
+    "QvmT3Test": {
+      "file": "test/QvmT3.t.sol",
+      "tests": 4,
+      "passed": 4,
+      "failed": 0
+    },
+    "QvmVectorsTest": {
+      "file": "test/QvmVectors.t.sol",
+      "tests": 7,
+      "passed": 7,
+      "failed": 0
+    },
+    "RegistryTest": {
+      "file": "test/Registry.t.sol",
+      "tests": 56,
+      "passed": 56,
+      "failed": 0
+    },
+    "S4HorizonTest": {
+      "file": "test/S4Invariants.t.sol",
+      "tests": 1,
+      "passed": 1,
+      "failed": 0
+    },
+    "S4InvariantsTest": {
+      "file": "test/S4Invariants.t.sol",
+      "tests": 22,
+      "passed": 22,
+      "failed": 0
+    },
+    "S4SurvivorsTest": {
+      "file": "test/S4Survivors.t.sol",
+      "tests": 8,
+      "passed": 8,
+      "failed": 0
+    },
+    "S4cRecoveryTest": {
+      "file": "test/S4cRecovery.t.sol",
+      "tests": 5,
+      "passed": 5,
+      "failed": 0
+    },
+    "S4dBondTest": {
+      "file": "test/S4dFollowups.t.sol",
+      "tests": 4,
+      "passed": 4,
+      "failed": 0
+    },
+    "S4dDischargeTest": {
+      "file": "test/S4dFollowups.t.sol",
+      "tests": 3,
+      "passed": 3,
+      "failed": 0
+    },
+    "S4dFloorTest": {
+      "file": "test/S4dFollowups.t.sol",
+      "tests": 3,
+      "passed": 3,
+      "failed": 0
+    },
+    "S4dWiringTest": {
+      "file": "test/S4dFollowups.t.sol",
+      "tests": 2,
+      "passed": 2,
+      "failed": 0
+    },
+    "SlashTest": {
+      "file": "test/Slash.t.sol",
+      "tests": 9,
+      "passed": 9,
+      "failed": 0
+    },
+    "SmokeTest": {
+      "file": "test/Smoke.t.sol",
+      "tests": 3,
+      "passed": 3,
+      "failed": 0
+    },
+    "T3ShareRateTest": {
+      "file": "test/T3.t.sol",
+      "tests": 1,
+      "passed": 1,
+      "failed": 0
+    },
+    "T3Test": {
+      "file": "test/T3.t.sol",
+      "tests": 42,
+      "passed": 42,
+      "failed": 0
+    },
+    "T3TokenTest": {
+      "file": "test/T3.t.sol",
+      "tests": 10,
+      "passed": 10,
+      "failed": 0
+    },
+    "VectorsTest": {
+      "file": "test/Vectors.t.sol",
+      "tests": 11,
+      "passed": 11,
+      "failed": 0
+    }
+  },
+  "suite_count": 32,
+  "tests_total": 389,
+  "tests_passed": 389,
+  "sources_sha256": {
+    "src/AnchorSetRegistry.sol": "26bb16656eeb86dd0d64a5ba6b8976aa92190ad63163504ce486d447ed894ce3",
+    "src/AttesterBond.sol": "3ae711e22385f6af0560138370098dabd08d911c5208c990434a9b06640f87f4",
+    "src/CifTypes.sol": "16d64fdb67a1602712b37b40fd4f46f73d46f7af3cda26df8de07cb3ec96656b",
+    "src/DisputeBisection.sol": "fbe118c3c96a10b02610c194efc084ba05d8b3ab704ee0132b5c87ecd94c4098",
+    "src/IAnchorRegistry.sol": "31e47a40015ec54a34705f472c5e3970080c827eaef2db2f3e880ead19f7a5b8",
+    "src/IInferenceConsumer.sol": "9e996907ec3f358fd62cccd911cf78fdc914e15750a5907e69cd09bafc9e6d9a",
+    "src/IReceiptDisputes.sol": "5c8efe9844b6e0e1191512e746db4950065a83465643b6b68f379211b4b43d01",
+    "src/IStepVerifier.sol": "3ca5f708a2665e457df993a5cd2619a122c2904ee6ee803921a3c31be0d199ff",
+    "src/ITraceSpec.sol": "a0e56eab6f96683cb139bc84eab299a9a0a539f7bff40305ff1205c12df3a70b",
+    "src/InferenceHub.sol": "3d0a2ec0536d1cbce8bf0b50b84bebf7c1e28829a7fee6f47ecd4b8211bc133d",
+    "src/Merkle.sol": "3f8ea294e92755bc0073edbcc7af61c57d4ea032d0c2955715d303cdc102c94d",
+    "src/Qvm2TraceSpec.sol": "a9c2e1d42183c45630574197de1a9c647a4a83652b7bd69590506b43bd48bace",
+    "src/QvmTraceSpec.sol": "019a22afba3ddf3500f14d0ffde60c2705ea607216f2bfcb1c017e920ec8f31d",
+    "src/ReceiptDispute.sol": "4fb7944615f602fda1331202e144b60a3c5d8ac2038b64e05e4d12edee759702",
+    "src/ReportLib.sol": "3c3ddd390927d7a2d4f9ce7aa3f4ad9ced5293b28c9a56b28dfccc3c4efce86e",
+    "src/examples/TreasuryGuard.sol": "bf01f6cc463728d25978beab0a7c538b1f2f8ab9836bcfb2dad03d5794b3ae64",
+    "test/Base.sol": "48f57e10581b2dcedf244f4fb9119ec3c6c8662d86e29517c22dd276d6d7c845",
+    "test/Bond.t.sol": "9ab4b74b37a29ba755f802f568290dbaf7d5f0eb5a6d62587ea8b0ef46da5899",
+    "test/BondReservation.t.sol": "4858e33b80f182596f50a93fba48bda6297f6be1731d50b628026dcabb261cec",
+    "test/Consumer.t.sol": "2cf0ef0e672355c7ae468fe8a20fb039b3a32b0634612c018a4ccd9e4dc8f4a6",
+    "test/Dispute.t.sol": "433f47524f98cd5a87d043a2751b69c61d986a9cf3d1cbf16ef044c559ab94cc",
+    "test/Hub.t.sol": "01bdc8e28a31299f638813dd24ddb5a373ff88f8eca4656cebc92abbafab5a5e",
+    "test/Invariant.t.sol": "7dba6229bc5754f18069ce39eb9c4e540ef95a0d82de497a7a6e0b3011288fc5",
+    "test/Merkle.t.sol": "4cdae3349cfb2275d535cb9811c64283b8f02356f612673ec86609aac1a66f7f",
+    "test/Qvm.t.sol": "483963ce8d9484b905c0dd6a37da50bae348e2af6571c4547b25642c07419d71",
+    "test/Qvm2.t.sol": "3c45a8be7b778b27184db7117684f118e5def63cb01619603499a3edf90b792a",
+    "test/Qvm2Small.t.sol": "ed165f98efd84dc266f075677a8ba9e98fbcc38fe91dd4d5338f50ee9195aafd",
+    "test/Qvm2T3.t.sol": "007d29fda00342199c97385ae2394e9ef345675345e76f73476a25d9db2bb10e",
+    "test/Qvm2Vectors.t.sol": "03584761b2710597111bdd524cf6e3d3c59556680344871e6efc631c3d3f6a65",
+    "test/QvmT3.t.sol": "a59ccf6e452ff7fcc0e265d25c31ae0bdeeed192574f617514bc9e2a523b94e5",
+    "test/QvmVectors.t.sol": "dad3516fbb0df87d2ee57d076d1991db813b34d43b00d00a46357c6f96e7b32c",
+    "test/Registry.t.sol": "c09176be8e50cd1b4d5ed23684eff6fa75efd6227ec9400c2abe2d3c83a63f7f",
+    "test/S4Invariants.t.sol": "726a1c0c87d0a29ae132cdef42fe0a59e6011ad282d7f7fb7f897082265deee8",
+    "test/S4Survivors.t.sol": "32a8954c05394939f43e5cf5cc3fde59abbcb26f4870e6bf789ce73517b2b369",
+    "test/S4cRecovery.t.sol": "1a3ca6a737cfff2bad2141901f699d62206d5b742a65f3a6dfcec6b11a4c4539",
+    "test/S4dFollowups.t.sol": "cef4e59622bed9d35f879de1ed76663d999eec05b7e7aa2afbb67c0ecaa38da3",
+    "test/Slash.t.sol": "a96953cb2dc558122958a9e638729f352cfc4c2c0ebe24c4e2c9f1e89c6f2571",
+    "test/Smoke.t.sol": "32cca765a11d207110386864541d4d9c389eb2a3c9a7a611fd6ae171a0bed406",
+    "test/T3.t.sol": "15ed0deff0299b1af6f504236355c7dc268e5d1ac1e1d21ece8619aef1cff762",
+    "test/ToyTraceSpec.sol": "08fc422e4ff56729c7e3d174ed64762e946e56845be1d3a787ab1888d26d6c05",
+    "test/ToyVM.sol": "b5e10c6fc5279fe8d749cb1fca8c6fc8d8e97b017549f2b0c6e30e4b2f85e3ac",
+    "test/TraceKit.sol": "d41afeb2463ea07660e0a270831e6223fd6f4fc61206ec552335108899d84f9a",
+    "test/Vectors.t.sol": "d84a59386f118395f9f8569489a9fbc2cc69030b8af0e7f89888c80edcc4f3df"
+  }
+}
