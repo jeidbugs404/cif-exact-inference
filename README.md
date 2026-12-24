@@ -4,6 +4,35 @@ Runnable exact-inference half of the CIF “Act Now, Void Later” release: the 
 integer machines, their Solidity settlement/dispute contracts, a Rust port, conformance vectors,
 a formal model, and the paper.
 
+## Security notice (written 2026-12-24)
+
+Tier 4 (T4) of this release is pinned to RISC Zero 3.1.0: risc0-zkvm 3.1.0, risc0-groth16 3.0.6 and the
+`RiscZeroGroth16Verifier` 3.1.0 (seal selector `0xe71e6620`) that `cif-receipt-lab` vendors under `t4/src/groth16/`.
+
+On 2026-12-15 RISC Zero published three critical advisories on the same defects,
+[GHSA-2hwm-f3w3-mqh4](https://github.com/risc0/risc0/security/advisories/GHSA-2hwm-f3w3-mqh4),
+[GHSA-ch2h-hq7p-7w22](https://github.com/risc0/zirgen/security/advisories/GHSA-ch2h-hq7p-7w22) and
+[GHSA-q269-jqj2-29mg](https://github.com/risc0/risc0-ethereum/security/advisories/GHSA-q269-jqj2-29mg): a prover can
+forge a receipt for an arbitrary image id and journal, and every verifier of version 3.1.0 or earlier accepts it.
+The advisories were public a week before we published this release on 2026-12-22. We missed them.
+
+What follows:
+
+- Do not deploy `T4Settlement` with the verifier vendored in `cif-receipt-lab`. It would pay for a forged seal.
+- A seal that verifies under 3.1.0, ours included, does not show that the machine ran. The seal recorded under
+  `t4/records/` is of a run we made ourselves. The tests show that the contract and the verifier work together, and
+  nothing more.
+- The fix is RISC Zero 3.2.0: new circuits, a new trusted setup, verifier selector `0x2f34b762`. Receipts must be made
+  again. The next cut moves T4 to 3.2.0.
+- Separately, the seal is checked on the BN254 curve, in 3.2.0 as in 3.1.0. On 2026-12-06 the Ethereum Foundation
+  [warned](https://blog.ethereum.org/2026/12/06/bn254-security-warning) that BN254 "should now be treated as insecure,
+  including against classical, non-quantum attackers". Until T4 has a verifier that does not rest on that curve, we
+  treat its check on a chain as a demonstration: it must not secure anything of value.
+
+The machines, the vectors, tiers 1 to 3 and the contracts outside `t4/` do not use the proof system. No contract of
+this release is deployed on a public chain. The release `cif-r73` is immutable and stays as it is; this notice is a
+later commit.
+
 ## What this is — and is not
 
 - The QVM executes specified integer semantics. A valid execution is evidence about a computation,
